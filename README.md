@@ -56,7 +56,7 @@ Os logs ficam na saída do processo, disponível na aba **Logs** do Render. Não
 - Campos desconhecidos são rejeitados no corpo. IDs e nível usam números inteiros, não strings.
 - Texto das magias não passa por trim nem reformatação: espaços, vírgulas e quebras de linha são preservados. Somente `search_name` é normalizado para busca.
 - Rotas públicas: health, cadastro e login. Todas as outras exigem `Authorization: Bearer <token>`.
-- Sem cookies: o frontend envia explicitamente o token. Senhas usam scrypt com salt individual; o banco guarda apenas o hash do token da sessão. Sessões duram sete dias por padrão, sobrevivem ao reinício e são revogadas no logout.
+- O navegador usa cookie HttpOnly persistente por sete dias. A API também mantém suporte a Bearer para clientes existentes. Senhas usam scrypt com salt individual; o banco guarda apenas o hash do token da sessão. Sessões duram sete dias por padrão, sobrevivem ao reinício e são revogadas no logout.
 - Limite conjunto de 30 chamadas de cadastro/login por endereço a cada 15 minutos. É um limite em memória, reiniciado junto com o processo; não é distribuído entre várias instâncias.
 - Corpos de até 256 KiB. Descrições de até 120 mil caracteres. A API não recebe upload de imagem; `imagePath` é uma referência `https://...` ou `/images/...`, opcional.
 
@@ -229,3 +229,7 @@ A leitura de espaços retorna também meta.configured, que indica se já existe 
 ### Usar uma magia preparada
 
 POST /api/characters/:id/prepared-spells/:spellId/use recebe um objeto vazio e verifica se a magia está preparada pelo personagem autenticado. Para círculo 1–9, desconta atomicamente um espaço do círculo da magia; sem espaços retorna 409 SLOT_LIMIT. Truques não gastam espaços. A resposta data contém spellId, level e slot (os contadores atualizados; null para truques). Magia não preparada retorna 422 SPELL_NOT_PREPARED. Não altera a lista preparada e não escolhe automaticamente um círculo superior.
+
+### Cookie persistente
+
+Cadastro e login emitem grimorio_session com HttpOnly, SameSite=Lax, Path=/api e validade absoluta de 168 horas; Secure é aplicado em produção. GET /api/auth/me aceita o cookie, informa meta.expiresAt e mantém a expiração original. Logout revoga a sessão e expira o cookie. Operações autenticadas por cookie exigem Origin permitido para evitar CSRF. O gateway da Vercel encaminha o Origin original. CORS usa origens explícitas e Access-Control-Allow-Credentials. Tokens Bearer existentes continuam válidos até expirar.

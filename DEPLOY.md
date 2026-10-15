@@ -51,7 +51,7 @@ Variáveis:
 
 O Render fornece `PORT` automaticamente. `CORS_ORIGINS` aceita origens exatas, sem barra final, separadas por vírgula. Para domínio próprio ou um preview autorizado da Vercel, acrescente a origem exata. Não use `*`.
 
-Depois do deploy, abra `https://SEU-BACKEND.onrender.com/api/health`. Configure `VITE_API_BASE=https://SEU-BACKEND.onrender.com/api` na Vercel.
+Depois do deploy, abra `https://SEU-BACKEND.onrender.com/api/health`. Configure `BACKEND_URL=https://SEU-BACKEND.onrender.com` na Vercel. O frontend encaminha `/api` ao backend e mantém o cookie no domínio da Vercel.
 
 ## Desenvolvimento e verificação
 

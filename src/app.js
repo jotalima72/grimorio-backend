@@ -1,3 +1,4 @@
+import { readSessionCookie, sessionCookie } from './session-cookie.js';
 import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
 import {
@@ -61,6 +62,7 @@ export function createApp({
   sessionTtlHours = 168,
   authLimit = 30,
   logger = console,
+  cookieSecure = process.env.NODE_ENV === "production",
 }) {
   if (!Number.isFinite(sessionTtlHours) || sessionTtlHours <= 0)
     throw new Error("SESSION_TTL_HOURS inválido.");
@@ -266,7 +268,7 @@ export function createApp({
     },
     true,
   );
-  route("GET", "/api/auth/me", async ({ user }) => ({ data: userView(user) }));
+  route("GET", "/api/auth/me", async ({ user }) => ({ data: userView(user), meta:{expiresAt:new Date(user.sessionExpiresAt).toISOString()} }));
   route("POST", "/api/auth/logout", async ({ session }) => {
     await run("DELETE FROM sessions WHERE token_hash=?", session);
     return { status: 204 };
@@ -900,6 +902,7 @@ export function createApp({
     res.setHeader("Cache-Control", "no-store");
     const send = (status, payload) => {
       responseCode = payload?.error?.code;
+      if(status===401&&responseCode==='UNAUTHENTICATED')res.setHeader('Set-Cookie',sessionCookie(null,null,cookieSecure));
       res.setHeader(
         "Server-Timing",
         `api;dur=${(performance.now() - started).toFixed(1)}`,
@@ -922,6 +925,7 @@ export function createApp({
         if (!corsOrigins.includes(origin))
           fail(403, "CORS_FORBIDDEN", "Origem não autorizada.");
         res.setHeader("Access-Control-Allow-Origin", origin);
+        res.setHeader("Access-Control-Allow-Credentials", "true");
         res.setHeader("Vary", "Origin");
       }
       if (req.method === "OPTIONS") {
@@ -947,16 +951,20 @@ export function createApp({
       const match = url.pathname.match(found.pattern),
         params = {};
       found.keys.forEach((k, i) => (params[k] = queryInteger(match[i + 1], k)));
-      let user, session;
+      let user, session, authToken;
       if (!found.isPublic) {
-        const token = req.headers.authorization?.match(
+        const bearer = req.headers.authorization?.match(
           /^Bearer ([a-f0-9]{64})$/,
         )?.[1];
+        const cookie=readSessionCookie(req.headers.cookie);
+        const token=bearer??cookie;
+        if(cookie&&!bearer&&!['GET','HEAD'].includes(req.method)&&!origin)fail(403,'CSRF_FORBIDDEN','Origem obrigatória para operações com cookie.');
+        authToken=token;
         if (!token)
           fail(401, "UNAUTHENTICATED", "Informe um token Bearer válido.");
         session = tokenHash(token);
         user = await get(
-          `SELECT u.id,u.name,u.email FROM users u JOIN sessions ses ON ses.user_id=u.id WHERE ses.token_hash=? AND ses.expires_at>?`,
+          `SELECT u.id,u.name,u.email,ses.expires_at AS sessionExpiresAt FROM users u JOIN sessions ses ON ses.user_id=u.id WHERE ses.token_hash=? AND ses.expires_at>?`,
           session,
           Date.now(),
         );
@@ -1024,6 +1032,11 @@ export function createApp({
         user,
         session,
       });
+      if(['/api/auth/register','/api/auth/login'].includes(url.pathname)&&result.data?.token){
+        res.setHeader('Set-Cookie',sessionCookie(result.data.token,result.data.expiresAt,cookieSecure));
+      }else if(url.pathname==='/api/auth/me'&&authToken){
+        res.setHeader('Set-Cookie',sessionCookie(authToken,user.sessionExpiresAt,cookieSecure));
+      }else if(url.pathname==='/api/auth/logout')res.setHeader('Set-Cookie',sessionCookie(null,null,cookieSecure));
       const { status = 200, ...payload } = result;
       send(status, payload);
     } catch (error) {

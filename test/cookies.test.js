@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { openDatabase } from '../src/database.js';
+import { createApp } from '../src/app.js';
+
+test('cookie persistente de sete dias: restauração, CSRF, expiração e logout',async t=>{
+ const db=openDatabase(':memory:'),origin='https://grimorio.example';
+ const errors=[];
+ const server=createApp({db,cookieSecure:true,corsOrigins:[origin],logger:{warn:()=>{},error:e=>errors.push(e)}});
+ server.listen(0,'127.0.0.1');await once(server,'listening');
+ t.after(async()=>{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));db.close();assert.deepEqual(errors,[]);});
+ const base=`http://127.0.0.1:${server.address().port}`;
+ const register=await fetch(base+'/api/auth/register',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({name:'Cookie',email:'cookie@example.test',password:'Cookie123'})});
+ assert.equal(register.status,201);
+ const auth=(await register.json()).data,header=register.headers.get('set-cookie'),cookie=header.split(';')[0];
+ assert.match(header,/HttpOnly/);assert.match(header,/Secure/);assert.match(header,/SameSite=Lax/);assert.match(header,/Path=\/api/);assert.ok(!header.includes('Domain='));
+ const maxAge=Number(header.match(/Max-Age=(\d+)/)[1]);assert.ok(maxAge>=604790&&maxAge<=604800);
+ assert.ok(Math.abs(new Date(auth.expiresAt)-Date.now()-7*86400000)<5000);
+ const me=await fetch(base+'/api/auth/me',{headers:{Cookie:cookie,Origin:origin}});
+ assert.equal(me.status,200);assert.equal(me.headers.get('access-control-allow-credentials'),'true');
+ const restored=await me.json();assert.equal(restored.data.id,auth.user.id);assert.equal(restored.meta.expiresAt,auth.expiresAt);
+ assert.equal((await fetch(base+'/api/auth/logout',{method:'POST',headers:{Cookie:cookie}})).status,403);
+ assert.equal((await fetch(base+'/api/auth/logout',{method:'POST',headers:{Cookie:cookie,Origin:'https://attacker.example'}})).status,403);
+ const out=await fetch(base+'/api/auth/logout',{method:'POST',headers:{Cookie:cookie,Origin:origin}});
+ assert.equal(out.status,204);assert.match(out.headers.get('set-cookie'),/Max-Age=0/);
+ assert.equal((await fetch(base+'/api/auth/me',{headers:{Cookie:cookie}})).status,401);
+ const login=await fetch(base+'/api/auth/login',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({email:'cookie@example.test',password:'Cookie123'})});
+ const secondCookie=login.headers.get('set-cookie').split(';')[0];await login.json();
+ db.prepare('UPDATE sessions SET expires_at=0').run();
+ const expired=await fetch(base+'/api/auth/me',{headers:{Cookie:secondCookie}});
+ assert.equal(expired.status,401);assert.match(expired.headers.get('set-cookie'),/Max-Age=0/);
+});
