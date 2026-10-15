@@ -78,6 +78,47 @@ test('vínculos homebrew em lote: exclusão, isolamento, repetição e rollback'
   assert.equal((await request(path,{method:'POST',token,body:{spellIds:[pending,privateSpell.data.id]}})).status,404);
 });
 
+test('espaços por personagem: limites, concorrência, recuperação, configuração atômica e isolamento',async t=>{
+ const f=await fixture();t.after(f.close);const {request,register,db}=f;
+ const ana=await register('slots-ana'),beto=await register('slots-beto');const token=ana.token;
+ const made=await request('/api/characters',{method:'POST',token,body:{name:'Conjurador',classId:2,level:3}});const id=made.data.id;
+ const path=`/api/characters/${id}/spell-slots`;
+ const initial=await request(path,{token});assert.equal(initial.data.length,9);assert.ok(initial.data.every(s=>s.total===0&&s.remaining===0));
+ assert.equal(initial.meta.configured,false);
+ const zeroSlots=Array.from({length:9},(_,i)=>({level:i+1,total:0}));
+ assert.equal((await request(path,{method:'PUT',token,body:{slots:zeroSlots}})).status,200);
+ assert.equal((await request(path,{token})).meta.configured,true);
+ const slots=Array.from({length:9},(_,i)=>({level:i+1,total:i===0?2:i===1?1:0}));
+ assert.equal((await request(path,{method:'PUT',token,body:{slots}})).status,200);
+ const attempts=await Promise.all(Array.from({length:3},()=>request(path+'/1',{method:'PATCH',token,body:{action:'spend'}})));
+ assert.deepEqual(attempts.map(r=>r.status).sort(),[200,200,409]);
+ const recover=await request(path+'/1',{method:'PATCH',token,body:{action:'recover'}});assert.equal(recover.data.used,1);assert.equal(recover.data.remaining,1);
+ assert.equal((await request(path+'/1',{method:'PATCH',token,body:{total:0}})).status,409);
+ await request(path+'/2',{method:'PATCH',token,body:{action:'spend'}});
+ const invalid=slots.map(s=>({...s,total:s.level===1?3:s.level===2?0:0}));
+ assert.equal((await request(path,{method:'PUT',token,body:{slots:invalid}})).status,409);
+ const persisted=await request(path,{token});assert.equal(persisted.data[0].total,2);assert.equal(persisted.data[0].used,1);assert.equal(persisted.data[1].used,1);
+ for(const [suffix,method,body] of [['','GET',undefined],['/1','PATCH',{action:'spend'}],['','PUT',{slots}],['/reset','POST',{}]])assert.equal((await request(path+suffix,{token:beto.token,method,body})).status,404);
+ assert.equal((await request(path+'/0',{method:'PATCH',token,body:{action:'spend'}})).status,400);
+ assert.equal((await request(path+'/1',{method:'PATCH',token,body:{total:21}})).status,400);
+ const reset=await request(path+'/reset',{method:'POST',token});assert.ok(reset.data.every(s=>s.used===0&&s.remaining===s.total));assert.equal(reset.data[0].total,2);
+ assert.equal((await request(path+'/1',{method:'PATCH',token,body:{action:'recover'}})).status,409);
+ const castable=(await db.prepare('SELECT s.id,s.level FROM spells s JOIN class_spells cs ON cs.spell_id=s.id WHERE cs.class_id=2 AND s.level IN (0,1) ORDER BY s.level,s.id').all());
+ const cantrip=castable.find(s=>s.level===0),leveled=castable.find(s=>s.level===1);
+ for(const spell of [cantrip,leveled])assert.equal((await request(`/api/characters/${id}/prepared-spells/${spell.id}`,{method:'PUT',token})).status,200);
+ const usePath=`/api/characters/${id}/prepared-spells/${leveled.id}/use`;
+ const casts=await Promise.all(Array.from({length:3},()=>request(usePath,{method:'POST',token})));
+ assert.deepEqual(casts.map(r=>r.status).sort(),[200,200,409]);
+ assert.equal((await request(path,{token})).data[0].used,2);
+ const free=await request(`/api/characters/${id}/prepared-spells/${cantrip.id}/use`,{method:'POST',token});assert.equal(free.status,200);assert.equal(free.data.slot,null);
+ assert.equal((await request(path,{token})).data[0].used,2);
+ assert.equal((await request(usePath,{method:'POST',token:beto.token})).status,404);
+ await request(`/api/characters/${id}/prepared-spells/${leveled.id}`,{method:'DELETE',token});
+ assert.equal((await request(usePath,{method:'POST',token})).status,422);
+ await request(`/api/characters/${id}`,{method:'DELETE',token});
+ assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM character_spell_slots WHERE character_id=?').get(id)).n,0);
+});
+
 test('contrato completo: autenticação, catálogo, personagens, homebrew e preparação',async t=>{
   const f=await fixture();t.after(f.close);const {request,register,db}=f;
   let ana,beto,token,classes,schools,c,privateSource,newClass,newSpell;
@@ -228,11 +269,14 @@ test('inicialização e reabertura não duplicam catálogo; sessões sobrevivem'
     let db=openDatabase(path);
     assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM spells').get()).n,391);
     (await db.prepare("INSERT INTO users(name,email,password_hash) VALUES('Persistente','p@example.test','hash')").run());
-    (await db.prepare("INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES('hash-de-teste',1,?,?)").run(Date.now()+3600000,Date.now()));db.close();
+    (await db.prepare("INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES('hash-de-teste',1,?,?)").run(Date.now()+3600000,Date.now()));
+    db.prepare("INSERT INTO characters(id,name,user_id,class_id) VALUES(1,'Persistente',1,2)").run();
+    db.prepare('INSERT INTO character_spell_slots(character_id,level,total,used) VALUES(1,1,4,2)').run();db.close();
     db=openDatabase(path);assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM spells').get()).n,391);
     assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM class_spells').get()).n,987);
     assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM users').get()).n,1);
-    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').get()).n,1);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,2);db.close();
+    assert.equal(db.prepare('SELECT used FROM character_spell_slots WHERE character_id=1 AND level=1').get().used,2);
+    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').get()).n,1);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,3);db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -243,7 +287,7 @@ test('migração do catálogo existente da versão 1 preserva os dados',async()=
     db.exec(readFileSync(new URL('../database/001-catalog.sql',import.meta.url),'utf8'));
     db.exec(readFileSync(new URL('../database/seed.sql',import.meta.url),'utf8'));
     const original=(await db.prepare('SELECT description_text FROM spells WHERE id=2').get()).description_text;db.close();
-    db=openDatabase(path);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,2);
+    db=openDatabase(path);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,3);
     assert.equal((await db.prepare('SELECT description_text FROM spells WHERE id=2').get()).description_text,original);assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM users').get()).n,0);db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
 });

@@ -214,3 +214,18 @@ Todas as respostas incluem `Server-Timing: api;dur=...`, com a duração de proc
 `POST /api/classes/:id/spells/batch` recebe `{"spellIds":[1,2,3]}` (1 a 500 IDs únicos). A inclusão usa uma transação e um INSERT em lote. Novos vínculos são atribuídos à origem homebrew do usuário; vínculos já acessíveis são ignorados. Se qualquer magia não existir ou for privada de outra conta, nenhum vínculo é adicionado. O texto e a origem da magia são preservados.
 
 Resposta: `{"data":{"classId":2,"sourceId":3,"added":3,"skipped":0}}`. Esta operação também permite estender a lista de uma classe oficial, com os novos vínculos visíveis apenas na conta de quem os criou.
+### Espaços de magia por personagem
+
+- `GET /api/characters/:id/spell-slots`: nove círculos com `level`, `total`, `used` e `remaining`.
+- `PUT /api/characters/:id/spell-slots`: configuração atômica com `{ "slots": [{ "level": 1, "total": 4 }, ...] }`. Exige os nove círculos únicos, de 1 a 9, e totais de 0 a 20. Preserva os gastos. Rejeita toda a configuração se algum total ficar abaixo da quantidade gasta.
+- `PATCH /api/characters/:id/spell-slots/:level`: `{ "action": "spend" }` ou `{ "action": "recover" }` altera um espaço atomicamente. Alternativamente `{ "total": 4 }` ajusta um único total.
+- `POST /api/characters/:id/spell-slots/reset`: recupera todos os espaços, preservando os totais.
+
+Apenas o dono do personagem pode ler ou alterar seus espaços. Limites retornam `409 SLOT_LIMIT`. O banco impede gastos negativos e acima do total, inclusive sob concorrência. A exclusão do personagem remove seus registros de espaços por cascata.
+
+A inicialização aplica a migração SQLite 3 ou PostgreSQL 2 automaticamente. As migrações PostgreSQL anteriores e seus checksums foram preservados. Não é necessário recriar o banco nem executar o catálogo novamente.
+A leitura de espaços retorna também meta.configured, que indica se já existe configuração persistida para o personagem, inclusive com todos os totais em zero.
+
+### Usar uma magia preparada
+
+POST /api/characters/:id/prepared-spells/:spellId/use recebe um objeto vazio e verifica se a magia está preparada pelo personagem autenticado. Para círculo 1–9, desconta atomicamente um espaço do círculo da magia; sem espaços retorna 409 SLOT_LIMIT. Truques não gastam espaços. A resposta data contém spellId, level e slot (os contadores atualizados; null para truques). Magia não preparada retorna 422 SPELL_NOT_PREPARED. Não altera a lista preparada e não escolhe automaticamente um círculo superior.
