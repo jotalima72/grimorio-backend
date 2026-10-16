@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import { postgresFixture } from './postgres-fixture.js';
 import { migratePostgres } from '../src/postgres.js';
@@ -9,8 +10,15 @@ test('PostgreSQL: migração repetível, sequências, texto intacto e rollback',
   const { adapter: db, client } = await postgresFixture();
   t.after(() => db.close());
   await migratePostgres(client);
-  assert.equal((await db.get('SELECT COUNT(*) AS n FROM schema_migrations')).n, 2);
+  assert.equal((await db.get('SELECT COUNT(*) AS n FROM schema_migrations')).n, 4);
   assert.equal((await db.get('SELECT COUNT(*) AS n FROM spells')).n, 391);
+  assert.equal((await db.get('SELECT COUNT(*) AS n FROM spells WHERE can_upcast=1')).n,134);
+  await assert.rejects(()=>db.run('UPDATE spells SET can_upcast=1 WHERE level=0'));
+  await assert.rejects(()=>db.run('UPDATE spells SET can_upcast=2 WHERE id=8'));
+  const backfill=readFileSync(new URL('../database/backfill-upcast.sql',import.meta.url),'utf8');
+  assert.equal((await db.run(backfill)).changes,0);
+  await db.run('UPDATE spells SET can_upcast=0 WHERE id=8');
+  assert.equal((await db.run(backfill)).changes,1);
   const sqlite = openDatabase(':memory:');
   try {
     const columns = 'id,name,components_text,casting_time_text,range_text,duration_text,description_text,source_school_text,original_entry_json';

@@ -107,7 +107,7 @@ test('espaços por personagem: limites, concorrência, recuperação, configura�
  const cantrip=castable.find(s=>s.level===0),leveled=castable.find(s=>s.level===1);
  for(const spell of [cantrip,leveled])assert.equal((await request(`/api/characters/${id}/prepared-spells/${spell.id}`,{method:'PUT',token})).status,200);
  const usePath=`/api/characters/${id}/prepared-spells/${leveled.id}/use`;
- const casts=await Promise.all(Array.from({length:3},()=>request(usePath,{method:'POST',token})));
+ const casts=await Promise.all(Array.from({length:3},()=>request(usePath,{method:'POST',token,body:{replaceConcentration:true}})));
  assert.deepEqual(casts.map(r=>r.status).sort(),[200,200,409]);
  assert.equal((await request(path,{token})).data[0].used,2);
  const free=await request(`/api/characters/${id}/prepared-spells/${cantrip.id}/use`,{method:'POST',token});assert.equal(free.status,200);assert.equal(free.data.slot,null);
@@ -276,7 +276,7 @@ test('inicialização e reabertura não duplicam catálogo; sessões sobrevivem'
     assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM class_spells').get()).n,987);
     assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM users').get()).n,1);
     assert.equal(db.prepare('SELECT used FROM character_spell_slots WHERE character_id=1 AND level=1').get().used,2);
-    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').get()).n,1);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,3);db.close();
+    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').get()).n,1);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,5);db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -287,7 +287,56 @@ test('migração do catálogo existente da versão 1 preserva os dados',async()=
     db.exec(readFileSync(new URL('../database/001-catalog.sql',import.meta.url),'utf8'));
     db.exec(readFileSync(new URL('../database/seed.sql',import.meta.url),'utf8'));
     const original=(await db.prepare('SELECT description_text FROM spells WHERE id=2').get()).description_text;db.close();
-    db=openDatabase(path);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,3);
+    db=openDatabase(path);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,5);
     assert.equal((await db.prepare('SELECT description_text FROM spells WHERE id=2').get()).description_text,original);assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM users').get()).n,0);db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+
+test('conjuração superior, concentração persistida e desfazer atômico e isolado',async t=>{
+ const f=await fixture();t.after(f.close);const {request,register,db}=f;
+ const ana=await register('casting-ana'),beto=await register('casting-beto'),token=ana.token;
+ const id=(await request('/api/characters',{method:'POST',token,body:{name:'Mago',classId:2,level:5}})).data.id;
+ const base=`/api/characters/${id}`,slots=Array.from({length:9},(_,i)=>({level:i+1,total:i<3?4:0}));
+ await request(base+'/spell-slots',{method:'PUT',token,body:{slots}});
+ const candidates=await db.prepare(`SELECT DISTINCT s.id,s.level,s.duration_text AS duration FROM spells s JOIN class_spells cs ON cs.spell_id=s.id WHERE cs.class_id=2 AND s.level=1 AND s.can_upcast=1`).all();
+ const focus=candidates.filter(s=>/concentra[cç][aã]o/i.test(s.duration)).slice(0,2),plain=candidates.find(s=>!/concentra[cç][aã]o/i.test(s.duration));
+ assert.equal(focus.length,2);assert.ok(plain);
+ for(const sp of [...focus,plain])await request(base+`/prepared-spells/${sp.id}`,{method:'PUT',token});
+ const cast=(sp,body={})=>request(base+`/prepared-spells/${sp.id}/use`,{method:'POST',token,body});
+ const homebrew={name:'Teste de aprimoramento',level:1,schoolId:1,components:'V',castingTime:'Ação',range:'9 metros',duration:'Instantânea',description:'Texto preservado.',canUpcast:true};
+ const created=await request('/api/spells',{method:'POST',token,body:homebrew});assert.equal(created.status,201);assert.equal(created.data.canUpcast,true);
+ assert.equal((await request(`/api/spells/${created.data.id}`,{method:'PATCH',token,body:{level:0}})).status,400);
+ assert.equal((await request('/api/spells',{method:'POST',token,body:{...homebrew,canUpcast:'true'}})).status,400);
+ assert.equal((await request('/api/spells',{method:'POST',token,body:{...homebrew,level:0}})).status,400);
+ assert.equal((await request(`/api/spells/${created.data.id}`,{method:'PATCH',token,body:{canUpcast:false,level:0}})).data.canUpcast,false);
+
+ const blocked=await db.prepare('SELECT s.id FROM spells s JOIN class_spells cs ON cs.spell_id=s.id WHERE cs.class_id=2 AND s.level=1 AND s.can_upcast=0 LIMIT 1').get();
+ await request(base+`/prepared-spells/${blocked.id}`,{method:'PUT',token});
+ const denied=await cast(blocked,{slotLevel:2});assert.equal(denied.status,422);assert.equal(denied.error.code,'UPCAST_NOT_ALLOWED');
+ assert.equal((await request(base+'/spell-slots',{token})).data[1].used,0);
+ const listed=(await request(base+'/prepared-spells',{token})).data;
+ assert.equal(listed.find(s=>s.id===blocked.id).canUpcast,false);assert.equal(listed.find(s=>s.id===plain.id).canUpcast,true);
+ assert.equal((await cast(plain,{slotLevel:0})).status,400);
+ assert.equal((await cast(plain,{slotLevel:10})).status,400);
+ assert.equal((await cast(plain,{slotLevel:4})).status,409);
+ const first=await cast(focus[0],{slotLevel:2});assert.equal(first.status,200);assert.equal(first.data.slot.level,2);assert.equal(first.data.slot.used,1);
+ assert.equal(first.data.concentration.spellId,focus[0].id);
+ assert.equal((await request(base+'/casting',{token})).data.concentration.spellId,focus[0].id);
+ assert.equal((await cast(focus[1],{slotLevel:3})).status,409);
+ assert.equal((await request(base+'/spell-slots',{token})).data[2].used,0);
+ const second=await cast(focus[1],{slotLevel:3,replaceConcentration:true});assert.equal(second.status,200);assert.equal(second.data.concentration.spellId,focus[1].id);
+ assert.equal((await request(base+'/casting/undo',{method:'POST',token:beto.token,body:{useId:second.data.lastUse.id}})).status,404);
+ const undo=await request(base+'/casting/undo',{method:'POST',token,body:{useId:second.data.lastUse.id}});
+ assert.equal(undo.status,200);assert.equal(undo.data.slot.used,0);assert.equal(undo.data.concentration.spellId,focus[0].id);
+ assert.equal((await request(base+'/casting/undo',{method:'POST',token,body:{useId:second.data.lastUse.id}})).status,409);
+ const regular=await cast(plain);assert.equal(regular.data.concentration.spellId,focus[0].id);
+ await request(base+'/spell-slots/1',{method:'PATCH',token,body:{action:'recover'}});
+ assert.equal((await request(base+'/casting/undo',{method:'POST',token,body:{useId:regular.data.lastUse.id}})).status,409);
+ const concurrent=await Promise.all([cast(plain),cast(plain)]);assert.ok(concurrent.every(r=>r.status===200));
+ const latest=(await request(base+'/casting',{token})).data.lastUse;
+ const undos=await Promise.all([0,1].map(()=>request(base+'/casting/undo',{method:'POST',token,body:{useId:latest.id}})));
+ assert.deepEqual(undos.map(r=>r.status).sort(),[200,409]);
+ assert.equal((await request(base+'/concentration',{method:'DELETE',token:beto.token})).status,404);
+ const ended=await request(base+'/concentration',{method:'DELETE',token});assert.equal(ended.data.concentration,null);assert.equal(ended.data.lastUse,null);
 });

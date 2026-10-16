@@ -228,8 +228,25 @@ A leitura de espaços retorna também meta.configured, que indica se já existe 
 
 ### Usar uma magia preparada
 
-POST /api/characters/:id/prepared-spells/:spellId/use recebe um objeto vazio e verifica se a magia está preparada pelo personagem autenticado. Para círculo 1–9, desconta atomicamente um espaço do círculo da magia; sem espaços retorna 409 SLOT_LIMIT. Truques não gastam espaços. A resposta data contém spellId, level e slot (os contadores atualizados; null para truques). Magia não preparada retorna 422 SPELL_NOT_PREPARED. Não altera a lista preparada e não escolhe automaticamente um círculo superior.
+`POST /api/characters/:id/prepared-spells/:spellId/use` aceita `{ "slotLevel": 3, "replaceConcentration": true }`. Os campos são opcionais: sem `slotLevel`, usa o círculo original. Exige magia preparada e círculo entre o original e 9; truques aceitam somente 0 e não gastam espaços. Sem espaços, retorna `409 SLOT_LIMIT`; magia não preparada retorna `422 SPELL_NOT_PREPARED`.
+
+Magias cuja duração contém “Concentração” iniciam o controle de concentração. Se já houver uma ativa, exige `replaceConcentration: true` (`409 CONCENTRATION_ACTIVE` sem confirmação). Conjurar outras magias preserva a concentração. O texto original das magias permanece intacto. O controle não executa contagem regressiva nem testes de resistência automaticamente.
+
+- `GET /api/characters/:id/casting`: concentração e último uso persistidos no banco, com `concentration` e `lastUse` (ou `null`).
+- `DELETE /api/characters/:id/concentration`: encerra concentração e invalida o desfazer anterior.
+- `POST /api/characters/:id/casting/undo`, com `{ "useId": "UUID do último uso" }`: devolve o espaço usado e restaura a concentração anterior, atomicamente. Só o último uso pode ser desfeito, uma única vez. Configurar, gastar, recuperar ou restaurar espaços manualmente invalida esse desfazer. Conflitos retornam `409 UNDO_UNAVAILABLE`.
+
+A resposta de conjurar/desfazer inclui `slot` atualizado (ou `null`), `concentration` e `lastUse`. As rotas exigem propriedade do personagem e serializam alterações por personagem. A inicialização aplica automaticamente SQLite 4 / PostgreSQL 3, preservando os dados. Publique o backend antes do frontend.
 
 ### Cookie persistente
 
 Cadastro e login emitem grimorio_session com HttpOnly, SameSite=Lax, Path=/api e validade absoluta de 168 horas; Secure é aplicado em produção. GET /api/auth/me aceita o cookie, informa meta.expiresAt e mantém a expiração original. Logout revoga a sessão e expira o cookie. Operações autenticadas por cookie exigem Origin permitido para evitar CSRF. O gateway da Vercel encaminha o Origin original. CORS usa origens explícitas e Access-Control-Allow-Credentials. Tokens Bearer existentes continuam válidos até expirar.
+
+
+### Permissão para aprimoramento por círculo superior
+
+O campo `canUpcast` é booleano no contrato de magias e fica desativado por padrão. No banco, `can_upcast` aceita somente 0/1; apenas magias dos círculos 1–8 podem habilitá-lo. Homebrews podem configurar essa opção no cadastro/edição. A API rejeita círculo superior sem a permissão com `422 UPCAST_NOT_ALLOWED`, antes de gastar qualquer espaço.
+
+As migrações SQLite 5 / PostgreSQL 4 adicionam o campo e habilitam 134 magias oficiais identificadas pela seção “Usando um Espaço de Magia de Círculo Superior” do catálogo. Não modificam descrições, concentração ou magias homebrew. A interface oferece círculos superiores somente com `canUpcast: true`.
+
+A carga já é automática na inicialização. Para reaplicar a marcação das magias oficiais, execute no backend `npm run db:backfill-upcast`. O script usa `DATABASE_URL` (PostgreSQL/Supabase) ou `DATABASE_PATH` (SQLite) do `.env`, aplica migrações pendentes e executa o UPDATE idempotente de `database/backfill-upcast.sql`. No SQL Editor do Supabase, após migrar, execute `SET search_path TO grimorio;` seguido do conteúdo desse arquivo. A carga apenas habilita os IDs oficiais identificados; não desativa permissões configuradas manualmente.

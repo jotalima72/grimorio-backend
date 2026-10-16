@@ -11,6 +11,7 @@
     "dev": "node --watch --env-file-if-exists=.env src/server.js",
     "test": "node --test test/*.test.js && node scripts/test-postgres.js",
     "test:postgres": "node scripts/test-postgres.js",
+    "db:backfill-upcast": "node --env-file-if-exists=.env scripts/backfill-upcast.js",
     "db:migrate": "node --env-file-if-exists=.env scripts/migrate.js",
     "check": "node --check src/app.js && node --check src/server.js"
   },

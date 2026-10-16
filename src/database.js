@@ -10,7 +10,7 @@ export function openDatabase(path = resolve(root, 'data/magias.sqlite')) {
   try {
     db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');
     const version = db.prepare('PRAGMA user_version').get().user_version;
-    if (version > 3) throw new Error('Banco possui versão mais recente que esta API.');
+    if (version > 5) throw new Error('Banco possui versão mais recente que esta API.');
     if (version === 0) {
       if (db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").get()) throw new Error('Banco sem versão contém tabelas. Use um banco novo ou o catálogo versão 1.');
       // Schema e carga são separados; numa falha de carga, o schema é removido.
@@ -26,6 +26,8 @@ export function openDatabase(path = resolve(root, 'data/magias.sqlite')) {
     }
     if (db.prepare('PRAGMA user_version').get().user_version === 1) db.exec(read('002-sessions.sql'));
     if (db.prepare('PRAGMA user_version').get().user_version === 2) db.exec(read('003-spell-slots.sql'));
+    if (db.prepare('PRAGMA user_version').get().user_version === 3) db.exec(read('004-casting.sql'));
+    if (db.prepare('PRAGMA user_version').get().user_version === 4) db.exec(read('005-upcast.sql'));
     if (path !== ':memory:') db.exec('PRAGMA journal_mode=WAL;');
     return db;
   } catch (error) { db.close(); throw error; }
