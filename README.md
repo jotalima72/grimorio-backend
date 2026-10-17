@@ -250,3 +250,10 @@ O campo `canUpcast` é booleano no contrato de magias e fica desativado por padr
 As migrações SQLite 5 / PostgreSQL 4 adicionam o campo e habilitam 134 magias oficiais identificadas pela seção “Usando um Espaço de Magia de Círculo Superior” do catálogo. Não modificam descrições, concentração ou magias homebrew. A interface oferece círculos superiores somente com `canUpcast: true`.
 
 A carga já é automática na inicialização. Para reaplicar a marcação das magias oficiais, execute no backend `npm run db:backfill-upcast`. O script usa `DATABASE_URL` (PostgreSQL/Supabase) ou `DATABASE_PATH` (SQLite) do `.env`, aplica migrações pendentes e executa o UPDATE idempotente de `database/backfill-upcast.sql`. No SQL Editor do Supabase, após migrar, execute `SET search_path TO grimorio;` seguido do conteúdo desse arquivo. A carga apenas habilita os IDs oficiais identificados; não desativa permissões configuradas manualmente.
+
+
+### Atributos de conjuração do personagem
+
+POST/PATCH `/api/characters` / `/api/characters/:id` aceitam `spellcastingAbility` (`str`, `dex`, `con`, `int`, `wis`, `cha`) e `spellcastingScore` (inteiro de 1 a 30). São opcionais e devem estar ambos definidos ou ambos `null`. PATCH preserva campos omitidos. Para remover a configuração envie ambos `null`.
+
+GET/listagem/criação/edição retornam também `proficiencyBonus` (2 a 6 conforme nível), `spellcastingModifier`, `spellSaveDc` e `spellAttackBonus`. O modificador é `floor((score-10)/2)`, CD é `8 + proficiência + modificador` e ataque é `proficiência + modificador`. Sem configuração, os três últimos são `null`. Não inclui bônus de itens ou outras características. Alterar o nível recalcula os valores. Personagens existentes permanecem sem atributo definido; as migrações SQLite 6 / PostgreSQL 5 preservam seus dados e listas.

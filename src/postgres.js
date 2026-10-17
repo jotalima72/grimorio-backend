@@ -31,7 +31,7 @@ export async function migratePostgres(client) {
     const rows = await tx.unsafe(
       "SELECT version,checksum FROM schema_migrations ORDER BY version",
     );
-    if (rows.some((row) => row.version > 4))
+    if (rows.some((row) => row.version > 5))
       throw new Error(
         "Banco PostgreSQL possui versão mais recente que esta API.",
       );
@@ -74,23 +74,46 @@ export async function migratePostgres(client) {
         [slotsChecksum],
       );
     }
-    const casting = read('postgres/003-casting.sql');
-    const castingChecksum = createHash('sha256').update(casting).digest('hex');
-    const castingApplied = rows.find(row => row.version === 3);
+    const casting = read("postgres/003-casting.sql");
+    const castingChecksum = createHash("sha256").update(casting).digest("hex");
+    const castingApplied = rows.find((row) => row.version === 3);
     if (castingApplied) {
-      if (castingApplied.checksum !== castingChecksum) throw new Error('A migração de conjuração aplicada foi alterada.');
+      if (castingApplied.checksum !== castingChecksum)
+        throw new Error("A migração de conjuração aplicada foi alterada.");
     } else {
       await tx.unsafe(casting);
-      await tx.unsafe('INSERT INTO schema_migrations(version,checksum) VALUES(3,$1)', [castingChecksum]);
+      await tx.unsafe(
+        "INSERT INTO schema_migrations(version,checksum) VALUES(3,$1)",
+        [castingChecksum],
+      );
     }
-    const upcast = read('postgres/004-upcast.sql');
-    const upcastChecksum = createHash('sha256').update(upcast).digest('hex');
-    const upcastApplied = rows.find(row => row.version === 4);
+    const upcast = read("postgres/004-upcast.sql");
+    const upcastChecksum = createHash("sha256").update(upcast).digest("hex");
+    const upcastApplied = rows.find((row) => row.version === 4);
     if (upcastApplied) {
-      if (upcastApplied.checksum !== upcastChecksum) throw new Error('A migração de círculo superior aplicada foi alterada.');
+      if (upcastApplied.checksum !== upcastChecksum)
+        throw new Error(
+          "A migração de círculo superior aplicada foi alterada.",
+        );
     } else {
       await tx.unsafe(upcast);
-      await tx.unsafe('INSERT INTO schema_migrations(version,checksum) VALUES(4,$1)', [upcastChecksum]);
+      await tx.unsafe(
+        "INSERT INTO schema_migrations(version,checksum) VALUES(4,$1)",
+        [upcastChecksum],
+      );
+    }
+    const magic = read("postgres/005-character-magic.sql");
+    const magicChecksum = createHash("sha256").update(magic).digest("hex");
+    const magicApplied = rows.find((row) => row.version === 5);
+    if (magicApplied) {
+      if (magicApplied.checksum !== magicChecksum)
+        throw new Error("A migração de atributos de conjuração foi alterada.");
+    } else {
+      await tx.unsafe(magic);
+      await tx.unsafe(
+        "INSERT INTO schema_migrations(version,checksum) VALUES(5,$1)",
+        [magicChecksum],
+      );
     }
   });
 }

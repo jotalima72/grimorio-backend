@@ -10,7 +10,7 @@ test('PostgreSQL: migração repetível, sequências, texto intacto e rollback',
   const { adapter: db, client } = await postgresFixture();
   t.after(() => db.close());
   await migratePostgres(client);
-  assert.equal((await db.get('SELECT COUNT(*) AS n FROM schema_migrations')).n, 4);
+  assert.equal((await db.get('SELECT COUNT(*) AS n FROM schema_migrations')).n, 5);
   assert.equal((await db.get('SELECT COUNT(*) AS n FROM spells')).n, 391);
   assert.equal((await db.get('SELECT COUNT(*) AS n FROM spells WHERE can_upcast=1')).n,134);
   await assert.rejects(()=>db.run('UPDATE spells SET can_upcast=1 WHERE level=0'));

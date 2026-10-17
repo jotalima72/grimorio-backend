@@ -276,7 +276,7 @@ test('inicialização e reabertura não duplicam catálogo; sessões sobrevivem'
     assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM class_spells').get()).n,987);
     assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM users').get()).n,1);
     assert.equal(db.prepare('SELECT used FROM character_spell_slots WHERE character_id=1 AND level=1').get().used,2);
-    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').get()).n,1);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,5);db.close();
+    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').get()).n,1);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,6);db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -287,7 +287,7 @@ test('migração do catálogo existente da versão 1 preserva os dados',async()=
     db.exec(readFileSync(new URL('../database/001-catalog.sql',import.meta.url),'utf8'));
     db.exec(readFileSync(new URL('../database/seed.sql',import.meta.url),'utf8'));
     const original=(await db.prepare('SELECT description_text FROM spells WHERE id=2').get()).description_text;db.close();
-    db=openDatabase(path);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,5);
+    db=openDatabase(path);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,6);
     assert.equal((await db.prepare('SELECT description_text FROM spells WHERE id=2').get()).description_text,original);assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM users').get()).n,0);db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
@@ -339,4 +339,22 @@ test('conjuração superior, concentração persistida e desfazer atômico e iso
  assert.deepEqual(undos.map(r=>r.status).sort(),[200,409]);
  assert.equal((await request(base+'/concentration',{method:'DELETE',token:beto.token})).status,404);
  const ended=await request(base+'/concentration',{method:'DELETE',token});assert.equal(ended.data.concentration,null);assert.equal(ended.data.lastUse,null);
+});
+
+
+test('atributos de conjuração: cálculos, evolução, validação e isolamento',async t=>{
+ const f=await fixture();t.after(f.close);const {request,register}=f;
+ const ana=await register('magic-stats-ana'),beto=await register('magic-stats-beto'),token=ana.token;
+ const created=await request('/api/characters',{method:'POST',token,body:{name:'Mago',classId:2,level:5,spellcastingAbility:'int',spellcastingScore:16}});
+ assert.equal(created.status,201);const id=created.data.id,path=`/api/characters/${id}`;
+ assert.equal(created.data.proficiencyBonus,3);assert.equal(created.data.spellcastingModifier,3);assert.equal(created.data.spellSaveDc,14);assert.equal(created.data.spellAttackBonus,6);
+ const listed=(await request('/api/characters',{token})).data.find(c=>c.id===id);assert.equal(listed.spellSaveDc,14);
+ const leveled=await request(path,{method:'PATCH',token,body:{level:9}});assert.equal(leveled.data.proficiencyBonus,4);assert.equal(leveled.data.spellSaveDc,15);
+ const negative=await request(path,{method:'PATCH',token,body:{spellcastingScore:7}});assert.equal(negative.data.spellcastingModifier,-2);assert.equal(negative.data.spellAttackBonus,2);
+ for(const body of [{spellcastingScore:0},{spellcastingScore:31},{spellcastingScore:16.5},{spellcastingAbility:'invalid'},{spellcastingScore:null},{spellcastingAbility:null}])assert.equal((await request(path,{method:'PATCH',token,body})).status,400);
+ assert.equal((await request(path,{token:beto.token})).status,404);
+ assert.equal((await request(path,{method:'PATCH',token:beto.token,body:{spellcastingScore:20}})).status,404);
+ const clear=await request(path,{method:'PATCH',token,body:{spellcastingAbility:null,spellcastingScore:null}});assert.equal(clear.data.spellSaveDc,null);assert.equal(clear.data.spellAttackBonus,null);assert.equal(clear.data.proficiencyBonus,4);
+ const existing=await request('/api/characters',{method:'POST',token,body:{name:'Sem atributo',classId:2}});assert.equal(existing.data.spellcastingAbility,null);assert.equal(existing.data.spellcastingModifier,null);
+ for(const level of [1,4,5,8,9,12,13,16,17,20]){const r=await request(path,{method:'PATCH',token,body:{level,spellcastingAbility:'cha',spellcastingScore:20}});assert.equal(r.data.proficiencyBonus,2+Math.floor((level-1)/4));assert.equal(r.data.spellSaveDc,13+r.data.proficiencyBonus);}
 });

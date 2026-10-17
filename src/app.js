@@ -1,4 +1,4 @@
-import { readSessionCookie, sessionCookie } from './session-cookie.js';
+import { readSessionCookie, sessionCookie } from "./session-cookie.js";
 import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
 import {
@@ -99,16 +99,57 @@ export function createApp({
       fail(403, "FORBIDDEN", "Use uma origem sua.");
     return s;
   }
+  function characterMagic(c) {
+    const proficiencyBonus = 2 + Math.floor((c.level - 1) / 4);
+    const spellcastingModifier =
+      c.spellcastingScore === null
+        ? null
+        : Math.floor((c.spellcastingScore - 10) / 2);
+    return {
+      ...c,
+      proficiencyBonus,
+      spellcastingModifier,
+      spellSaveDc:
+        spellcastingModifier === null
+          ? null
+          : 8 + proficiencyBonus + spellcastingModifier,
+      spellAttackBonus:
+        spellcastingModifier === null
+          ? null
+          : proficiencyBonus + spellcastingModifier,
+    };
+  }
+  function magicInput(
+    body,
+    current = { spellcastingAbility: null, spellcastingScore: null },
+  ) {
+    const ability =
+      body.spellcastingAbility === undefined
+        ? current.spellcastingAbility
+        : body.spellcastingAbility;
+    const score =
+      body.spellcastingScore === undefined
+        ? current.spellcastingScore
+        : body.spellcastingScore;
+    if (ability === null && score === null) return { ability, score };
+    if (!["str", "dex", "con", "int", "wis", "cha"].includes(ability))
+      fail(
+        400,
+        "VALIDATION_ERROR",
+        "Escolha um atributo de conjuração válido e informe seu valor.",
+      );
+    return { ability, score: integer(score, "spellcastingScore", 1, 30) };
+  }
   async function character(id, userId) {
     const c = await get(
-      `SELECT c.id,c.name,c.level,c.class_id AS classId,cl.name AS class,
+      `SELECT c.id,c.name,c.level,c.spellcasting_ability AS spellcastingAbility,c.spellcasting_score AS spellcastingScore,c.class_id AS classId,cl.name AS class,
      c.user_id AS userId,c.created_at AS createdAt FROM characters c
      JOIN classes cl ON cl.id=c.class_id WHERE c.id=? AND c.user_id=?`,
       id,
       userId,
     );
     if (!c) fail(404, "NOT_FOUND", "Personagem não encontrado.");
-    return c;
+    return characterMagic(c);
   }
   async function classRecord(id, userId) {
     const c = await get(
@@ -133,7 +174,7 @@ export function createApp({
       userId,
       userId,
     );
-    s.canUpcast=!!s.canUpcast;
+    s.canUpcast = !!s.canUpcast;
     return s;
   }
   async function homebrewSource(userId) {
@@ -175,9 +216,10 @@ export function createApp({
     for (const field of spellFields) {
       if (partial && body[field] === undefined) continue;
       if (field === "canUpcast") {
-        const value=body[field]===undefined?false:body[field];
-        if(typeof value!=='boolean')fail(400,'VALIDATION_ERROR','canUpcast deve ser booleano.');
-        result[field]=value?1:0;
+        const value = body[field] === undefined ? false : body[field];
+        if (typeof value !== "boolean")
+          fail(400, "VALIDATION_ERROR", "canUpcast deve ser booleano.");
+        result[field] = value ? 1 : 0;
       } else if (field === "imagePath") {
         const v = body[field] ?? null;
         if (
@@ -275,7 +317,10 @@ export function createApp({
     },
     true,
   );
-  route("GET", "/api/auth/me", async ({ user }) => ({ data: userView(user), meta:{expiresAt:new Date(user.sessionExpiresAt).toISOString()} }));
+  route("GET", "/api/auth/me", async ({ user }) => ({
+    data: userView(user),
+    meta: { expiresAt: new Date(user.sessionExpiresAt).toISOString() },
+  }));
   route("POST", "/api/auth/logout", async ({ session }) => {
     await run("DELETE FROM sessions WHERE token_hash=?", session);
     return { status: 204 };
@@ -422,28 +467,39 @@ export function createApp({
     },
   );
   route("GET", "/api/characters", async ({ user }) => ({
-    data: await all(
-      `SELECT c.id,c.name,c.level,c.class_id AS classId,cl.name AS class,c.created_at AS createdAt,
+    data: (
+      await all(
+        `SELECT c.id,c.name,c.level,c.spellcasting_ability AS spellcastingAbility,c.spellcasting_score AS spellcastingScore,c.class_id AS classId,cl.name AS class,c.created_at AS createdAt,
    (SELECT COUNT(*) FROM prepared_spells p WHERE p.character_id=c.id) AS preparedCount
    FROM characters c JOIN classes cl ON cl.id=c.class_id WHERE c.user_id=? ORDER BY c.id`,
-      user.id,
-    ),
+        user.id,
+      )
+    ).map(characterMagic),
   }));
   route("POST", "/api/characters", async ({ body, user }) => {
-    object(body, ["name", "classId", "level"]);
+    object(body, [
+      "name",
+      "classId",
+      "level",
+      "spellcastingAbility",
+      "spellcastingScore",
+    ]);
     const name = string(body.name, "name"),
       classId = integer(body.classId, "classId"),
       level =
         body.level === undefined ? 1 : integer(body.level, "level", 1, 20);
+    const magic = magicInput(body);
     await classRecord(classId, user.id);
     const id = Number(
       (
         await run(
-          "INSERT INTO characters(name,user_id,class_id,level) VALUES(?,?,?,?)",
+          "INSERT INTO characters(name,user_id,class_id,level,spellcasting_ability,spellcasting_score) VALUES(?,?,?,?,?,?)",
           name,
           user.id,
           classId,
           level,
+          magic.ability,
+          magic.score,
         )
       ).lastInsertRowid,
     );
@@ -453,9 +509,25 @@ export function createApp({
     data: await character(params.id, user.id),
   }));
   route("PATCH", "/api/characters/:id", async ({ params, body, user }) => {
-    object(body, ["name", "classId", "level", "clearPrepared"]);
+    object(body, [
+      "name",
+      "classId",
+      "level",
+      "clearPrepared",
+      "spellcastingAbility",
+      "spellcastingScore",
+    ]);
     const c = await character(params.id, user.id);
-    if (!["name", "classId", "level"].some((k) => body[k] !== undefined))
+    const magic = magicInput(body, c);
+    if (
+      ![
+        "name",
+        "classId",
+        "level",
+        "spellcastingAbility",
+        "spellcastingScore",
+      ].some((k) => body[k] !== undefined)
+    )
       fail(400, "VALIDATION_ERROR", "Informe um campo do personagem.");
     if (
       body.clearPrepared !== undefined &&
@@ -490,10 +562,12 @@ export function createApp({
       if (changing && body.clearPrepared === true)
         await run("DELETE FROM prepared_spells WHERE character_id=?", c.id);
       await run(
-        "UPDATE characters SET name=?,level=?,class_id=? WHERE id=?",
+        "UPDATE characters SET name=?,level=?,class_id=?,spellcasting_ability=?,spellcasting_score=? WHERE id=?",
         name,
         level,
         classId,
+        magic.ability,
+        magic.score,
         c.id,
       );
       return { data: await character(c.id, user.id) };
@@ -611,7 +685,7 @@ export function createApp({
         s.isPrepared = prepared.has(s.id);
       }
     }
-    for(const s of data)s.canUpcast=!!s.canUpcast;
+    for (const s of data) s.canUpcast = !!s.canUpcast;
     return { data, meta: { total, limit, offset } };
   });
   route("GET", "/api/spells/:id", async ({ params, user }) => ({
@@ -621,7 +695,12 @@ export function createApp({
     object(body, [...spellFields, "classIds"]);
     const values = await validateSpell(body),
       classIds = body.classIds === undefined ? [] : ids(body.classIds);
-    if(values.canUpcast&&(values.level===0||values.level===9))fail(400,'VALIDATION_ERROR','Só magias do 1º ao 8º círculo podem permitir aprimoramento por círculo superior.');
+    if (values.canUpcast && (values.level === 0 || values.level === 9))
+      fail(
+        400,
+        "VALIDATION_ERROR",
+        "Só magias do 1º ao 8º círculo podem permitir aprimoramento por círculo superior.",
+      );
     for (const id of classIds) await classRecord(id, user.id);
     return await transaction(db, async () => {
       const sourceId = await homebrewSource(user.id);
@@ -654,7 +733,15 @@ export function createApp({
       fail(403, "FORBIDDEN", "Só é permitido editar uma magia homebrew sua.");
     const values = await validateSpell(body, true),
       fields = Object.keys(values);
-    if((values.canUpcast??s.canUpcast)&&[0,9].includes(values.level??s.level))fail(400,'VALIDATION_ERROR','Desative o aprimoramento para truques e magias do 9º círculo.');
+    if (
+      (values.canUpcast ?? s.canUpcast) &&
+      [0, 9].includes(values.level ?? s.level)
+    )
+      fail(
+        400,
+        "VALIDATION_ERROR",
+        "Desative o aprimoramento para truques e magias do 9º círculo.",
+      );
     const updates = fields.map((k) => columns[k] + "=?"),
       args = fields.map((k) => values[k]);
     if (values.name !== undefined) {
@@ -671,64 +758,193 @@ export function createApp({
     return { data: await spell(s.id, user.id) };
   });
   async function castingView(id) {
-    const row = await get(`SELECT c.concentration_spell_id AS spellId,s.name,s.duration_text AS duration,c.last_use AS lastUse
-      FROM character_casting c LEFT JOIN spells s ON s.id=c.concentration_spell_id WHERE c.character_id=?`,id);
+    const row = await get(
+      `SELECT c.concentration_spell_id AS spellId,s.name,s.duration_text AS duration,c.last_use AS lastUse
+      FROM character_casting c LEFT JOIN spells s ON s.id=c.concentration_spell_id WHERE c.character_id=?`,
+      id,
+    );
     const last = row?.lastUse ? JSON.parse(row.lastUse) : null;
-    return {concentration: row?.spellId ? {spellId:row.spellId,name:row.name,duration:row.duration} : null,
-      lastUse: last ? {id:last.id,spellId:last.spellId,name:last.name,level:last.level} : null};
+    return {
+      concentration: row?.spellId
+        ? { spellId: row.spellId, name: row.name, duration: row.duration }
+        : null,
+      lastUse: last
+        ? {
+            id: last.id,
+            spellId: last.spellId,
+            name: last.name,
+            level: last.level,
+          }
+        : null,
+    };
   }
   async function lockCasting(id) {
     // Serializa conjurações e alterações de espaços do mesmo personagem no PostgreSQL.
-    await run('UPDATE characters SET name=name WHERE id=?',id);
-    await run('INSERT INTO character_casting(character_id) VALUES(?) ON CONFLICT(character_id) DO NOTHING',id);
+    await run("UPDATE characters SET name=name WHERE id=?", id);
+    await run(
+      "INSERT INTO character_casting(character_id) VALUES(?) ON CONFLICT(character_id) DO NOTHING",
+      id,
+    );
   }
-  route('GET','/api/characters/:id/casting',async({params,user})=>{
-    await character(params.id,user.id);return {data:await castingView(params.id)};
+  route("GET", "/api/characters/:id/casting", async ({ params, user }) => {
+    await character(params.id, user.id);
+    return { data: await castingView(params.id) };
   });
-  route('DELETE','/api/characters/:id/concentration',async({params,user})=>{
-    await character(params.id,user.id);
-    return transaction(db,async()=>{await lockCasting(params.id);
-      await run('UPDATE character_casting SET concentration_spell_id=NULL,last_use=NULL WHERE character_id=?',params.id);
-      return {data:await castingView(params.id)};
-    });
-  });
-  route('POST','/api/characters/:id/casting/undo',async({params,body,user})=>{
-    object(body,['useId']);const useId=string(body.useId,'useId',100);await character(params.id,user.id);
-    return transaction(db,async()=>{await lockCasting(params.id);
-      const row=await get('SELECT last_use AS lastUse FROM character_casting WHERE character_id=?',params.id);
-      const last=row.lastUse?JSON.parse(row.lastUse):null;
-      if(!last||last.id!==useId)fail(409,'UNDO_UNAVAILABLE','Este uso não pode mais ser desfeito. Atualize a página.');
-      if(last.level>0){
-        const result=await run('UPDATE character_spell_slots SET used=used-1 WHERE character_id=? AND level=? AND used>0',params.id,last.level);
-        if(!result.changes)fail(409,'UNDO_UNAVAILABLE','O espaço já foi recuperado.');
-      }
-      await run('UPDATE character_casting SET concentration_spell_id=?,last_use=NULL WHERE character_id=?',last.previousConcentration,params.id);
-      return {data:{...await castingView(params.id),slot:last.level?(await slotView(params.id)).find(r=>r.level===last.level):null}};
-    });
-  });
-  route('POST','/api/characters/:id/prepared-spells/:spellId/use',async({params,body,user})=>{
-    object(body,['slotLevel','replaceConcentration']);await character(params.id,user.id);
-    if(body.replaceConcentration!==undefined&&typeof body.replaceConcentration!=='boolean')fail(400,'VALIDATION_ERROR','replaceConcentration deve ser booleano.');
-    return transaction(db,async()=>{
-      await lockCasting(params.id);
-      const prepared=await get(`SELECT s.level,s.name,s.can_upcast AS canUpcast,s.duration_text AS duration FROM prepared_spells p
+  route(
+    "DELETE",
+    "/api/characters/:id/concentration",
+    async ({ params, user }) => {
+      await character(params.id, user.id);
+      return transaction(db, async () => {
+        await lockCasting(params.id);
+        await run(
+          "UPDATE character_casting SET concentration_spell_id=NULL,last_use=NULL WHERE character_id=?",
+          params.id,
+        );
+        return { data: await castingView(params.id) };
+      });
+    },
+  );
+  route(
+    "POST",
+    "/api/characters/:id/casting/undo",
+    async ({ params, body, user }) => {
+      object(body, ["useId"]);
+      const useId = string(body.useId, "useId", 100);
+      await character(params.id, user.id);
+      return transaction(db, async () => {
+        await lockCasting(params.id);
+        const row = await get(
+          "SELECT last_use AS lastUse FROM character_casting WHERE character_id=?",
+          params.id,
+        );
+        const last = row.lastUse ? JSON.parse(row.lastUse) : null;
+        if (!last || last.id !== useId)
+          fail(
+            409,
+            "UNDO_UNAVAILABLE",
+            "Este uso não pode mais ser desfeito. Atualize a página.",
+          );
+        if (last.level > 0) {
+          const result = await run(
+            "UPDATE character_spell_slots SET used=used-1 WHERE character_id=? AND level=? AND used>0",
+            params.id,
+            last.level,
+          );
+          if (!result.changes)
+            fail(409, "UNDO_UNAVAILABLE", "O espaço já foi recuperado.");
+        }
+        await run(
+          "UPDATE character_casting SET concentration_spell_id=?,last_use=NULL WHERE character_id=?",
+          last.previousConcentration,
+          params.id,
+        );
+        return {
+          data: {
+            ...(await castingView(params.id)),
+            slot: last.level
+              ? (await slotView(params.id)).find((r) => r.level === last.level)
+              : null,
+          },
+        };
+      });
+    },
+  );
+  route(
+    "POST",
+    "/api/characters/:id/prepared-spells/:spellId/use",
+    async ({ params, body, user }) => {
+      object(body, ["slotLevel", "replaceConcentration"]);
+      await character(params.id, user.id);
+      if (
+        body.replaceConcentration !== undefined &&
+        typeof body.replaceConcentration !== "boolean"
+      )
+        fail(
+          400,
+          "VALIDATION_ERROR",
+          "replaceConcentration deve ser booleano.",
+        );
+      return transaction(db, async () => {
+        await lockCasting(params.id);
+        const prepared = await get(
+          `SELECT s.level,s.name,s.can_upcast AS canUpcast,s.duration_text AS duration FROM prepared_spells p
        JOIN class_spells cs ON cs.id=p.class_spell_id JOIN spells s ON s.id=cs.spell_id
-       WHERE p.character_id=? AND s.id=?`,params.id,params.spellId);
-      if(!prepared)fail(422,'SPELL_NOT_PREPARED','Prepare esta magia antes de usá-la.');
-      const level=body.slotLevel===undefined?prepared.level:integer(body.slotLevel,'slotLevel',prepared.level,prepared.level===0?0:9);
-      if(level>prepared.level&&!prepared.canUpcast)fail(422,'UPCAST_NOT_ALLOWED','Esta magia não permite aprimoramento por círculo superior.');
-      const previous=await get('SELECT concentration_spell_id AS spellId FROM character_casting WHERE character_id=?',params.id);
-      const concentration=/concentra[cç][aã]o/i.test(prepared.duration);
-      if(concentration&&previous.spellId&&!body.replaceConcentration)fail(409,'CONCENTRATION_ACTIVE','Você já está concentrando em uma magia. Confirme a substituição.');
-      if(level>0){
-        const result=await run('UPDATE character_spell_slots SET used=used+1 WHERE character_id=? AND level=? AND used<total',params.id,level);
-        if(!result.changes)fail(409,'SLOT_LIMIT','Não há espaços restantes no círculo escolhido.');
-      }
-      const last={id:randomUUID(),spellId:params.spellId,name:prepared.name,level,previousConcentration:previous.spellId};
-      await run('UPDATE character_casting SET concentration_spell_id=?,last_use=? WHERE character_id=?',concentration?params.spellId:previous.spellId,JSON.stringify(last),params.id);
-      return {data:{spellId:params.spellId,level,slot:level?(await slotView(params.id)).find(row=>row.level===level):null,...await castingView(params.id)}};
-    });
-  });
+       WHERE p.character_id=? AND s.id=?`,
+          params.id,
+          params.spellId,
+        );
+        if (!prepared)
+          fail(
+            422,
+            "SPELL_NOT_PREPARED",
+            "Prepare esta magia antes de usá-la.",
+          );
+        const level =
+          body.slotLevel === undefined
+            ? prepared.level
+            : integer(
+                body.slotLevel,
+                "slotLevel",
+                prepared.level,
+                prepared.level === 0 ? 0 : 9,
+              );
+        if (level > prepared.level && !prepared.canUpcast)
+          fail(
+            422,
+            "UPCAST_NOT_ALLOWED",
+            "Esta magia não permite aprimoramento por círculo superior.",
+          );
+        const previous = await get(
+          "SELECT concentration_spell_id AS spellId FROM character_casting WHERE character_id=?",
+          params.id,
+        );
+        const concentration = /concentra[cç][aã]o/i.test(prepared.duration);
+        if (concentration && previous.spellId && !body.replaceConcentration)
+          fail(
+            409,
+            "CONCENTRATION_ACTIVE",
+            "Você já está concentrando em uma magia. Confirme a substituição.",
+          );
+        if (level > 0) {
+          const result = await run(
+            "UPDATE character_spell_slots SET used=used+1 WHERE character_id=? AND level=? AND used<total",
+            params.id,
+            level,
+          );
+          if (!result.changes)
+            fail(
+              409,
+              "SLOT_LIMIT",
+              "Não há espaços restantes no círculo escolhido.",
+            );
+        }
+        const last = {
+          id: randomUUID(),
+          spellId: params.spellId,
+          name: prepared.name,
+          level,
+          previousConcentration: previous.spellId,
+        };
+        await run(
+          "UPDATE character_casting SET concentration_spell_id=?,last_use=? WHERE character_id=?",
+          concentration ? params.spellId : previous.spellId,
+          JSON.stringify(last),
+          params.id,
+        );
+        return {
+          data: {
+            spellId: params.spellId,
+            level,
+            slot: level
+              ? (await slotView(params.id)).find((row) => row.level === level)
+              : null,
+            ...(await castingView(params.id)),
+          },
+        };
+      });
+    },
+  );
   async function slotView(id) {
     const rows = await all(
       "SELECT level,total,used FROM character_spell_slots WHERE character_id=? ORDER BY level",
@@ -746,8 +962,11 @@ export function createApp({
   }
   route("GET", "/api/characters/:id/spell-slots", async ({ params, user }) => {
     await character(params.id, user.id);
-    const configured=!!(await get('SELECT 1 FROM character_spell_slots WHERE character_id=? LIMIT 1',params.id));
-    return { data: await slotView(params.id), meta:{configured} };
+    const configured = !!(await get(
+      "SELECT 1 FROM character_spell_slots WHERE character_id=? LIMIT 1",
+      params.id,
+    ));
+    return { data: await slotView(params.id), meta: { configured } };
   });
   route(
     "PUT",
@@ -768,7 +987,10 @@ export function createApp({
       await character(params.id, user.id);
       return await transaction(db, async () => {
         await lockCasting(params.id);
-        await run('UPDATE character_casting SET last_use=NULL WHERE character_id=?',params.id);
+        await run(
+          "UPDATE character_casting SET last_use=NULL WHERE character_id=?",
+          params.id,
+        );
         for (const row of slots) {
           const result = await run(
             `INSERT INTO character_spell_slots(character_id,level,total,used) VALUES(?,?,?,0)
@@ -797,40 +1019,43 @@ export function createApp({
       const level = integer(params.level, "level", 1, 9);
       if ((body.total === undefined) === (body.action === undefined))
         fail(400, "VALIDATION_ERROR", "Informe total ou action.");
-      return transaction(db,async()=>{
-      await lockCasting(params.id);
-      let result;
-      if (body.total !== undefined) {
-        const total = integer(body.total, "total", 0, 20);
-        result = await run(
-          `INSERT INTO character_spell_slots(character_id,level,total,used) VALUES(?,?,?,0)
+      return transaction(db, async () => {
+        await lockCasting(params.id);
+        let result;
+        if (body.total !== undefined) {
+          const total = integer(body.total, "total", 0, 20);
+          result = await run(
+            `INSERT INTO character_spell_slots(character_id,level,total,used) VALUES(?,?,?,0)
        ON CONFLICT(character_id,level) DO UPDATE SET total=excluded.total WHERE character_spell_slots.used<=excluded.total`,
+            params.id,
+            level,
+            total,
+          );
+        } else {
+          if (!["spend", "recover"].includes(body.action))
+            fail(400, "VALIDATION_ERROR", "action deve ser spend ou recover.");
+          const delta = body.action === "spend" ? 1 : -1;
+          result = await run(
+            "UPDATE character_spell_slots SET used=used+? WHERE character_id=? AND level=? AND used+? BETWEEN 0 AND total",
+            delta,
+            params.id,
+            level,
+            delta,
+          );
+        }
+        if (!result.changes)
+          fail(
+            409,
+            "SLOT_LIMIT",
+            "Não há espaços para essa alteração. O total não pode ser menor que a quantidade gasta.",
+          );
+        await run(
+          "UPDATE character_casting SET last_use=NULL WHERE character_id=?",
           params.id,
-          level,
-          total,
         );
-      } else {
-        if (!["spend", "recover"].includes(body.action))
-          fail(400, "VALIDATION_ERROR", "action deve ser spend ou recover.");
-        const delta = body.action === "spend" ? 1 : -1;
-        result = await run(
-          "UPDATE character_spell_slots SET used=used+? WHERE character_id=? AND level=? AND used+? BETWEEN 0 AND total",
-          delta,
-          params.id,
-          level,
-          delta,
-        );
-      }
-      if (!result.changes)
-        fail(
-          409,
-          "SLOT_LIMIT",
-          "Não há espaços para essa alteração. O total não pode ser menor que a quantidade gasta.",
-        );
-      await run('UPDATE character_casting SET last_use=NULL WHERE character_id=?',params.id);
-      return {
-        data: (await slotView(params.id)).find((s) => s.level === level),
-      };
+        return {
+          data: (await slotView(params.id)).find((s) => s.level === level),
+        };
       });
     },
   );
@@ -840,10 +1065,17 @@ export function createApp({
     async ({ params, body, user }) => {
       object(body, []);
       await character(params.id, user.id);
-      return transaction(db,async()=>{await lockCasting(params.id);
-      await run('UPDATE character_spell_slots SET used=0 WHERE character_id=?',params.id);
-      await run('UPDATE character_casting SET last_use=NULL WHERE character_id=?',params.id);
-      return {data:await slotView(params.id)};
+      return transaction(db, async () => {
+        await lockCasting(params.id);
+        await run(
+          "UPDATE character_spell_slots SET used=0 WHERE character_id=?",
+          params.id,
+        );
+        await run(
+          "UPDATE character_casting SET last_use=NULL WHERE character_id=?",
+          params.id,
+        );
+        return { data: await slotView(params.id) };
       });
     },
   );
@@ -861,7 +1093,7 @@ export function createApp({
      WHERE p.character_id=? ORDER BY s.level,s.search_name,s.id`,
         params.id,
       );
-      for(const s of data)s.canUpcast=!!s.canUpcast;
+      for (const s of data) s.canUpcast = !!s.canUpcast;
       return { data };
     },
   );
@@ -964,7 +1196,8 @@ export function createApp({
     res.setHeader("Cache-Control", "no-store");
     const send = (status, payload) => {
       responseCode = payload?.error?.code;
-      if(status===401&&responseCode==='UNAUTHENTICATED')res.setHeader('Set-Cookie',sessionCookie(null,null,cookieSecure));
+      if (status === 401 && responseCode === "UNAUTHENTICATED")
+        res.setHeader("Set-Cookie", sessionCookie(null, null, cookieSecure));
       res.setHeader(
         "Server-Timing",
         `api;dur=${(performance.now() - started).toFixed(1)}`,
@@ -1018,10 +1251,20 @@ export function createApp({
         const bearer = req.headers.authorization?.match(
           /^Bearer ([a-f0-9]{64})$/,
         )?.[1];
-        const cookie=readSessionCookie(req.headers.cookie);
-        const token=bearer??cookie;
-        if(cookie&&!bearer&&!['GET','HEAD'].includes(req.method)&&!origin)fail(403,'CSRF_FORBIDDEN','Origem obrigatória para operações com cookie.');
-        authToken=token;
+        const cookie = readSessionCookie(req.headers.cookie);
+        const token = bearer ?? cookie;
+        if (
+          cookie &&
+          !bearer &&
+          !["GET", "HEAD"].includes(req.method) &&
+          !origin
+        )
+          fail(
+            403,
+            "CSRF_FORBIDDEN",
+            "Origem obrigatória para operações com cookie.",
+          );
+        authToken = token;
         if (!token)
           fail(401, "UNAUTHENTICATED", "Informe um token Bearer válido.");
         session = tokenHash(token);
@@ -1094,11 +1337,21 @@ export function createApp({
         user,
         session,
       });
-      if(['/api/auth/register','/api/auth/login'].includes(url.pathname)&&result.data?.token){
-        res.setHeader('Set-Cookie',sessionCookie(result.data.token,result.data.expiresAt,cookieSecure));
-      }else if(url.pathname==='/api/auth/me'&&authToken){
-        res.setHeader('Set-Cookie',sessionCookie(authToken,user.sessionExpiresAt,cookieSecure));
-      }else if(url.pathname==='/api/auth/logout')res.setHeader('Set-Cookie',sessionCookie(null,null,cookieSecure));
+      if (
+        ["/api/auth/register", "/api/auth/login"].includes(url.pathname) &&
+        result.data?.token
+      ) {
+        res.setHeader(
+          "Set-Cookie",
+          sessionCookie(result.data.token, result.data.expiresAt, cookieSecure),
+        );
+      } else if (url.pathname === "/api/auth/me" && authToken) {
+        res.setHeader(
+          "Set-Cookie",
+          sessionCookie(authToken, user.sessionExpiresAt, cookieSecure),
+        );
+      } else if (url.pathname === "/api/auth/logout")
+        res.setHeader("Set-Cookie", sessionCookie(null, null, cookieSecure));
       const { status = 200, ...payload } = result;
       send(status, payload);
     } catch (error) {
