@@ -13,7 +13,7 @@ export function openDatabase(path = resolve(root, "data/magias.sqlite")) {
   try {
     db.exec("PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;");
     const version = db.prepare("PRAGMA user_version").get().user_version;
-    if (version > 6)
+    if (version > 8)
       throw new Error("Banco possui versão mais recente que esta API.");
     if (version === 0) {
       if (
@@ -53,6 +53,8 @@ export function openDatabase(path = resolve(root, "data/magias.sqlite")) {
       db.exec(read("005-upcast.sql"));
     if (db.prepare("PRAGMA user_version").get().user_version === 5)
       db.exec(read("006-character-magic.sql"));
+    if (db.prepare("PRAGMA user_version").get().user_version === 6) db.exec(read("007-subclasses.sql"));
+    if (db.prepare("PRAGMA user_version").get().user_version === 7) db.exec(read("008-artificer-ua.sql"));
     if (path !== ":memory:") db.exec("PRAGMA journal_mode=WAL;");
     return db;
   } catch (error) {

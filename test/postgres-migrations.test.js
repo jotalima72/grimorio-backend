@@ -10,9 +10,9 @@ test('PostgreSQL: migração repetível, sequências, texto intacto e rollback',
   const { adapter: db, client } = await postgresFixture();
   t.after(() => db.close());
   await migratePostgres(client);
-  assert.equal((await db.get('SELECT COUNT(*) AS n FROM schema_migrations')).n, 5);
-  assert.equal((await db.get('SELECT COUNT(*) AS n FROM spells')).n, 391);
-  assert.equal((await db.get('SELECT COUNT(*) AS n FROM spells WHERE can_upcast=1')).n,134);
+  assert.equal((await db.get('SELECT COUNT(*) AS n FROM schema_migrations')).n, 7);
+  assert.equal((await db.get('SELECT COUNT(*) AS n FROM spells')).n, 392);
+  assert.equal((await db.get('SELECT COUNT(*) AS n FROM spells WHERE can_upcast=1')).n,135);
   await assert.rejects(()=>db.run('UPDATE spells SET can_upcast=1 WHERE level=0'));
   await assert.rejects(()=>db.run('UPDATE spells SET can_upcast=2 WHERE id=8'));
   const backfill=readFileSync(new URL('../database/backfill-upcast.sql',import.meta.url),'utf8');
@@ -21,6 +21,8 @@ test('PostgreSQL: migração repetível, sequências, texto intacto e rollback',
   assert.equal((await db.run(backfill)).changes,1);
   const sqlite = openDatabase(':memory:');
   try {
+    assert.deepEqual(await db.all('SELECT id,subclass_id,level,name,description,source_page FROM subclass_features ORDER BY id'),sqlite.prepare('SELECT id,subclass_id,level,name,description,source_page FROM subclass_features ORDER BY id').all().map(row=>({...row})));
+    assert.deepEqual(await db.all('SELECT id,class_id,level,name,description,source_page FROM class_features ORDER BY id'),sqlite.prepare('SELECT id,class_id,level,name,description,source_page FROM class_features ORDER BY id').all().map(row=>({...row})));
     const columns = 'id,name,components_text,casting_time_text,range_text,duration_text,description_text,source_school_text,original_entry_json';
     assert.deepEqual(await db.all(`SELECT ${columns} FROM spells ORDER BY id`), sqlite.prepare(`SELECT ${columns} FROM spells ORDER BY id`).all().map(row => ({ ...row })));
   } finally { sqlite.close(); }

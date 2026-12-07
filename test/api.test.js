@@ -141,8 +141,8 @@ test('contrato completo: autenticação, catálogo, personagens, homebrew e prep
   });
   await t.test('catálogo com escolas separadas, filtros sem acento e texto preservado',async()=>{
     classes=(await request('/api/classes',{token})).data;schools=(await request('/api/schools',{token})).data;
-    assert.equal(classes.length,8);assert.equal(schools.length,8);
-    const r=await request('/api/spells?limit=500',{token});assert.equal(r.data.length,391);assert.equal(r.meta.total,391);
+    assert.equal(classes.length,13);assert.equal(schools.length,8);
+    const r=await request('/api/spells?limit=500',{token});assert.equal(r.data.length,392);assert.equal(r.meta.total,392);
     for(const level of [0,1,9]) {
       const expected=r.data.filter(s=>s.level===level);
       const filtered=await request(`/api/spells?level=${level}&limit=500`,{token});
@@ -267,16 +267,16 @@ test('inicialização e reabertura não duplicam catálogo; sessões sobrevivem'
   const dir=mkdtempSync(join(tmpdir(),'magias-api-')),path=join(dir,'test.sqlite');
   try{
     let db=openDatabase(path);
-    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM spells').get()).n,391);
+    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM spells').get()).n,392);
     (await db.prepare("INSERT INTO users(name,email,password_hash) VALUES('Persistente','p@example.test','hash')").run());
     (await db.prepare("INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES('hash-de-teste',1,?,?)").run(Date.now()+3600000,Date.now()));
     db.prepare("INSERT INTO characters(id,name,user_id,class_id) VALUES(1,'Persistente',1,2)").run();
     db.prepare('INSERT INTO character_spell_slots(character_id,level,total,used) VALUES(1,1,4,2)').run();db.close();
-    db=openDatabase(path);assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM spells').get()).n,391);
-    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM class_spells').get()).n,987);
+    db=openDatabase(path);assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM spells').get()).n,392);
+    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM class_spells').get()).n,1068);
     assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM users').get()).n,1);
     assert.equal(db.prepare('SELECT used FROM character_spell_slots WHERE character_id=1 AND level=1').get().used,2);
-    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').get()).n,1);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,6);db.close();
+    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').get()).n,1);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,8);db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -287,7 +287,7 @@ test('migração do catálogo existente da versão 1 preserva os dados',async()=
     db.exec(readFileSync(new URL('../database/001-catalog.sql',import.meta.url),'utf8'));
     db.exec(readFileSync(new URL('../database/seed.sql',import.meta.url),'utf8'));
     const original=(await db.prepare('SELECT description_text FROM spells WHERE id=2').get()).description_text;db.close();
-    db=openDatabase(path);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,6);
+    db=openDatabase(path);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,8);
     assert.equal((await db.prepare('SELECT description_text FROM spells WHERE id=2').get()).description_text,original);assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM users').get()).n,0);db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
@@ -357,4 +357,84 @@ test('atributos de conjuração: cálculos, evolução, validação e isolamento
  const clear=await request(path,{method:'PATCH',token,body:{spellcastingAbility:null,spellcastingScore:null}});assert.equal(clear.data.spellSaveDc,null);assert.equal(clear.data.spellAttackBonus,null);assert.equal(clear.data.proficiencyBonus,4);
  const existing=await request('/api/characters',{method:'POST',token,body:{name:'Sem atributo',classId:2}});assert.equal(existing.data.spellcastingAbility,null);assert.equal(existing.data.spellcastingModifier,null);
  for(const level of [1,4,5,8,9,12,13,16,17,20]){const r=await request(path,{method:'PATCH',token,body:{level,spellcastingAbility:'cha',spellcastingScore:20}});assert.equal(r.data.proficiencyBonus,2+Math.floor((level-1)/4));assert.equal(r.data.spellSaveDc,13+r.data.proficiencyBonus);}
+});
+
+
+test('48 subclasses oficiais: poderes por nível, magias automáticas, escolhas, terreno e isolamento',async t=>{
+ const f=await fixture();t.after(f.close);const {request,register,db}=f;
+ const ana=await register('subclass-ana'),beto=await register('subclass-beto'),token=ana.token;
+ const classes=(await request('/api/classes',{token})).data;
+ let count=0;
+ for(const cl of classes.filter(c=>c.name!=='Artífice')){const r=await request(`/api/classes/${cl.id}/subclasses`,{token});assert.equal(r.status,200);assert.equal(r.data.length,4,cl.name);count+=r.data.length;}
+ assert.equal(count,48);assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM subclass_features WHERE subclass_id<=48').get()).n,241);
+ assert.ok((await db.prepare("SELECT description FROM subclass_features WHERE subclass_id=32 AND level=3 AND name='Superioridade em Combate'").get()).description.includes('Opções de Manobra'));
+ assert.ok((await db.prepare("SELECT description FROM subclass_features WHERE subclass_id=24 AND level=3 AND name='Surto de Magia Selvagem'").get()).description.includes('1d100 Efeito'));
+ assert.ok((await db.prepare("SELECT description FROM subclass_features WHERE subclass_id=27 AND level=3 AND name='Companheiro Primal'").get()).description.includes('Fera da Terra\nFera Média'));
+
+ assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM sources WHERE kind='homebrew'").get()).n,0);
+ const create=(name,classId,subclassId,level=3,extra={})=>request('/api/characters',{method:'POST',token,body:{name,classId,subclassId,level,...extra}});
+ assert.equal((await create('Inválido',2,13,2)).status,422);assert.equal((await create('Classe errada',3,13)).status,422);
+ const war=(await create('Guerra',2,13)).data;assert.equal(war.subclassName,'Domínio da Guerra');
+ const base=`/api/characters/${war.id}`;
+ let prepared=(await request(base+'/prepared-spells',{token})).data;assert.equal(prepared.length,4);assert.ok(prepared.every(s=>s.alwaysPrepared&&s.subclassGrant));
+ assert.equal((await request('/api/characters',{token})).data.find(c=>c.id===war.id).preparedCount,4);
+ assert.equal((await request(base+`/prepared-spells/${prepared[0].id}`,{method:'DELETE',token})).status,409);
+ const features=(await request(base+'/subclass',{token})).data.features;assert.ok(features.some(f=>f.unlocked));assert.ok(features.some(f=>!f.unlocked));
+ assert.equal((await request(base+'/subclass',{token:beto.token})).status,404);
+ await request(base+'/spell-slots/1',{method:'PATCH',token,body:{total:2}});
+ const first=prepared.find(s=>s.level===1);assert.equal((await request(base+`/prepared-spells/${first.id}/use`,{method:'POST',token})).status,200);
+ await request(base,{method:'PATCH',token,body:{level:5}});prepared=(await request(base+'/prepared-spells',{token})).data;assert.equal(prepared.length,6);
+ const granted=(await request(`/api/spells?characterId=${war.id}&classId=2&name=Manto%20do%20Cruzado`,{token})).data;assert.equal(granted.length,1);assert.equal(granted[0].alwaysPrepared,true);assert.equal(granted[0].isPrepared,true);
+ await request(base,{method:'PATCH',token,body:{level:3}});assert.equal((await request(base+'/prepared-spells',{token})).data.length,4);
+ assert.equal((await request(`/api/spells?characterId=${war.id}&classId=2&name=Manto%20do%20Cruzado`,{token})).data.length,0);
+ const land=(await create('Terra',3,18,3,{subclassVariant:'polar'})).data;
+ let landSpells=(await request(`/api/characters/${land.id}/prepared-spells`,{token})).data;assert.ok(landSpells.some(s=>s.name==='Raio de Gelo'));assert.ok(!landSpells.some(s=>s.name==='Raio de Fogo'));
+ assert.equal((await request(`/api/characters/${land.id}`,{method:'PATCH',token,body:{subclassVariant:'inexistente'}})).status,400);
+ await request(`/api/characters/${land.id}`,{method:'PATCH',token,body:{subclassVariant:'arido'}});landSpells=(await request(`/api/characters/${land.id}/prepared-spells`,{token})).data;assert.ok(landSpells.some(s=>s.name==='Raio de Fogo'));assert.ok(!landSpells.some(s=>s.name==='Raio de Gelo'));
+ const fighterClass=classes.find(c=>c.name==='Guerreiro').id;const ek=(await create('Cavaleiro',fighterClass,30)).data;
+ const choices=await db.prepare('SELECT ss.spell_id AS id FROM subclass_spells ss JOIN spells s ON s.id=ss.spell_id WHERE ss.subclass_id=30 AND s.level=1 LIMIT 4').all();
+ const statuses=await Promise.all(choices.map(s=>request(`/api/characters/${ek.id}/prepared-spells/${s.id}`,{method:'PUT',token})));assert.deepEqual(statuses.map(r=>r.status).sort(),[200,200,200,409]);
+ assert.equal((await request(`/api/characters/${ek.id}/prepared-spells`,{token})).data.length,3);
+ const high=(await db.prepare('SELECT spell_id AS id FROM subclass_spells WHERE subclass_id=30 AND min_level=13 LIMIT 1').get()).id;
+ assert.equal((await request(`/api/characters/${ek.id}/prepared-spells/${high}`,{method:'PUT',token})).status,422);
+ assert.equal((await request(`/api/spells?characterId=${ek.id}&classId=${fighterClass}&limit=500`,{token})).data.some(s=>s.id===choices[0].id),true);
+ await request(`/api/characters/${ek.id}`,{method:'PATCH',token,body:{subclassId:29}});assert.equal((await request(`/api/characters/${ek.id}/prepared-spells`,{token})).data.length,0);
+ assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM character_subclass_prepared WHERE character_id=?').get(ek.id)).n,0);
+ assert.equal((await request(`/api/characters/${ek.id}/prepared-spells/${choices[0].id}/use`,{method:'POST',token})).status,422);
+ const lore=(await create('Conhecimento',1,7,6)).data;
+ const loreChoices=await db.prepare('SELECT ss.spell_id AS id FROM subclass_spells ss WHERE ss.subclass_id=7 AND ss.min_level<=6 AND NOT EXISTS(SELECT 1 FROM class_spells cs WHERE cs.class_id=1 AND cs.spell_id=ss.spell_id) LIMIT 3').all();
+ const loreResults=await Promise.all(loreChoices.map(s=>request(`/api/characters/${lore.id}/prepared-spells/${s.id}`,{method:'PUT',token})));assert.deepEqual(loreResults.map(r=>r.status).sort(),[200,200,409]);
+ const div=(await create('Adivinho',5,38,10,{subclassVariant:'invisivel'})).data;assert.ok((await request(`/api/characters/${div.id}/prepared-spells`,{token})).data.some(s=>s.name==='Ver o Invisível'));
+ await request(`/api/characters/${div.id}`,{method:'PATCH',token,body:{subclassVariant:'escuro'}});assert.equal((await request(`/api/characters/${div.id}/prepared-spells`,{token})).data.length,0);
+ const publicSub=await request('/api/subclasses/30',{token:beto.token});assert.equal(publicSub.status,200);assert.ok(publicSub.data.features.every(f=>f.description.length>0));
+ assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM sources WHERE kind='homebrew'").get()).n,0);
+});
+
+
+test('Artífice UA 2024: fonte de teste pública, classe, quatro subclasses, poderes e Servo Homúnculo',async t=>{
+ const f=await fixture();t.after(f.close);const {request,register,db}=f;
+ const ana=await register('artifice-ana'),beto=await register('artifice-beto'),token=ana.token;
+ const art=(await request('/api/classes',{token})).data.find(c=>c.name==='Artífice');assert.ok(art);assert.equal(art.sourceKind,'compendium');assert.match(art.source,/material de teste/);
+ const source=await db.prepare('SELECT owner_user_id AS owner FROM sources WHERE id=?').get(art.sourceId);assert.equal(source.owner,null);
+ const subs=(await request(`/api/classes/${art.id}/subclasses`,{token})).data;assert.deepEqual(subs.map(s=>s.name).sort(),['Alquimista','Armeiro','Artilheiro','Ferreiro de Batalha'].sort());
+ const powers=await request(`/api/classes/${art.id}/features`,{token});assert.equal(powers.data.length,16);assert.ok(powers.data.some(f=>f.name==='Replicar Item Mágico'));
+ const list=await request(`/api/spells?classId=${art.id}&limit=500`,{token});assert.equal(list.data.length,81);
+ assert.equal(list.data.find(s=>s.name==='Invisibilidade').level,2);assert.ok(!list.data.some(s=>s.name==='Invisibilidade Maior'));
+ const servant=list.data.find(s=>s.name==='Servo Homúnculo');assert.ok(servant);assert.equal(servant.level,2);assert.equal(servant.canUpcast,true);
+ const spell=(await request(`/api/spells/${servant.id}`,{token:beto.token})).data;assert.match(spell.source,/material de teste/);assert.match(spell.description,/Canalizar Magia/);assert.match(spell.description,/Usando um Espaço de Magia de Círculo Superior/);
+ assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM spells WHERE name='Servo Homúnculo'").get()).n,1);
+ const create=(name,level,extra={})=>request('/api/characters',{method:'POST',token,body:{name,classId:art.id,level,...extra}});
+ const novice=(await create('Aprendiz',1)).data;const novicePowers=(await request(`/api/characters/${novice.id}/subclass`,{token})).data;assert.equal(novicePowers.subclass,null);assert.ok(novicePowers.classFeatures.some(f=>f.name==='Conjuração'&&f.unlocked));assert.ok(novicePowers.classFeatures.some(f=>f.level===20&&!f.unlocked));
+ const alchemist=(await create('Alquimista',3,{subclassId:49})).data;
+ let prepared=(await request(`/api/characters/${alchemist.id}/prepared-spells`,{token})).data;assert.equal(prepared.length,2);assert.ok(prepared.some(s=>s.name==='Palavra Curativa'));
+ await request(`/api/characters/${alchemist.id}`,{method:'PATCH',token,body:{level:15}});prepared=(await request(`/api/characters/${alchemist.id}/prepared-spells`,{token})).data;
+ const cauldron=prepared.find(s=>s.name==='Caldeirão Borbulhante de Tasha');assert.ok(cauldron);assert.match(cauldron.grantNote,/sem preparar/i);
+ const armorer=(await create('Armeiro',3,{subclassId:50,subclassVariant:'reforcado'})).data;assert.equal(armorer.subclassVariant,'reforcado');assert.equal((await request(`/api/characters/${armorer.id}/prepared-spells`,{token})).data.length,2);
+ assert.equal((await request(`/api/characters/${armorer.id}/subclass`,{token:beto.token})).status,404);
+ const owner=(await create('Conjurador',5)).data;const path=`/api/characters/${owner.id}`;
+ assert.equal((await request(path+`/prepared-spells/${servant.id}`,{method:'PUT',token})).status,200);
+ await request(path+'/spell-slots/2',{method:'PATCH',token,body:{total:2}});
+ const cast=await request(path+`/prepared-spells/${servant.id}/use`,{method:'POST',token});assert.equal(cast.status,200);assert.equal(cast.data.slot.used,1);
+ assert.equal((await request('/api/spells?name=Servo%20Homunculo',{token:beto.token})).meta.total,1);
+ assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM sources WHERE kind='homebrew'").get()).n,0);
 });

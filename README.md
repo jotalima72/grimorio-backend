@@ -257,3 +257,34 @@ A carga já é automática na inicialização. Para reaplicar a marcação das m
 POST/PATCH `/api/characters` / `/api/characters/:id` aceitam `spellcastingAbility` (`str`, `dex`, `con`, `int`, `wis`, `cha`) e `spellcastingScore` (inteiro de 1 a 30). São opcionais e devem estar ambos definidos ou ambos `null`. PATCH preserva campos omitidos. Para remover a configuração envie ambos `null`.
 
 GET/listagem/criação/edição retornam também `proficiencyBonus` (2 a 6 conforme nível), `spellcastingModifier`, `spellSaveDc` e `spellAttackBonus`. O modificador é `floor((score-10)/2)`, CD é `8 + proficiência + modificador` e ataque é `proficiência + modificador`. Sem configuração, os três últimos são `null`. Não inclui bônus de itens ou outras características. Alterar o nível recalcula os valores. Personagens existentes permanecem sem atributo definido; as migrações SQLite 6 / PostgreSQL 5 preservam seus dados e listas.
+
+
+### Subclasses oficiais do Livro do Jogador 5.5
+
+A migração SQLite 7 / PostgreSQL 6 cadastra as 48 subclasses das 12 classes, 241 características e 224 vínculos fixos de magias, além de listas de escolha. Bárbaro, Guerreiro, Ladino e Monge são incluídos como classes oficiais; as oito classes anteriores, magias e vínculos existentes são preservados. A origem pública é `Livro do Jogador 5.5`, distinta do livro de magias. O catálogo de conferência é `database/subclasses-2024.json`, com página impressa e página do PDF (deslocamento +6). Tabelas de manobras, magia selvagem e companheiros ficam anexadas aos poderes de nível 3 que as utilizam.
+
+- `GET /api/classes/:id/subclasses`: subclasses oficiais da classe, com `minLevel` e `variants`.
+- `GET /api/subclasses/:id`: características e vínculos de magias para consulta do catálogo.
+- `GET /api/characters/:id/subclass`: características e magias do personagem, com `unlocked` conforme nível e opção selecionada. Exige propriedade do personagem.
+- POST/PATCH de personagens aceitam `subclassId` e `subclassVariant`, opcionais e anuláveis. A subclasse deve corresponder à classe e exige nível 3. PATCH preserva campos omitidos; ao mudar a classe sem informar subclasse, a seleção anterior é removida. Trocar subclasse ou opção limpa escolhas anteriores e a concentração/último uso associados à configuração anterior.
+
+O Círculo da Terra oferece os terrenos `arido`, `polar`, `temperado` e `tropical`; somente a lista escolhida fica disponível. O Adivinhador permite configurar o benefício de O Terceiro Olho a partir do nível 10 (`compreensao`, `invisivel`, `escuro`); Ver o Invisível fica disponível apenas com o benefício correspondente.
+
+Magias fixas são resolvidas pelo personagem em tempo de consulta: não criam cópias de magias, itens pessoais, origens homebrew ou vínculos globais de classe. Aparecem nas preparadas, nos filtros e na elegibilidade do catálogo; não podem ser removidas manualmente (`409 SUBCLASS_ALWAYS_PREPARED`). Os detalhes mostram observações para concessões condicionais, como rituais e Mapa Estelar. Recursos específicos (Foco, dados, Canalizar Divindade, usos gratuitos e escolhas narrativas) são descritos nos poderes para consulta; o botão Usar magia mantém o controle existente de espaços, não executa essas regras específicas automaticamente.
+
+Cavaleiro Místico e Trapaceiro Arcano acessam escolhas da lista oficial de Mago, com círculos liberados nos níveis 3/7/13/19. Trapaceiro Arcano recebe Mãos Mágicas automaticamente. As escolhas têm limites de truques e magias preparados por nível, com gravações serializadas por personagem (`409 SUBCLASS_CHOICE_LIMIT`). Colégio do Conhecimento permite duas escolhas de Clérigo, Druida ou Mago a partir do nível 6, respeitando o círculo acessível. Magias já acessíveis pela classe mantêm o fluxo normal de preparação. A escolha de subclasse não altera os totais de espaços configurados pelo usuário.
+
+A API também valida classe, nível e opção; o banco protege o vínculo classe/subclasse e as escolhas incompatíveis. As migrações anteriores permanecem inalteradas. Publique o backend antes do frontend. A carga é aplicada na inicialização, sem executar o seed original novamente nem recriar o banco.
+
+
+### Artífice — Unearthed Arcana 2024 (5.5)
+
+As migrações SQLite 8 / PostgreSQL 7 acrescentam a classe pública Artífice e as subclasses Alquimista, Armeiro, Artilheiro e Ferreiro de Batalha. A origem é `Unearthed Arcana 2024 — Artífice (material de teste)`, do tipo `compendium`, sem dono e visível para todas as contas. Não é conteúdo homebrew pessoal nem uma alegação de versão oficial final. Não incorpora alterações de outras edições do Artífice.
+
+A fonte é `5.5-Unearthed-Arcana-Artifice.pdf`, conferida com `UA2024-Artificer.pdf`. O catálogo de auditoria é `database/artificer-ua-2024.json`. São 81 vínculos da lista de magias, 26 características de subclasse, 42 concessões de magias e 14 características de classe com duas referências (progressão e itens mágicos do próprio UA). A nova magia pública `Servo Homúnculo` é de 2º círculo, Invocação, Ritual, com aprimoramento por círculo superior e bloco de estatísticas nos detalhes. As magias existentes são reutilizadas sem alterar seus textos. O catálogo completo passa a ter 392 magias, 13 classes e 52 subclasses.
+
+A tradução lista Invisibilidade Maior no 2º círculo; o original confirma Invisibility, e o vínculo usa a magia existente Invisibilidade. O exemplo de progressão da prosa portuguesa também é divergente; o texto é acompanhado por uma nota de conferência e a tabela correta está disponível como referência. Os dados e as notas de auditoria estão no JSON da carga.
+
+`GET /api/classes/:id/features` retorna as características de classe com fonte e página. `GET /api/characters/:id/subclass` passa a incluir `classFeatures`, com `unlocked` conforme nível, mesmo sem subclasse selecionada. Isso permite consultar Conjuração e Funilaria Mágica no nível 1. Os modelos do Armeiro são `infiltrador`, `protetor` e `reforcado`, configurados em `subclassVariant`. As magias fixas usam o mesmo mecanismo por nível já implementado para as outras subclasses; o Alquimista inclui os acessos especiais a Restauração Menor e Caldeirão Borbulhante de Tasha com observações das condições de uso.
+
+As características e referências são consultas de regras: não criam inventário pessoal nem aplicam automaticamente bônus de armadura, itens, elixires ou usos gratuitos. Os espaços de magia continuam configurados pelo jogador e os poderes informam os custos e condições específicos. Publique o backend antes do frontend; a inicialização aplica a carga uma vez e preserva personagens, sessões e configurações existentes.

@@ -31,7 +31,7 @@ export async function migratePostgres(client) {
     const rows = await tx.unsafe(
       "SELECT version,checksum FROM schema_migrations ORDER BY version",
     );
-    if (rows.some((row) => row.version > 5))
+    if (rows.some((row) => row.version > 7))
       throw new Error(
         "Banco PostgreSQL possui versão mais recente que esta API.",
       );
@@ -114,6 +114,24 @@ export async function migratePostgres(client) {
         "INSERT INTO schema_migrations(version,checksum) VALUES(5,$1)",
         [magicChecksum],
       );
+    }
+    const subclasses=read('postgres/006-subclasses.sql');
+    const subclassesChecksum=createHash('sha256').update(subclasses).digest('hex');
+    const subclassesApplied=rows.find(row=>row.version===6);
+    if(subclassesApplied){
+      if(subclassesApplied.checksum!==subclassesChecksum)throw new Error('A migração de subclasses aplicada foi alterada.');
+    }else{
+      await tx.unsafe(subclasses);
+      await tx.unsafe('INSERT INTO schema_migrations(version,checksum) VALUES(6,$1)',[subclassesChecksum]);
+    }
+    const artificer=read('postgres/007-artificer-ua.sql');
+    const artificerChecksum=createHash('sha256').update(artificer).digest('hex');
+    const artificerApplied=rows.find(row=>row.version===7);
+    if(artificerApplied){
+      if(artificerApplied.checksum!==artificerChecksum)throw new Error('A migração do Artífice UA aplicada foi alterada.');
+    }else{
+      await tx.unsafe(artificer);
+      await tx.unsafe('INSERT INTO schema_migrations(version,checksum) VALUES(7,$1)',[artificerChecksum]);
     }
   });
 }

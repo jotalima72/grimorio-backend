@@ -1,0 +1,1360 @@
+{
+  "source": "5.5-Unearthed-Arcana-Artifice.pdf",
+  "originalSource": "UA2024-Artificer.pdf",
+  "experimental": true,
+  "classFeatures": [
+    {
+      "level": 1,
+      "name": "Conjuração",
+      "description": "Você aprendeu a canalizar energia mágica por meio\nde objetos. Veja o Livro do Jogador para as regras de\nconjuração. As informações abaixo detalham como\nvocê utiliza essas regras com magias de Artífice, que\naparecem na lista de magias de Artífice mais adiante na\ndescrição desta Classe.\nFerramentas Necessárias. Você produz os efeitos de\nsuas magias de Artífice através de ferramentas. Você\npode usar Ferramentas de Ladrão, Ferramentas de\nFunileiro ou outro tipo de Ferramentas de Artesão com\no qual tenha proficiência como Foco de Conjuração.\nVocê deve ter um desses focos em mãos ao conjurar\numa magia de Artífice (o que significa que a magia tem\num componente “M” quando você a conjura).\nTruques. Você conhece dois truques de Artífice à\nsua escolha. Bolha Ácida e Prestidigitação Arcana são\nrecomendados.\nAo completar um Descanso Longo, você pode subs-\ntituir um dos truques desta característica por outro\ntruque de Artífice à sua escolha.\nAo alcançar os níveis 10 e 14 de Artífice, você apren-\nde mais um truque de Artífice à sua escolha, conforme\ndetalhado na coluna Truques da tabela Características\nde Artífice.\nEspaços de Magia. A tabela Características de Artífi-\nce apresenta quantos espaços de magia você tem para\nconjurar suas magias de 1º círculo. Você restaura todos\nos espaços gastos ao completar um Descanso Longo.\nMagias Preparadas de 1º Círculo ou Superior. Você\nprepara a lista de magias de 1º círculo ou superior\nque estão disponíveis para você conjurar com esta\ncaracterística. Para começar, escolha duas magias de\nArtífice de 1º círculo. Curar Ferimentos e Graxa são\nrecomendadas.\nO número de magias em sua lista aumenta à medida\nque você alcança níveis de Artífice, conforme detalha-\ndo na coluna Magias Preparadas da tabela Caracterís-\nticas de Artífice. Sempre que esse número aumentar,\nescolha magias adicionais da lista de magias de Artífice\naté que o número de magias em sua lista corresponda\nao número da tabela. As magias escolhidas devem ser\nde um círculo para o qual você possua espaços de ma-\ngia. Por exemplo, se você é um Artífice de nível 3, sua\nlista de magias preparadas, escolhidas do seu livro de\nmagias, pode incluir seis magias de 1º ou 2º círculo, em\nqualquer combinação.\nSe outra característica de Artífice lhe conceder ma-\ngias que você sempre tem preparadas, essas magias não\ncontam para o número de magias que você pode prepa-\nrar com esta característica, mas essas magias, de outra\nforma, contam como magias de Artífice para você.\nMudando Suas Magias Preparadas. Ao completar um\nDescanso Longo, você pode mudar sua lista de magias\npreparadas, substituindo qualquer uma das magias\npor outras magias de Artífice para as quais você tem\nespaços de magia.\nAtributo de Conjuração. Inteligência é seu atributo de\nconjuração para suas magias de Artífice.\n",
+      "sourcePage": 3,
+      "note": "Conferência com o UA original em inglês: o exemplo usa um Artífice de nível 5, com 6 magias de 1º ou 2º círculo. No nível 3 são 4 magias preparadas de 1º círculo, conforme a tabela de progressão."
+    },
+    {
+      "level": 1,
+      "name": "Funilaria Mágica",
+      "description": "Como uma ação Usar Magia, enquanto segura suas\nFerramentas de Funileiro, você pode fabricar um item\nem um espaço desocupado a até 1,5 metro de você,\nescolhendo o item da lista a seguir:\nAlgibeira Óleo\nBalde Pá\nBaliza Papel\nCaixa para Fogo Pé de Cabra\nCesta Pergaminho\nCobertor Pote\nCorda Rede\nCordão Roldana e Polias\nEsferas de Metal Saca\nEstrepes Saco de Dormir\nFrasco Sino\nJarro Tocha\nLanterna Vela\nVeja as regras para o item no Livro do Jogador. O item\ndesaparece após 1 hora.\nVocê pode usar essa característica um número de\nvezes igual ao seu modificador de Inteligência (mínimo\numa vez) e restaura todos os usos gastos ao completar\num Descanso Longo.\n",
+      "sourcePage": 5
+    },
+    {
+      "level": 2,
+      "name": "Replicar Item Mágico",
+      "description": "Você aprendeu diagramas arcanos que utiliza para\nfabricar itens mágicos.\nDiagramas Conhecidos. Ao adquirir esta caracterís-\ntica, escolha quatro diagramas para aprender a partir\nda tabela Diagramas de Itens Mágicos (Artífice Nível\n2 ou superior) (veja o Livro do Mestre para a descrição\ndos itens). Bolsa Cabe Tudo, Pedras Mensageiras, Varinha\ndo Mago de Guerra +1 e Touca de Respirar na Água são\nrecomendados. Ao alcançar um nível de Artífice, você\npode substituir um dos diagramas conhecidos por um\nnovo diagrama para o qual você se qualifique.\nVocê aprende outro diagrama à sua escolha ao\nalcançar determinados níveis de Artífice, conforme\nmostrado na coluna Diagramas Conhecidos da tabela\nCaracterísticas de Artífice.\nFabricando um Item. Ao completar um Descanso\nLongo, você pode fabricar um ou dois itens mágicos\ndiferentes se tiver Ferramentas de Funileiro em mãos.\nCada item é baseado em um dos diagramas que você\nconhece desta característica.\nSe o item fabricado requer Sintonização, você pode\nse sintonizar a ele no instante em que o fabrica. Caso\ndecida se sintonizar ao item mais tarde, você utiliza o\nprocesso normal de Sintonização.\nAo alcançar certos níveis de Artífice detalhados na\ncoluna Itens Mágicos da tabela Características de Artí-\nfice, o número de itens mágicos que você pode fabricar\nao final de um Descanso Longo aumenta. Cada item\nfabricado deve ser baseado em um diagrama diferente\nque você conhece.\nSe você tentar exceder o número máximo de itens\nmágicos desta característica, o item mais antigo desa-\nparece e o novo item aparece.\nDuração. Um item mágico fabricado por esta carac-\nterística funciona exatamente como o item mágico\nnormal, exceto que sua magia não é permanente. Caso\nvocê morra, o item mágico desaparece após 1d4 dias.\nSe um item que você fabricou com esta caracterís-\ntica for um recipiente, como um Bolsa Cabe Tudo, e ele\ndesaparecer, seu conteúdo aparece de forma inofensiva\nno espaço ao redor do item.\nDiagramas de Itens Mágicos\n(Artífice Nível 2 ou superior)\nDiagrama de Item Mágico Sintonização\nArma +1 Não\nBolsa Cabe Tudo Não\nCorda de Escalada Não\nEscudo +1 Não\nItem Mágico Comum que não seja uma Variável\nPoção, um Pergaminho ou amaldiçoado\n(você pode aprender esta opção múltiplas\nvezes e deve selecionar um item diferente a\ncada vez; cada item selecionado conta como\num diagrama distinto)\nJarro Alquímico Não\nOlhos Noturnos Não\nPedras Mensageiras Não\nTouca de Respirar na Água Não\nVarinha do Mago de Guerra +1 Sim\nVarinha dos Segredos Não\nVarinha Farejadora de Magias Não\nDiagramas de Itens Mágicos\n(Artífice Nível 6 ou superior)\nDiagrama de Itens Mágicos Sintonização\nArmadura +1 Não\nArmadura, Arma Incomum ou Varinha que Variável\nnão seja amaldiçoada (você pode aprender\nesta opção múltiplas vezes e deve selecionar\num item diferente a cada vez; cada item\nselecionado conta como um diagrama\ndistinto).\nBotas Élficas Não\nCapa do Povo Élfico Sim\nFlauta Atormentadora Não\nLanterna Reveladora Não\nLuvas da Ladinagem Não\nManto da Arraia Não\nOlhos de Enfeitiçar Sim\nDiagramas de Itens Mágicos\n(Artífice Nível 10 ou superior)\nDiagrama de Item Mágico Sintonização\nAnel ou Item Maravilhoso Incomum que Variável\nnão seja amaldiçoado (você pode\naprender esta opção múltiplas vezes e\ndeve selecionar um item diferente a\ncada vez; cada item selecionado conta\ncomo um diagrama distinto).\nDiagramas de Itens Mágicos\n(Artífice Nível 14 ou superior)\nDiagrama de Item Mágico Sintonização\nAnel, Armadura, Arma, Varinha ou Item Variável\nMaravilhoso Raro que não seja amaldiçoado\n(você pode aprender esta opção múltiplas\nvezes e deve selecionar um item diferente a\ncada vez; cada item selecionado conta como\num diagrama distinto)\n",
+      "sourcePage": 5
+    },
+    {
+      "level": 3,
+      "name": "Ferramenta Certa para o Trabalho",
+      "description": "A lista de itens que você pode fabricar com o Funilaria\nMágica agora inclui as Ferramentas do Artesão, descri-\ntas no Livro do Jogador.\n",
+      "sourcePage": 6
+    },
+    {
+      "level": 3,
+      "name": "Subclasse de Artífice",
+      "description": "Você adquire uma subclasse de Artífice à sua esco-\nlha. As subclasses Alquimista, Armeiro, Artilheiro e\nFerreiro de Batalha são detalhadas após a descrição\ndesta classe. Uma subclasse é uma especialização que\nconcede a você características em determinados níveis\nde Artífice. Durante toda sua jornada, você adquire\ncada uma das características de sua subclasse de seu\nnível de Artífice ou menor.\n",
+      "sourcePage": 6
+    },
+    {
+      "level": 4,
+      "name": "Aumento no Valor de Atributo",
+      "description": "Você adquire o talento Aumento no Valor de Atributo\nou outro talento à sua escolha para o qual atenda os\npré-requisitos. Você adquire essa característica nova-\nmente nos níveis 8, 12 e 16 de Artífice.\n",
+      "sourcePage": 6
+    },
+    {
+      "level": 6,
+      "name": "Manipulação de Item Mágico",
+      "description": "Sua característica Replicar Item Mágico melhora da\nseguinte forma:\nExtrair Item Mágico. Como uma Ação Bônus, você\npode tocar um item mágico a até 1,5 metro de você que\ntenha sido fabricado com Replicar Item Mágico e fazer\ncom que o item desapareça, convertendo sua energia\nmágica em um espaço de magia. O espaço é de 1º círcu-\nlo se o item for Comum ou de 2º círculo se o item for\nIncomum ou Raro. Você pode usar esta característica\nnovamente ao completar um Descanso Longo. Qual-\nquer espaço de magia criado com esta característica\ndesaparece ao final de um Descanso Longo.\nReplicação Expandida. Ao aprender um diagrama\npara sua característica Replicar Item Mágico, você ago-\nra também pode escolher a partir da tabela Diagramas\nde Itens Mágicos (Artífice Nível 6 ou superior).\n",
+      "sourcePage": 6
+    },
+    {
+      "level": 7,
+      "name": "Lampejo de Genialidade",
+      "description": "Quando você ou uma criatura à sua vista a até 9 me-\ntros de você falhar em um teste de atributo ou salva-\nguarda, você pode executar uma Reação para adicionar\num bônus à jogada, fazendo potencialmente com que\nela seja bem-sucedida. O bônus é igual ao seu modifica-\ndor de Inteligência.\nVocê pode usar esta reação um número de vezes\nigual ao seu modificador de Inteligência (mínimo uma\nvez) e restaura todos os usos gastos ao completar um\nDescanso Longo.\n",
+      "sourcePage": 6
+    },
+    {
+      "level": 10,
+      "name": "Adepto de Item Mágico",
+      "description": "Você alcançou uma compreensão profunda de como\nusar e fabricar itens mágicos, concedendo os seguintes\nbenefícios:\nReplicação Expandida. Ao aprender um diagrama\npara sua característica Replicar Item Mágico, você ago-\nra também pode escolher a partir da tabela Diagramas\nde Itens Mágicos (Artífice Nível 10 ou superior).\nSintonização Adicional. Você pode se sintonizar\ncom até quatro itens mágicos ao mesmo tempo, em vez\nde três.\n",
+      "sourcePage": 6
+    },
+    {
+      "level": 11,
+      "name": "Item Armazenador de Magia",
+      "description": "Ao completar um Descanso Longo, você pode tocar\nem uma arma Simples ou Marcial ou um item que você\npossa usar como Foco de Conjuração, e armazenar\numa magia nele, escolhendo uma magia de Artífice\nde 1º, 2º ou 3º círculo que você tenha com tempo de\nconjuração de uma Ação (você não precisa ter a magia\npreparada).\nEnquanto estiver segurando o objeto, uma criatura\npode usar uma ação para produzir o efeito da magia\narmazenada nele, utilizando o seu modificador de\natributo de conjuração. Se a magia exigir Concentra-\nção, a criatura deve se concentrar. A magia permanece\nno objeto até ser usada um número de vezes igual ao\ndobro do seu modificador de Inteligência (mínimo de\nduas vezes) ou até que você use esta característica\nnovamente para armazenar uma magia em um objeto.\n",
+      "sourcePage": 6
+    },
+    {
+      "level": 14,
+      "name": "Erudito do Item Mágico",
+      "description": "Sua habilidade com itens mágicos se aprofunda, conce-\ndendo os seguintes benefícios:\nReplicação Expandida. Ao aprender um diagrama\npara sua característica Replicar Item Mágico, você\nagora também pode escolher a partir da tabela Diagra-\nmas de Itens Mágicos (Artífice Nível 14 ou superior).\nVocê não pode ter mais de três itens Raros criados por\nReplicar Item Mágico ao mesmo tempo.\nSintonização Adicional. Você pode se sintonizar\ncom até cinco itens mágicos ao mesmo tempo, em vez\nde três.\n",
+      "sourcePage": 6
+    },
+    {
+      "level": 18,
+      "name": "Mestre do Item Mágico",
+      "description": "Você pode se sintonizar com até seis itens mágicos ao\nmesmo tempo, em vez de três.\n",
+      "sourcePage": 7
+    },
+    {
+      "level": 19,
+      "name": "Dádiva Épica",
+      "description": "Você adquire o talento Dádiva Épica ou outro talento\nà sua escolha para o qual se qualifica. O talento Dádiva\nda Resistência à Energia é recomendado.\n",
+      "sourcePage": 7
+    },
+    {
+      "level": 20,
+      "name": "Alma de Artífice",
+      "description": "Você desenvolveu uma conexão mística com seus itens\nmágicos, da qual pode extrair auxílio. Você adquire os\nseguintes benefícios:\nBurlar a Morte. Ao ser reduzido a 0 Pontos de Vida,\nmas não morto instantaneamente, pode desintegrar um\nitem mágico Incomum ou Raro criado por sua caracte-\nrística Replicar Item Mágico, mudando seus Pontos de\nVida para 20 em vez de 0.\nOrientação Mágica. Enquanto tiver Sintonização a\npelo menos um item mágico, você pode adicionar 1d6\na qualquer teste de atributo que realizar. Você decide\nadicionar o dado após jogar o d20, e pode usar este\nbenefício apenas uma vez por turno.\n",
+      "sourcePage": 7
+    },
+    {
+      "level": 2,
+      "name": "Referência: Itens Mágicos do UA",
+      "sourcePage": 17,
+      "description": "Itens Mágicos\nOs itens mágicos são apresentados em ordem\nalfabética.\nAmolador Mental\nAnel, Incomum (Requer Sintonização)\nEste item possui 4 cargas. Ao falhar em uma salvaguar-\nda de Constituição para manter a Concentração, você\npode executar uma Reação e gastar 1 carga do item\npara ter um sucesso. O item recupera 1d4 cargas gastas\ndiariamente ao amanhecer.\nAnel de Reabastecimento de Magia\nAnel, Incomum (Requer Sintonização por um Conjurador)\nEnquanto estiver usando este anel, você pode restaurar\num espaço de magia gasto como uma Ação Bônus. O\nespaço restaurado pode ser de 3º círculo ou inferior.\nUma vez usado, o anel não pode ser usado novamente\naté o próximo amanhecer.\nArma de Retorno\nArma (Qualquer Simples ou Marcial com Propriedade de\nArremesso, Incomum)\nEsta arma mágica concede um bônus de +1 às jogadas\nde ataque e dano realizadas com ela, e retorna à sua\nmão imediatamente após ser usada para realizar uma\njogada de ataque à distância.\nArma Radiante\nArma (Qualquer Simples ou Marcial), Raro (Requer Sintoni-\nzação por um Conjurador)\nEsta arma mágica concede um bônus de +1 às joga-\ndas de ataque e dano realizadas com ela. Enquanto a\nempunha, você pode usar uma Ação Bônus para fazer\ncom que ela emita Luz Plena em um raio de 9 metros e\nMeia-luz por mais 9 metros. Você pode extinguir a luz\ncomo uma Ação Bônus.\nA arma possui 4 cargas. Você pode executar uma\nReação imediatamente após ser atingido por uma\njogada de ataque para gastar 1 carga da arma e forçar\no atacante a realizar uma salvaguarda de Constituição\nCD 15. Se falhar, o atacante tem a condição Cego até\no final do próximo turno dele. A arma recupera 1d4\ncargas gastas diariamente ao amanhecer.\nBotas do Caminho Sinuoso\nItem Maravilhoso, Incomum (Requer Sintonização)\nEnquanto estiver usando essas botas, você pode execu-\ntar uma Ação Bônus para se teleportar até 4,5 metros\npara um espaço desocupado à sua vista Você deve ter\nocupado esse espaço em algum momento durante o\nturno atual.\nElmo da Consciência\nItem Maravilhoso, Incomum (Requer Sintonização)\nEnquanto estiver vestindo este elmo, você tem Vanta-\ngem nas jogadas de Iniciativa.\nEscudo de Repulsão\nArmadura (Escudo), Incomum\nVocê recebe um bônus de +1 na Classe de Armadura\nenquanto estiver empunhando este escudo.\nO escudo possui 4 cargas. Enquanto o empunha,\nvocê pode executar uma Reação imediatamente após\nser atingido por uma jogada de ataque corpo a corpo\npara gastar 1 carga do escudo e empurrar o atacante\naté 4,5 metros para longe de você. O escudo recupera\n1d4 cargas gastas diariamente ao amanhecer.\nTiro Repetitivo\nArma (Qualquer Simples ou Marcial com a Propriedade de\nMunição), Incomum (Requer Sintonização)\nEsta arma mágica concede um bônus de +1 às jogadas\nde ataque e dano realizadas com ela realizados com\nataques à distância, e ignora a propriedade de Recarga,\nse tiver.\nSe a arma não tiver munição, ela cria automatica-\nmente uma peça de munição mágica quando o porta-\ndor realiza um ataque à distância com ela. A munição\ncriada pela arma desaparece imediatamente após\natingir ou errar um alvo."
+    },
+    {
+      "level": 1,
+      "name": "Referência: Progressão de Conjuração",
+      "sourcePage": 4,
+      "description": "Conforme a tabela Características do Artífice. Os espaços são apresentados em ordem, do 1º ao 5º círculo.\n\nNível 1: 2 truques, 2 magias preparadas; espaços: 2\nNível 2: 2 truques, 3 magias preparadas; espaços: 2\nNível 3: 2 truques, 4 magias preparadas; espaços: 3\nNível 4: 2 truques, 5 magias preparadas; espaços: 3\nNível 5: 2 truques, 6 magias preparadas; espaços: 4 / 2\nNível 6: 2 truques, 6 magias preparadas; espaços: 4 / 2\nNível 7: 2 truques, 7 magias preparadas; espaços: 4 / 3\nNível 8: 2 truques, 7 magias preparadas; espaços: 4 / 3\nNível 9: 2 truques, 9 magias preparadas; espaços: 4 / 3 / 2\nNível 10: 3 truques, 9 magias preparadas; espaços: 4 / 3 / 2\nNível 11: 3 truques, 10 magias preparadas; espaços: 4 / 3 / 3\nNível 12: 3 truques, 10 magias preparadas; espaços: 4 / 3 / 3\nNível 13: 3 truques, 11 magias preparadas; espaços: 4 / 3 / 3 / 1\nNível 14: 4 truques, 11 magias preparadas; espaços: 4 / 3 / 3 / 1\nNível 15: 4 truques, 12 magias preparadas; espaços: 4 / 3 / 3 / 2\nNível 16: 4 truques, 12 magias preparadas; espaços: 4 / 3 / 3 / 2\nNível 17: 4 truques, 14 magias preparadas; espaços: 4 / 3 / 3 / 3 / 1\nNível 18: 4 truques, 14 magias preparadas; espaços: 4 / 3 / 3 / 3 / 1\nNível 19: 4 truques, 15 magias preparadas; espaços: 4 / 3 / 3 / 3 / 2\nNível 20: 4 truques, 15 magias preparadas; espaços: 4 / 3 / 3 / 3 / 2"
+    }
+  ],
+  "classSpells": [
+    {
+      "name": "Acudir os Moribundos",
+      "level": 0,
+      "sourcePage": 7,
+      "spellId": 2
+    },
+    {
+      "name": "Bolha Ácida",
+      "level": 0,
+      "sourcePage": 7,
+      "spellId": 40
+    },
+    {
+      "name": "Chicote de Espinhos",
+      "level": 0,
+      "sourcePage": 7,
+      "spellId": 55
+    },
+    {
+      "name": "Elementalismo",
+      "level": 0,
+      "sourcePage": 7,
+      "spellId": 131
+    },
+    {
+      "name": "Golpe Certeiro",
+      "level": 0,
+      "sourcePage": 7,
+      "spellId": 173
+    },
+    {
+      "name": "Luz",
+      "level": 0,
+      "sourcePage": 7,
+      "spellId": 219
+    },
+    {
+      "name": "Luzes Dançantes",
+      "level": 0,
+      "sourcePage": 7,
+      "spellId": 221
+    },
+    {
+      "name": "Mãos Mágicas",
+      "level": 0,
+      "sourcePage": 7,
+      "spellId": 227
+    },
+    {
+      "name": "Mensagem",
+      "level": 0,
+      "sourcePage": 7,
+      "spellId": 232
+    },
+    {
+      "name": "Orientação",
+      "level": 0,
+      "sourcePage": 7,
+      "spellId": 262
+    },
+    {
+      "name": "Prestidigitação Arcana",
+      "level": 0,
+      "sourcePage": 7,
+      "spellId": 293
+    },
+    {
+      "name": "Raio de Fogo",
+      "level": 0,
+      "sourcePage": 7,
+      "spellId": 307
+    },
+    {
+      "name": "Raio de Gelo",
+      "level": 0,
+      "sourcePage": 7,
+      "spellId": 308
+    },
+    {
+      "name": "Rajada de Veneno",
+      "level": 0,
+      "sourcePage": 7,
+      "spellId": 315
+    },
+    {
+      "name": "Reparar",
+      "level": 0,
+      "sourcePage": 7,
+      "spellId": 325
+    },
+    {
+      "name": "Resistência",
+      "level": 0,
+      "sourcePage": 7,
+      "spellId": 328
+    },
+    {
+      "name": "Toque Chocante",
+      "level": 0,
+      "sourcePage": 7,
+      "spellId": 372
+    },
+    {
+      "name": "Trovão",
+      "level": 0,
+      "sourcePage": 7,
+      "spellId": 378
+    },
+    {
+      "name": "Alarme",
+      "level": 1,
+      "sourcePage": 7,
+      "spellId": 3
+    },
+    {
+      "name": "Curar Ferimentos",
+      "level": 1,
+      "sourcePage": 7,
+      "spellId": 99
+    },
+    {
+      "name": "Detectar Magia",
+      "level": 1,
+      "sourcePage": 7,
+      "spellId": 119
+    },
+    {
+      "name": "Disfarçar-se",
+      "level": 1,
+      "sourcePage": 7,
+      "spellId": 124
+    },
+    {
+      "name": "Fogo das Fadas",
+      "level": 1,
+      "sourcePage": 7,
+      "spellId": 163
+    },
+    {
+      "name": "Graxa",
+      "level": 1,
+      "sourcePage": 7,
+      "spellId": 176
+    },
+    {
+      "name": "Identificar",
+      "level": 1,
+      "sourcePage": 7,
+      "spellId": 179
+    },
+    {
+      "name": "Passos Largos",
+      "level": 1,
+      "sourcePage": 7,
+      "spellId": 279
+    },
+    {
+      "name": "Purificar Alimentos e Bebidas",
+      "level": 1,
+      "sourcePage": 7,
+      "spellId": 303
+    },
+    {
+      "name": "Queda Suave",
+      "level": 1,
+      "sourcePage": 7,
+      "spellId": 304
+    },
+    {
+      "name": "Retirada Acelerada",
+      "level": 1,
+      "sourcePage": 7,
+      "spellId": 334
+    },
+    {
+      "name": "Salto",
+      "level": 1,
+      "sourcePage": 7,
+      "spellId": 338
+    },
+    {
+      "name": "Santuário",
+      "level": 1,
+      "sourcePage": 7,
+      "spellId": 339
+    },
+    {
+      "name": "Vitalidade Vazia",
+      "level": 1,
+      "sourcePage": 7,
+      "spellId": 388
+    },
+    {
+      "name": "Alterar-se",
+      "level": 2,
+      "sourcePage": 7,
+      "spellId": 6
+    },
+    {
+      "name": "Aprimorar Atributo",
+      "level": 2,
+      "sourcePage": 7,
+      "spellId": 13
+    },
+    {
+      "name": "Arma Mágica",
+      "level": 2,
+      "sourcePage": 7,
+      "spellId": 18
+    },
+    {
+      "name": "Aumentar/Reduzir",
+      "level": 2,
+      "sourcePage": 7,
+      "spellId": 25
+    },
+    {
+      "name": "Auxílio",
+      "level": 2,
+      "sourcePage": 7,
+      "spellId": 31
+    },
+    {
+      "name": "Boca Encantada",
+      "level": 2,
+      "sourcePage": 7,
+      "spellId": 37
+    },
+    {
+      "name": "Chama Contínua",
+      "level": 2,
+      "sourcePage": 7,
+      "spellId": 53
+    },
+    {
+      "name": "Corda Extradimensional",
+      "level": 2,
+      "sourcePage": 7,
+      "spellId": 84
+    },
+    {
+      "name": "Escalada de Aranha",
+      "level": 2,
+      "sourcePage": 7,
+      "spellId": 138
+    },
+    {
+      "name": "Esquentar Metal",
+      "level": 2,
+      "sourcePage": 8,
+      "spellId": 150
+    },
+    {
+      "name": "Invisibilidade",
+      "level": 2,
+      "sourcePage": 8,
+      "spellId": 188
+    },
+    {
+      "name": "Levitação",
+      "level": 2,
+      "sourcePage": 8,
+      "spellId": 210
+    },
+    {
+      "name": "Proteção Contra Veneno",
+      "level": 2,
+      "sourcePage": 8,
+      "spellId": 301
+    },
+    {
+      "name": "Restauração Menor",
+      "level": 2,
+      "sourcePage": 8,
+      "spellId": 333
+    },
+    {
+      "name": "Servo Homúnculo",
+      "level": 2,
+      "sourcePage": 8
+    },
+    {
+      "name": "Sopro de Dragão",
+      "level": 2,
+      "sourcePage": 8,
+      "spellId": 354
+    },
+    {
+      "name": "Teia",
+      "level": 2,
+      "sourcePage": 8,
+      "spellId": 361
+    },
+    {
+      "name": "Tranca Arcana",
+      "level": 2,
+      "sourcePage": 8,
+      "spellId": 375
+    },
+    {
+      "name": "Turvar",
+      "level": 2,
+      "sourcePage": 8,
+      "spellId": 380
+    },
+    {
+      "name": "Ver o Invisível",
+      "level": 2,
+      "sourcePage": 8,
+      "spellId": 381
+    },
+    {
+      "name": "Vigor Arcano",
+      "level": 2,
+      "sourcePage": 8,
+      "spellId": 383
+    },
+    {
+      "name": "Visão no Escuro",
+      "level": 2,
+      "sourcePage": 8,
+      "spellId": 387
+    },
+    {
+      "name": "Arma Elemental",
+      "level": 3,
+      "sourcePage": 8,
+      "spellId": 16
+    },
+    {
+      "name": "Caminhar Sobre as Águas",
+      "level": 3,
+      "sourcePage": 8,
+      "spellId": 46
+    },
+    {
+      "name": "Celeridade",
+      "level": 3,
+      "sourcePage": 8,
+      "spellId": 52
+    },
+    {
+      "name": "Criar Comida e Água",
+      "level": 3,
+      "sourcePage": 8,
+      "spellId": 92
+    },
+    {
+      "name": "Dissipar Magia",
+      "level": 3,
+      "sourcePage": 8,
+      "spellId": 125
+    },
+    {
+      "name": "Glifo de Proteção",
+      "level": 3,
+      "sourcePage": 8,
+      "spellId": 171
+    },
+    {
+      "name": "Piscar",
+      "level": 3,
+      "sourcePage": 8,
+      "spellId": 284
+    },
+    {
+      "name": "Proteção contra Energia",
+      "level": 3,
+      "sourcePage": 8,
+      "spellId": 298
+    },
+    {
+      "name": "Respirar na Água",
+      "level": 3,
+      "sourcePage": 8,
+      "spellId": 329
+    },
+    {
+      "name": "Revivificar",
+      "level": 3,
+      "sourcePage": 8,
+      "spellId": 336
+    },
+    {
+      "name": "Voo",
+      "level": 3,
+      "sourcePage": 8,
+      "spellId": 389
+    },
+    {
+      "name": "Arca Secreta de Leomund",
+      "level": 4,
+      "sourcePage": 8,
+      "spellId": 15
+    },
+    {
+      "name": "Cão Fiel de Mordenkainen",
+      "level": 4,
+      "sourcePage": 8,
+      "spellId": 48
+    },
+    {
+      "name": "Esfera Resiliente de Otiluke",
+      "level": 4,
+      "sourcePage": 8,
+      "spellId": 146
+    },
+    {
+      "name": "Fabricar",
+      "level": 4,
+      "sourcePage": 8,
+      "spellId": 154
+    },
+    {
+      "name": "Invocar Constructo",
+      "level": 4,
+      "sourcePage": 8,
+      "spellId": 195
+    },
+    {
+      "name": "Moldar Rochas",
+      "level": 4,
+      "sourcePage": 8,
+      "spellId": 239
+    },
+    {
+      "name": "Movimentação Livre",
+      "level": 4,
+      "sourcePage": 8,
+      "spellId": 243
+    },
+    {
+      "name": "Olho Arcano",
+      "level": 4,
+      "sourcePage": 8,
+      "spellId": 257
+    },
+    {
+      "name": "Pele-Rocha",
+      "level": 4,
+      "sourcePage": 8,
+      "spellId": 281
+    },
+    {
+      "name": "Santuário Particular de Mordenkainen",
+      "level": 4,
+      "sourcePage": 8,
+      "spellId": 340
+    },
+    {
+      "name": "Animar Objetos",
+      "level": 5,
+      "sourcePage": 8,
+      "spellId": 11
+    },
+    {
+      "name": "Círculo de Poder",
+      "level": 5,
+      "sourcePage": 8,
+      "spellId": 58
+    },
+    {
+      "name": "Criação",
+      "level": 5,
+      "sourcePage": 8,
+      "spellId": 90
+    },
+    {
+      "name": "Mão de Bigby",
+      "level": 5,
+      "sourcePage": 8,
+      "spellId": 225
+    },
+    {
+      "name": "Muralha de Pedra",
+      "level": 5,
+      "sourcePage": 8,
+      "spellId": 248
+    },
+    {
+      "name": "Restauração Maior",
+      "level": 5,
+      "sourcePage": 8,
+      "spellId": 332
+    }
+  ],
+  "subclasses": [
+    {
+      "id": 49,
+      "name": "Alquimista",
+      "sourcePage": 8,
+      "description": "Fabrique Elixires e Poções Mágicas\nUm Alquimista é um especialista em combinar reagen-\ntes para produzir efeitos mágicos. Alquimistas utilizam\nsuas criações tanto para conceder vida quanto para\ndrená-la.",
+      "features": [
+        {
+          "level": 3,
+          "name": "Elixir Experimental",
+          "description": "Ao completar um Descanso Longo enquanto estiver\nsegurando os Suprimentos de Alquimista, você pode\nusar essa ferramenta para produzir magicamente dois\nelixires. Para cada elixir, jogue na tabela Elixir Experi-\nmental para determinar o efeito, que é ativado quando\nalguém bebe o elixir. O elixir aparece em um frasco,\nque desaparece quando o elixir é bebido ou derramado.\nSe algum elixir não for usado até o final de um Descan-\nso Longo, o elixir e seu frasco desaparecem.\nBeber um Elixir. Como uma Ação Bônus, uma criatu-\nra pode beber o elixir ou administrá-lo a outra criatura\na até 1,5 metro dela.\nCriando Elixires Adicionais. Como uma ação Usar\nMagia, enquanto estiver segurando Suprimentos de\nAlquimista, você pode gastar um espaço de magia para\nfabricar outro elixir. Ao fazer isso, você escolhe o efeito\nna tabela Elixir Experimental em vez de jogar o dado.\nAo alcançar determinados níveis de Artífice, você pode\nfabricar um elixir adicional ao final de cada Descanso\nLongo: um total de três elixires no nível 5, quatro no\nnível 9 e cinco no nível 15.\nElixir Experimental\nD6 Efeito\n1 Cura. Quem beber recupera uma quantidade de\nPontos de Vida igual a 2d8 mais seu modificador de\nInteligência.\n2 Rapidez. O Deslocamento de quem beber aumenta\nem 3 metros por 1 hora.\n3 Resiliência. Quem beber recebe um bônus de +1 na\nCA por 10 minutos.\n4 Ousadia. Quem beber pode jogar um 1d4 e adicionar\no resultado a cada jogada de ataque e salvaguarda\nque realizar pelo próximo minuto.\n5 Voo. Quem beber recebe um Deslocamento de Voo de\n3 metros por 10 minutos.\n6 Você determina o efeito do elixir escolhendo uma das\noutras linhas desta tabela.\n",
+          "sourcePage": 8
+        },
+        {
+          "level": 3,
+          "name": "Magias de Alquimista",
+          "description": "Ao atingir um nível de Artífice detalhado na tabela Ma-\ngias de Alquimista, você tem as magias listadas sempre\npreparadas.\nMagias de Alquimista\nNível de ArtíficeMagias\n3 Palavra Curativa, Raio Nauseante\n5 Esfera Flamejante, Flecha Ácida de Melf\n9 Forma Gasosa, Palavra Curativa em Massa\n13 Esfera Vitriólica, Proteção Contra a Morte\n17 Névoa Mortal, Reviver os Mortos\n",
+          "sourcePage": 9
+        },
+        {
+          "level": 3,
+          "name": "Proficiência com Ferramentas",
+          "description": "Você adquire proficiência com Suprimentos de Alqui-\nmista. Se você já tem essa proficiência, você adquire\nproficiência com outro tipo de Ferramentas de Artesão\nà sua escolha.\nAlém disso, quando você preparar uma poção\nutilizando as regras de fabricação no Livro do Mestre,\no tempo necessário para fabricá-la é reduzido pela\nmetade.\n",
+          "sourcePage": 9
+        },
+        {
+          "level": 5,
+          "name": "Sábio Alquímico",
+          "description": "Ao conjurar uma magia usando os Suprimentos de\nAlquimista como Foco de Conjuração, você recebe\num bônus em uma jogada da magia. Essa jogada deve\nrestaurar Pontos de Vida ou ser uma jogada de dano\nque cause dano Ácido, Ígneo, Necrótico ou Venenoso.\nO bônus é igual ao seu modificador de Inteligência\n(bônus mínimo de +1).\n",
+          "sourcePage": 9
+        },
+        {
+          "level": 9,
+          "name": "Reagentes Restauradores",
+          "description": "Você pode incorporar reagentes restaurativos em\nalgumas de suas criações, concedendo os seguintes\nbenefícios:\nFortalecer. Sempre que uma criatura beber um elixir\nfabricado com a característica Elixir Experimental,\nela recebe Pontos de Vida Temporários iguais ao\nseu modificador de Inteligência mais seu nível de\nArtífice.\nRestaurar. Você pode conjurar Restauração Menor sem\ngastar um espaço de magia e sem precisar preparar a\nmagia, desde que use os Suprimentos de Alquimista\ncomo Foco de Conjuração. Você pode fazer isso um\nnúmero de vezes igual ao seu modificador de Inte-\nligência (mínimo de uma vez) e recupera todos os\nusos gastos ao completar um Descanso Longo.\n",
+          "sourcePage": 9
+        },
+        {
+          "level": 15,
+          "name": "Maestria Química",
+          "description": "Você adquire os seguintes benefícios:\nCaldeirão Conjurado. Você pode conjurar Caldeirão\nBorbulhante de Tasha sem gastar um espaço de magia,\nsem precisar preparar a magia e sem usar componentes\nmateriais, desde que utilize os Suprimentos de Alqui-\nmista como Foco de Conjuração. Você pode usar esta\ncaracterística novamente após completar um Descanso\nLongo.\nErupção Alquímica. Ao conjurar uma magia de\nArtífice que cause dano Ácido, Ígneo, Necrótico ou\nVenenoso a um alvo, você pode também causar 2d8\npontos de dano Energético a esse alvo. Você pode\nusar este benefício apenas uma vez em cada um dos\nseus turnos.\nResistência Química. Você adquire Resistência a dano\nÁcido e a dano Venenoso.\n",
+          "sourcePage": 10
+        }
+      ],
+      "variants": [],
+      "spells": [
+        {
+          "spellId": 264,
+          "name": "Palavra Curativa",
+          "minLevel": 3,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 313,
+          "name": "Raio Nauseante",
+          "minLevel": 3,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 145,
+          "name": "Esfera Flamejante",
+          "minLevel": 5,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 161,
+          "name": "Flecha Ácida de Melf",
+          "minLevel": 5,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 168,
+          "name": "Forma Gasosa",
+          "minLevel": 9,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 265,
+          "name": "Palavra Curativa em Massa",
+          "minLevel": 9,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 333,
+          "name": "Restauração Menor",
+          "minLevel": 9,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": "Reagentes Restauradores: sem preparar ou gastar espaço, usando Suprimentos de Alquimista; usos limitados pelo modificador de Inteligência."
+        },
+        {
+          "spellId": 147,
+          "name": "Esfera Vitriólica",
+          "minLevel": 13,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 297,
+          "name": "Proteção Contra a Morte",
+          "minLevel": 13,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 44,
+          "name": "Caldeirão Borbulhante de Tasha",
+          "minLevel": 15,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": "Maestria Química: sem preparar, gastar espaço ou componentes materiais, usando Suprimentos de Alquimista. Uma vez por Descanso Longo."
+        },
+        {
+          "spellId": 252,
+          "name": "Névoa Mortal",
+          "minLevel": 17,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 335,
+          "name": "Reviver os Mortos",
+          "minLevel": 17,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "name": "Armeiro",
+      "sourcePage": 10,
+      "description": "Fabrique Armaduras Mágicas para Aprimorar Suas\nHabilidades\nUm Artífice que se especializa como Armeiro modifica\narmaduras para funcionarem quase como uma segun-\nda pele. A armadura é aprimorada para refinar a magia\ndo Artífice, liberar ataques potentes e gerar uma defesa\nformidável.",
+      "features": [
+        {
+          "level": 3,
+          "name": "Armadura Arcana",
+          "description": "Como uma ação Usar Magia, enquanto estiver com\nFerramentas de Ferreiro em mãos, você pode transfor-\nmar uma armadura que esteja vestindo em uma Arma-\ndura Arcana. A armadura continua sendo Armadura\nArcana até que você vista outra armadura ou morra.\nVocê adquire os seguintes benefícios enquanto esti-\nver usando sua Armadura Arcana:\nSem Necessitar Força. Se a armadura normalmente\ntiver um requisito de Força, a Armadura Arcana não\npossui esse requisito para você.\nVestir e Remover Rapidamente. Você pode vestir ou\nremover a armadura como uma ação Usar Objeto.\nSegunda Pele. A armadura se prende a você e não\npode ser removida contra sua vontade. Ela também\nse expande para cobrir todo o seu corpo, embora\nvocê possa retrair ou ativar o capacete como uma\nAção Bônus. A armadura substitui membros perdi-\ndos, funcionando de forma idêntica ao membro que\nsubstitui.\nFoco de Conjuração. Você pode usar a Armadura\nArcana como Foco de Conjuração para suas magias\nde Artífice.\n",
+          "sourcePage": 10
+        },
+        {
+          "level": 3,
+          "name": "Ferramentas do Ofício",
+          "description": "Você adquire treinamento com armadura Pesada. Você\ntambém adquire proficiência com Ferramentas de\nFerreiro. Se você já tem essa proficiência, você adquire\nproficiência com outro tipo de Ferramentas de Artesão\nà sua escolha.\nAlém disso, quando você fabricar armaduras mágicas\nou não mágicas, o tempo necessário para fabricá-las é\nreduzido pela metade.\n",
+          "sourcePage": 10
+        },
+        {
+          "level": 3,
+          "name": "Magias de Armeiro",
+          "description": "Ao atingir um nível de Artífice detalhado na tabela\nMagias de Armeiro, você tem as magias listadas sempre\npreparadas.\nMagias de Armeiro\nNível de Artífice Magias\n3 Mísseis Mágicos, Onda Trovejante\n5 Despedaçar, Reflexos\n9 Padrão Hipnótico, Relâmpago\n13 Escudo Ardente, Invisibilidade Maior\n17 Criar Passagem, Muralha de Energia\n",
+          "sourcePage": 10
+        },
+        {
+          "level": 3,
+          "name": "Modelo de Armadura",
+          "description": "Você pode personalizar sua Armadura Arcana. Ao\nfazer isso, escolha um dos seguintes modelos de ar-\nmadura: Infiltrador, Protetor ou Reforçado. O modelo\nescolhido concede benefícios especiais enquanto você\nestá usando a armadura.\nCada modelo inclui uma arma especial. Quando você\nataca com essa arma, pode adicionar seu modificador\nde Inteligência, em vez dos modificadores de Força ou\nDestreza, às jogadas de ataque e de dano.\nVocê pode mudar o modelo da armadura ao com-\npletar um Descanso Curto ou Longo, desde que tenha\nFerramentas de Ferreiro em mãos.\nInfiltrador. Você personaliza sua armadura para mis-\nsões sutis. Ela possui as seguintes características:\nCampo de Amortecimento. Você tem Vantagem em\ntestes de Destreza (Furtividade). Se a armadura\nnormalmente impõe Desvantagem nesses testes,\na Vantagem e a Desvantagem se anulam, como de\ncostume.\nDescarga Elétrica. Uma vez em cada um dos seus\nturnos, ao atingir uma criatura com seu Lançador de\nRelâmpago, você causa 1d6 pontos de dano Elétrico\nadicional ao alvo.\nLançador de Relâmpago. Um nó semelhante a uma\ngema aparece em uma das manoplas ou no peito da\narmadura (à sua escolha). Ele possui as seguintes\ncaracterísticas:\nCategoria de Arma: Simples à Distância\nDano ao Atingir: 1d6 pontos de dano Elétrico mais o seu\nmodificador de atributo usado na jogada de ataque\nPropriedades: Arremesso (Alcance 27/90 metros)\nPassos Poderosos. Seu Deslocamento aumenta em 1,5\nmetro.\nProtetor. Você projeta sua armadura para estar na\nlinha de frente do conflito. Ela possui as seguintes\ncaracterísticas:\nCampo Defensivo. Ao estar Sangrando, você pode\nusar uma Ação Bônus para receber Pontos de Vida Tem-\nporários iguais ao seu nível de Artífice. Você perde esses\nPontos de Vida Temporários se remover a armadura.\nManoplas do Trovão. Cada uma das manoplas da\narmadura possui as seguintes características:\nCategoria de Arma: Simples Corpo a Corpo\nDano ao Atingir: 1d8 pontos de dano Psíquico mais o\nmodificador de atributo usado na jogada de ataque\nPulso Distrativo. Uma criatura atingida pela manopla\nrecebe Desvantagem em jogadas de ataque contra\nalvos que não sejam você até o início do seu próximo\nturno.\nReforçado. Você projeta sua armadura para se tornar\num colosso imponente em batalha. Ela possui as se-\nguintes características:\nBola Demolidora. Ao atingir uma criatura que é pelo\nmenos uma categoria de tamanho menor que você\ncom o mangual, você pode empurrar a criatura até\n3 metros diretamente para longe de você ou puxá-la\naté 3 metros em sua direção.\nEstatura Gigante. Como uma Ação Bônus, você trans-\nforma e aumenta sua armadura por 1 minuto. Pela\nduração, seu alcance aumenta em 1,5 metro e, se você\né menor que Grande, torna-se Grande, com tudo que\nestá vestindo. Se não houver espaço suficiente para\naumentar de tamanho, seu tamanho não muda. Você\npode usar essa Ação Bônus um número de vezes\nigual ao seu modificador de Inteligência (mínimo\nde uma vez). Você recupera todos os usos gastos ao\nfinal de um Descanso Longo.\nMangual da Armadura. Uma bola de ferro em uma\ncorrente surge em uma das suas manoplas e possui\nas seguintes características:\nCategoria de Arma: Simples Corpo a Corpo\nDano ao Atingir: 1d10 pontos de dano Contundente mais o\nmodificador de atributo usado na jogada de ataque\nPropriedades: Extensão\n",
+          "sourcePage": 10
+        },
+        {
+          "level": 5,
+          "name": "Ataque Extra",
+          "description": "Você pode atacar duas vezes, em vez de uma, sempre\nque executar a ação Atacar no seu turno.\n",
+          "sourcePage": 12
+        },
+        {
+          "level": 9,
+          "name": "Replicação de Armadura",
+          "description": "Você aprende um diagrama adicional para sua caracte-\nrística Replicar Item Mágico, que deve ser de categoria\nArmadura. Se você precisar substituir esse diagrama,\ndeve fazê-lo por outro diagrama de Armadura.\nAlém disso, você pode fabricar um item adicional\ncom essa característica, e o item também deve perten-\ncer à categoria Armadura.\n",
+          "sourcePage": 12
+        },
+        {
+          "level": 15,
+          "name": "Armadura Aperfeiçoada",
+          "description": "Sua Armadura Arcana recebe benefícios adicionais\nbaseados em seu modelo, conforme detalhado abaixo.\nInfiltrador. O dado de dano do Lançador de Relâm-\npago aumenta para 2d6 pontos de dano Elétrico. Além\ndisso, qualquer criatura que receber dano Elétrico do\nLançador fica reluzindo com luz mágica até o início\ndo seu próximo turno. A criatura reluzente emite\nMeia-luz em um raio de 1,5 metro e sofre Desvantagem\nem jogadas de ataque contra você, pois a luz a sacode\neletricamente ao tentar atacar.\nProtetor. O dado de dano das suas Manoplas do Tro-\nvão aumenta para 1d10 pontos de dano Trovejante.\nAlém disso, quando uma criatura Enorme ou menor\nque à sua vista terminar o turno a até 9 metros de\nvocê, você pode executar uma Reação para forçar\nmagicamente a criatura a realizar uma salvaguarda\nde Força contra a CD para evitar sua magia. Se falhar,\nvocê puxa a criatura até 7,5 metros diretamente para\num espaço desocupado. Se você puxar o alvo para um\nespaço a até 1,5 metro de você, pode realizar um ataque\ncom arma corpo a corpo contra ele como parte dessa\nReação.\nVocê pode usar essa Reação um número de vezes\nigual ao seu modificador de Inteligência (mínimo de\numa vez), e você restaura todos os usos gastos ao com-\npletar um Descanso Longo.\nReforçado. O dado de dano do Mangual da Armadura\naumenta para 2d6 pontos de dano Contundente.\nAlém disso, quando você usa Estatura Gigante, seu\nalcance aumenta em 3 metros, seu tamanho pode au-\nmentar para Grande ou Enorme (à sua escolha), e você\nadquire um Deslocamento de Voo igual ao seu Desloca-\nmento normal.\n",
+          "sourcePage": 12
+        }
+      ],
+      "variants": [
+        {
+          "id": "infiltrador",
+          "name": "Infiltrador"
+        },
+        {
+          "id": "protetor",
+          "name": "Protetor"
+        },
+        {
+          "id": "reforcado",
+          "name": "Reforçado"
+        }
+      ],
+      "spells": [
+        {
+          "spellId": 237,
+          "name": "Mísseis Mágicos",
+          "minLevel": 3,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 259,
+          "name": "Onda Trovejante",
+          "minLevel": 3,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 108,
+          "name": "Despedaçar",
+          "minLevel": 5,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 319,
+          "name": "Reflexos",
+          "minLevel": 5,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 263,
+          "name": "Padrão Hipnótico",
+          "minLevel": 9,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 322,
+          "name": "Relâmpago",
+          "minLevel": 9,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 141,
+          "name": "Escudo Ardente",
+          "minLevel": 13,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 189,
+          "name": "Invisibilidade Maior",
+          "minLevel": 13,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 95,
+          "name": "Criar Passagem",
+          "minLevel": 17,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 244,
+          "name": "Muralha de Energia",
+          "minLevel": 17,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "name": "Artilheiro",
+      "sourcePage": 12,
+      "description": "Manipule Poder Destrutivo à Distância\nUm Artilheiro se especializa em usar magia para lançar\nenergia, projéteis e explosões no campo de batalha.",
+      "features": [
+        {
+          "level": 3,
+          "name": "Canhão Místico",
+          "description": "Usando Ferramentas de Entalhador ou Ferramentas\nde Ferreiro, você pode usar uma ação Usar Magia para\nfabricar um Canhão Místico Minúsculo ou Pequenos\nem um espaço desocupado em uma superfície horizon-\ntal a até 1,5 metro de você. As estatísticas de jogo do\ncanhão aparecem abaixo. Você determina sua aparên-\ncia, que pode incluir pernas ou rodas, à sua escolha. Ele\ndesaparece se for reduzido a 0 Pontos de Vida ou após\n1 hora. Você pode dispensá-lo mais cedo usando uma\nação Usar Magia.\nApós fabricar um canhão, você não pode fazer isso\nnovamente até completar um Descanso Longo ou gas-\ntar um espaço de magia para fabricar outro. Você pode\nter apenas um canhão ativo por vez e não pode fabricar\noutro enquanto o atual estiver presente.\nCanhão Místico\nObjeto Pequeno ou Minúsculo\nClasse de Armadura: 18 Pontos de Vida: 5 × seu nível de\nArtífice (conjurar Reparar no canhão restaura 2d6 Pontos\nde Vida)\nImunidades: Psíquico, Venenoso\nAtivar Canhão (Requer que você esteja a até 18 metros do\ncanhão). Como uma Ação Bônus, você ordena ao canhão\nque use uma das opções Balista de Força, Lança-Chamas\nou Protetor abaixo. Você pode direcionar o canhão para\nse mover até 4,5 metros antes ou depois de usar a opção\nescolhida:\nLança-chamas. O canhão exala fogo em um Cone de 4,5\nmetros. Cada criatura na área realiza uma salvaguarda de\nDestreza contra a CD para evitar sua magia. Se falhar, a\ncriatura sofre 2d8 ponto de dano Ígneo, ou metade desse\ndano em um sucesso. Objetos inflamáveis na área que\nnão estejam sendo usados ou carregados entram em\ncombustão.\nBalista de Força. Realize um ataque mágico à distância a\noriginando no canhão contra uma criatura ou objeto a\naté 36 metros dele. Em caso de acerto, o alvo sofre 2d8\npontos de dano Energético e, se for uma criatura, é em-\npurrado até 1,5 metro para longe do canhão.\nProtetor. O canhão emite uma rajada de energia positiva\nque concede a si mesmo e a cada criatura à sua escolha\na até 3 metros dele um número de Pontos de Vida Tem-\nporários igual a 1d8 mais seu modificador de Inteligência\n(mínimo de 1).\n",
+          "sourcePage": 12
+        },
+        {
+          "level": 3,
+          "name": "Magias de Artilheiro",
+          "description": "Ao atingir um nível de Artífice detalhado na tabela\nMagias de Artilheiro, você tem as magias listadas\nsempre preparadas.\nMagias de Artilheiro\nNível de Artífice Magias\n3 Escudo Arcano, Onda Trovejante\n5 Despedaçar, Raio Ardente\n9 Bola de Fogo, Muralha de Vento\n13 Muralha de Fogo, Tempestade Glacial\n17 Cone de Frio, Muralha de Energia\n",
+          "sourcePage": 13
+        },
+        {
+          "level": 3,
+          "name": "Proficiência com Ferramentas",
+          "description": "Você adquire proficiência com Ferra-\nmentas de Entalhador. Se você já tem\nessa proficiência, você adquire profici-\nência com outro tipo de Ferramentas de\nArtesão à sua escolha.\nAlém disso, quando você fabricar uma Va-\nrinha mágica, o tempo necessário para fabricá-\n-las é reduzido pela metade.\n",
+          "sourcePage": 13
+        },
+        {
+          "level": 5,
+          "name": "Arma de Fogo Arcana",
+          "description": "Ao completar um Descanso Longo, você pode usar\nFerramentas de Entalhador para entalhar sigilos\nespeciais em um Cetro, Cajado ou Varinha, transfor-\nmando-a em sua Arma de Fogo Arcana. Os sigilos\ndesaparecem do objeto se você posteriormente os\nentalhar em outro item. Caso contrário, os sigilos\nduram indefinidamente.\nVocê pode usar sua Arma de Fogo Arcana como\nFoco de Conjuração para suas magias de Artífice. Ao\nconjurar uma magia de Artífice através dessa arma,\njogue 1d8 e adicione o número jogado a uma das\njogadas de dano da magia.\n",
+          "sourcePage": 13
+        },
+        {
+          "level": 9,
+          "name": "Canhão Explosivo",
+          "description": "Cada Canhão Místico que você cria agora é mais\ndestrutivo. Você adquire os seguintes benefícios:\nDetonar. Quando seu canhão é reduzido a 0\nPontos de Vida, você pode executar uma Reação\npara comandar o canhão a detonar se estiver a até 18\nmetros dele. Fazer isso destrói o canhão e força cada\ncriatura a até 6 metros dele a realizar uma salva-\nguarda de Destreza contra a CD para evitar sua magia,\nsofrendo 3d10 pontos de dano Energético em caso de\nfalha ou metade desse dano em caso de sucesso.\nPoder de Fogo. As jogadas de dano do canhão au-\nmentam em 1d8.\n",
+          "sourcePage": 13
+        },
+        {
+          "level": 15,
+          "name": "Posição Fortificada",
+          "description": "Você se torna um mestre em formar posições bem-de-\nfendidas usando seu Canhão Místico. Você adquire os\nseguintes benefícios:\nPoder de Fogo Duplo. Agora você pode ter dois\ncanhões ao mesmo tempo. Você pode fabricar os dois\ncom a mesma ação Usar Magia (mas não com o mesmo\nespaço de magia) e pode ativar ambos com a mesma\nAção Bônus, ordenando que eles usem a mesma opção\nde ativação ou opções diferentes. Você não pode fabri-\ncar um terceiro canhão enquanto já possui dois.\nProjeção de Campo Cintilante. Você e seus aliados\nrecebem Meia Cobertura enquanto estiverem a até 3\nmetros do seu Canhão Místico.\n",
+          "sourcePage": 14
+        }
+      ],
+      "variants": [],
+      "spells": [
+        {
+          "spellId": 140,
+          "name": "Escudo Arcano",
+          "minLevel": 3,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 259,
+          "name": "Onda Trovejante",
+          "minLevel": 3,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 108,
+          "name": "Despedaçar",
+          "minLevel": 5,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 305,
+          "name": "Raio Ardente",
+          "minLevel": 5,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 38,
+          "name": "Bola de Fogo",
+          "minLevel": 9,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 249,
+          "name": "Muralha de Vento",
+          "minLevel": 9,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 246,
+          "name": "Muralha de Fogo",
+          "minLevel": 13,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 367,
+          "name": "Tempestade Glacial",
+          "minLevel": 13,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 69,
+          "name": "Cone de Frio",
+          "minLevel": 17,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 244,
+          "name": "Muralha de Energia",
+          "minLevel": 17,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "name": "Ferreiro de Batalha",
+      "sourcePage": 14,
+      "description": "Comandar um Constructos Protetores\nUm Ferreiro de Batalha combina as funções de pro-\ntetor e médico, sendo um especialista em defender os\noutros e reparar tanto equipamentos quanto aliados.\nPara auxiliar em seu trabalho, os Ferreiros de Batalha\nsão acompanhados por um Defensor de Aço, um com-\npanheiro protetivo criado por eles mesmos.",
+      "features": [
+        {
+          "level": 3,
+          "name": "Defensor de Aço",
+          "description": "Suas habilidades com funilaria deram origem a um\ncompanheiro para você, um Defensor de Aço (veja o\nbloco de estatísticas). Você determina a aparência do\ndefensor e se ele possui duas ou quatro patas; suas\nescolhas não afetam as estatísticas do defensor no jogo.\nO Defensor de Aço é Amigável a você e aos seus\naliados e obedece às suas ordens. Ele desaparece se\nvocê morrer.\nO Defensor em Combate. Em combate, o defensor\nage durante o seu turno. Ele pode se mover e executar\na própria Reação por conta própria, mas a única ação\nque executa é a ação Esquivar, a menos que você use\numa Ação Bônus para ordenar que ele realize outra\nação. Se você tem a condição Incapacitado, o defen-\nsor age por conta própria e não fica restrito à ação\nEsquivar.\nRestaurar ou Substituir o Defensor. Se a fera morreu\nna última hora, você pode executar uma ação Usar\nMagia para tocá-la e gastar um espaço de magia. A fera\nretorna à vida após 1 minuto com todos os Pontos de\nVida restaurados.\nAo completar um Descanso Longo, você pode fabri-\ncar um novo Defensor de Aço se tiver Ferramentas de\nFerreiro em mãos. Se você já tem um defensor dessa\ncaracterística, o primeiro desaparece.\n\nDefensora de Aço\nConstructo Médio\nCA 15\nPV 5 + cinco vezes o seu nível de Artífice (o defensor\ntem um número de Dados de Vida [d8s] igual ao seu\nnível de Artífice)\nDeslocamento 12 m\nFor 14 +2 +2 Des 12 +1 +1 Con 14 +2 +2\nInt 4 –3 –3 Sab 10 +0 +0 Car 6 –2 –2\nImunidades Venenoso; Envenenado, Exaustão\nSentidos Visão no Escuro 18 m, Percepção Passiva 10\nIdiomas Compreende os idiomas que você fala\nND Nenhum (XP 0; BP é igual ao seu Bônus de\nProficiência)\nTraços\nVínculo de Aço. Adicione seu Bônus de Proficiência a\nqualquer teste de atributo ou salvaguarda que o Defensor\nde Aço realizar.\nAções\nDespedaçamento Movido à Energia. Jogada de Ataque Corpo\na Corpo: Bônus igual ao seu modificador de ataque mágico,\nalcance 1,5 m. Dano: 1d8 + 2 mais seu modificador de\nInteligência pontos de dano Energético.\nConsertar (3/Dia). O defensor, ou um Construto ou objeto\nque ele possa ver a até 1,5 metro dele, recupera um número\nde Pontos de Vida igual a 2d8 mais seu modificador de\nInteligência.\nReações\nDefletir Ataques. Gatilho: Uma criatura que o defensor pode\nver a até 1,5 metro dela faz uma jogada de ataque visando\numa criatura diferente. Resposta: A criatura desencadeadora\nrealiza a jogada de ataque com Desvantagem.\nVocê pode usar essa energia um número de vezes\nigual ao seu modificador de Inteligência (mínimo de\numa vez), mas não pode usá-la mais de uma vez por\nturno. Você recupera todos os usos gastos ao com-\npletar um Descanso Longo.\n",
+          "sourcePage": 14
+        },
+        {
+          "level": 3,
+          "name": "Magias do Ferreiro de Batalha",
+          "description": "Ao atingir um nível de Artífice detalhado na tabela Ma-\ngias de Ferreiro de Batalha, você tem as magias listadas\nsempre preparadas.\nMagias de Ferreiro de Batalha\nNível de Artífice Magias\n3 Escudo Arcano, Heroísmo\n5 Destruição Radiante, Vínculo de Proteção\n9 Aura de Vitalidade, Invocar Barragem\n13 Aura de Pureza, Escudo Ardente\n17 Destruição Banidora, Curar Ferimentos em\nMassa\n",
+          "sourcePage": 14
+        },
+        {
+          "level": 3,
+          "name": "Proficiência com Ferramentas",
+          "description": "Você adquire proficiência com Ferramentas de Fer-\nreiro. Se você já tem essa proficiência, você adquire\nproficiência com outro tipo de Ferramentas de Artesão\nà sua escolha.\nAlém disso, quando você fabrica uma arma comum\nou mágica, o tempo necessário para fabricá-la é reduzi-\ndo pela metade.\n",
+          "sourcePage": 14
+        },
+        {
+          "level": 3,
+          "name": "Prontidão em Batalha",
+          "description": "Seu treinamento em combate e seus experimentos com\nmágica foram recompensados de duas maneiras:\nConhecimento de Armas. Você adquire proficiência\ncom armas Marciais.\nEmpoderamento Arcano. Ao atacar com uma arma\nmágica, pode usar seu modificador de Inteligência,\nem vez do modificador de Força ou Destreza, para as\njogadas de ataque e dano.\n",
+          "sourcePage": 14
+        },
+        {
+          "level": 5,
+          "name": "Ataque Extra",
+          "description": "Você pode atacar duas vezes, em vez de uma, sempre\nque executar a ação Atacar no seu turno.\n",
+          "sourcePage": 14
+        },
+        {
+          "level": 9,
+          "name": "Solavanco Arcano",
+          "description": "Ao atingir um alvo com uma jogada de ataque usando\numa arma mágica ou quando o seu Defensor de Aço\natinge um alvo, você pode canalizar energia mágica\natravés do golpe para fabricar um dos seguintes efeitos:\nEnergia Destrutiva. O alvo sofre 2d6 de dano Ener-\ngético adicional.\nEnergia Restauradora. Escolha uma criatura ou ob-\njeto à sua vista a até 9 metros do alvo. Energia de cura\nflui até o escolhido, restaurando 2d6 Pontos de Vida.\n",
+          "sourcePage": 14
+        },
+        {
+          "level": 15,
+          "name": "Defensor Aprimorado",
+          "description": "Seu Defensor de Aço e Solavanco Arcano e se\ntornaram mais poderosos, concedendo estes\nbenefícios:\nDefensor Fortificado. Seu Defensor de Aço\nrecebe um bônus de +2 na Classe de Armadura.\nDesvio Aprimorado. Sempre que o seu Defen-\nsor de Aço usar Defletir Ataques, o atacante sofre\ndano Energético igual a 1d4 mais seu modificador de\nInteligência.\nSolavanco Aprimorado. O dano e cura adi-\ncional do seu Solavanco Arcano aumentam para\n4d6.\n",
+          "sourcePage": 15
+        }
+      ],
+      "variants": [],
+      "spells": [
+        {
+          "spellId": 140,
+          "name": "Escudo Arcano",
+          "minLevel": 3,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 178,
+          "name": "Heroísmo",
+          "minLevel": 3,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 118,
+          "name": "Destruição Radiante",
+          "minLevel": 5,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 384,
+          "name": "Vínculo de Proteção",
+          "minLevel": 5,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 28,
+          "name": "Aura de Vitalidade",
+          "minLevel": 9,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 193,
+          "name": "Invocar Barragem",
+          "minLevel": 9,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 26,
+          "name": "Aura de Pureza",
+          "minLevel": 13,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 141,
+          "name": "Escudo Ardente",
+          "minLevel": 13,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 112,
+          "name": "Destruição Banidora",
+          "minLevel": 17,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        },
+        {
+          "spellId": 100,
+          "name": "Curar Ferimentos em Massa",
+          "minLevel": 17,
+          "alwaysPrepared": true,
+          "variant": "",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "newSpell": {
+    "name": "Servo Homúnculo",
+    "level": 2,
+    "school": "Invocação",
+    "castingTime": "1 hora ou Ritual",
+    "range": "3 metros",
+    "components": "V, S, M (uma joia ou cristal no valor de 100 ou\nmais PO, que a magia consome)",
+    "duration": "Instantânea",
+    "description": "Você invoca um homúnculo especial em um espaço\ndesocupado no alcance da magia. Essa criatura usa o\nbloco de estatísticas do Servo Homúnculo. Se você\njá tiver um homúnculo criado por esta magia, o novo\nsubstitui o anterior.\nVocê determina a aparência do homúnculo, como\num pássaro de aparência mecânica, frascos alados ou\ncaldeirões animados em miniatura.\nCombate. O Homúnculo é um aliado seu e de seus\naliados. Em combate, ele compartilha sua contagem\nde Iniciativa, mas o turno dele é imediatamente após o\nseu. Ele obedece aos seus comandos verbais (nenhuma\nação é necessária). Se você não emitir nenhum, ele\nexecuta a ação Esquivar e usa o movimento dele para\nevitar o perigo.\nUsando um Espaço de Magia de Círculo Superior. Use\no círculo do espaço de magia para o círculo da magia\nno bloco de estatísticas.\n\nServo Homúnculo\nConstructo Minúsculo, Neutro\nCA 13\nPV 5 + 5 por círculo de magia (o homúnculo tem um número\nde Dados de Vida [d4s] igual ao círculo da magia)\nDeslocamento 6 m, Voo 9 m\nFor 4 –3 –3 Des 15 +2 +2 Con 12 +1 +1\nInt 10 +0 +0 Sab 10 +0 +0 Car 7 –2 –2\nImunidades Venenoso; Envenenado, Exaustão\nSentidos Visão no Escuro 18 m, Percepção Passiva 10\nIdiomas Telepatia 1,5 km (funciona apenas com você)\nND Nenhum (XP 0; BP é igual ao seu Bônus de Proficiência)\nTraços\nEvasão. Se o homúnculo é submetido a um efeito que lhe\npermita realizar uma salvaguarda de Destreza para sofrer\napenas metade do dano, o homúnculo não sofre dano se\nfor bem-sucedido na salvaguarda e sofre apenas metade do\ndano se falhar. Ele não pode usar essa característica se tiver a\ncondição Incapacitado.\nVínculo Mágico. Adicione o nível de magia a qualquer teste de\natributo ou salvaguarda que o homúnculo fizer.\nAções\nForça de Golpe. Jogada de Ataque à Distância: Bônus é igual ao\nseu modificador de ataque mágico, alcance 1,5 m ou alcance\n9 m. Dano: 1d6 mais o círculo da magia pontos de dano\nEnergético.\nReações\nCanalizar Magia. Gatilho: Você conjura uma magia que tem\num alcance de toque enquanto o homúnculo está a 36 metros\nde você. Resposta: O homúnculo libera a magia através de seu\ntoque.",
+    "sourcePage": 16,
+    "canUpcast": true
+  },
+  "reviewNotes": [
+    "A entrada Invisibilidade Maior no 2º círculo da tradução corresponde a Invisibility no UA original; vínculo corrigido para Invisibilidade.",
+    "Exemplos de preparação na prosa da tradução não substituem a tabela de progressão do UA."
+  ],
+  "progression": [
+    {
+      "level": 1,
+      "cantrips": 2,
+      "prepared": 2,
+      "slots": [
+        2
+      ]
+    },
+    {
+      "level": 2,
+      "cantrips": 2,
+      "prepared": 3,
+      "slots": [
+        2
+      ]
+    },
+    {
+      "level": 3,
+      "cantrips": 2,
+      "prepared": 4,
+      "slots": [
+        3
+      ]
+    },
+    {
+      "level": 4,
+      "cantrips": 2,
+      "prepared": 5,
+      "slots": [
+        3
+      ]
+    },
+    {
+      "level": 5,
+      "cantrips": 2,
+      "prepared": 6,
+      "slots": [
+        4,
+        2
+      ]
+    },
+    {
+      "level": 6,
+      "cantrips": 2,
+      "prepared": 6,
+      "slots": [
+        4,
+        2
+      ]
+    },
+    {
+      "level": 7,
+      "cantrips": 2,
+      "prepared": 7,
+      "slots": [
+        4,
+        3
+      ]
+    },
+    {
+      "level": 8,
+      "cantrips": 2,
+      "prepared": 7,
+      "slots": [
+        4,
+        3
+      ]
+    },
+    {
+      "level": 9,
+      "cantrips": 2,
+      "prepared": 9,
+      "slots": [
+        4,
+        3,
+        2
+      ]
+    },
+    {
+      "level": 10,
+      "cantrips": 3,
+      "prepared": 9,
+      "slots": [
+        4,
+        3,
+        2
+      ]
+    },
+    {
+      "level": 11,
+      "cantrips": 3,
+      "prepared": 10,
+      "slots": [
+        4,
+        3,
+        3
+      ]
+    },
+    {
+      "level": 12,
+      "cantrips": 3,
+      "prepared": 10,
+      "slots": [
+        4,
+        3,
+        3
+      ]
+    },
+    {
+      "level": 13,
+      "cantrips": 3,
+      "prepared": 11,
+      "slots": [
+        4,
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "level": 14,
+      "cantrips": 4,
+      "prepared": 11,
+      "slots": [
+        4,
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "level": 15,
+      "cantrips": 4,
+      "prepared": 12,
+      "slots": [
+        4,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "level": 16,
+      "cantrips": 4,
+      "prepared": 12,
+      "slots": [
+        4,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "level": 17,
+      "cantrips": 4,
+      "prepared": 14,
+      "slots": [
+        4,
+        3,
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "level": 18,
+      "cantrips": 4,
+      "prepared": 14,
+      "slots": [
+        4,
+        3,
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "level": 19,
+      "cantrips": 4,
+      "prepared": 15,
+      "slots": [
+        4,
+        3,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "level": 20,
+      "cantrips": 4,
+      "prepared": 15,
+      "slots": [
+        4,
+        3,
+        3,
+        3,
+        2
+      ]
+    }
+  ]
+}

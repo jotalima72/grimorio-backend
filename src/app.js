@@ -1,3 +1,4 @@
+import { subclassService } from './subclasses.js';
 import { readSessionCookie, sessionCookie } from "./session-cookie.js";
 import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
@@ -140,9 +141,21 @@ export function createApp({
       );
     return { ability, score: integer(score, "spellcastingScore", 1, 30) };
   }
+  const subclassData=subclassService({get,all,fail});
+  async function preparedFor(c){
+    const base=await all(detailSelect.replace(" FROM spells s",", p.prepared_at AS preparedAt FROM spells s")+` JOIN class_spells cs ON cs.spell_id=s.id JOIN prepared_spells p ON p.class_spell_id=cs.id WHERE p.character_id=?`,c.id);
+    const grants=await subclassData.spells(c);
+    const selected=grants.filter(g=>g.alwaysPrepared||g.selected);
+    const map=new Map(base.map(s=>[s.id,{...s,canUpcast:!!s.canUpcast}]));
+    if(selected.length){
+      const extra=await all(detailSelect+` WHERE s.id IN (${selected.map(()=>'?').join(',')})`,...selected.map(g=>g.spellId));
+      for(const sp of extra){const grant=selected.find(g=>g.spellId===sp.id);map.set(sp.id,{...sp,canUpcast:!!sp.canUpcast,alwaysPrepared:!!grant.alwaysPrepared,subclassGrant:true,grantNote:grant.note});}
+    }
+    return [...map.values()].sort((a,b)=>a.level-b.level||a.name.localeCompare(b.name,'pt-BR'));
+  }
   async function character(id, userId) {
     const c = await get(
-      `SELECT c.id,c.name,c.level,c.spellcasting_ability AS spellcastingAbility,c.spellcasting_score AS spellcastingScore,c.class_id AS classId,cl.name AS class,
+      `SELECT c.id,c.name,c.level,c.subclass_id AS subclassId,c.subclass_variant AS subclassVariant,(SELECT sub.name FROM subclasses sub WHERE sub.id=c.subclass_id) AS subclassName,c.spellcasting_ability AS spellcastingAbility,c.spellcasting_score AS spellcastingScore,c.class_id AS classId,cl.name AS class,
      c.user_id AS userId,c.created_at AS createdAt FROM characters c
      JOIN classes cl ON cl.id=c.class_id WHERE c.id=? AND c.user_id=?`,
       id,
@@ -466,11 +479,26 @@ export function createApp({
       });
     },
   );
+  route('GET','/api/classes/:id/features',async({params,user})=>{await classRecord(params.id,user.id);return {data:await subclassData.classFeatures(params.id,user.id)};});
+  route('GET','/api/classes/:id/subclasses',async({params,user})=>{
+    await classRecord(params.id,user.id);
+    const data=await all(`SELECT sub.id,sub.class_id AS classId,sub.name,sub.description,sub.source_page AS sourcePage,sub.min_level AS minLevel,sub.variants_json AS variantsJson,src.name AS source FROM subclasses sub JOIN sources src ON src.id=sub.source_id WHERE sub.class_id=? AND (src.owner_user_id IS NULL OR src.owner_user_id=?) ORDER BY sub.name`,params.id,user.id);
+    return {data:data.map(({variantsJson,...s})=>({...s,variants:JSON.parse(variantsJson)}))};
+  });
+  route('GET','/api/subclasses/:id',async({params,user})=>{
+    const sub=await subclassData.record(params.id,user.id);
+    return {data:await subclassData.detail({id:0,classId:sub.classId,subclassId:sub.id,level:20,userId:user.id})};
+  });
+  route('GET','/api/characters/:id/subclass',async({params,user})=>({data:await subclassData.detail(await character(params.id,user.id))}));
   route("GET", "/api/characters", async ({ user }) => ({
     data: (
       await all(
-        `SELECT c.id,c.name,c.level,c.spellcasting_ability AS spellcastingAbility,c.spellcasting_score AS spellcastingScore,c.class_id AS classId,cl.name AS class,c.created_at AS createdAt,
-   (SELECT COUNT(*) FROM prepared_spells p WHERE p.character_id=c.id) AS preparedCount
+        `SELECT c.id,c.name,c.level,c.subclass_id AS subclassId,c.subclass_variant AS subclassVariant,(SELECT sub.name FROM subclasses sub WHERE sub.id=c.subclass_id) AS subclassName,c.spellcasting_ability AS spellcastingAbility,c.spellcasting_score AS spellcastingScore,c.class_id AS classId,cl.name AS class,c.created_at AS createdAt,
+   (SELECT COUNT(*) FROM (
+      SELECT cs.spell_id FROM prepared_spells p JOIN class_spells cs ON cs.id=p.class_spell_id WHERE p.character_id=c.id
+      UNION SELECT ss.spell_id FROM subclass_spells ss WHERE ss.subclass_id=c.subclass_id AND ss.min_level<=c.level AND (ss.variant='' OR ss.variant=c.subclass_variant)
+      AND (ss.always_prepared=1 OR EXISTS(SELECT 1 FROM character_subclass_prepared cp WHERE cp.character_id=c.id AND cp.subclass_spell_id=ss.id))
+    ) available) AS preparedCount
    FROM characters c JOIN classes cl ON cl.id=c.class_id WHERE c.user_id=? ORDER BY c.id`,
         user.id,
       )
@@ -483,6 +511,7 @@ export function createApp({
       "level",
       "spellcastingAbility",
       "spellcastingScore",
+      "subclassId", "subclassVariant",
     ]);
     const name = string(body.name, "name"),
       classId = integer(body.classId, "classId"),
@@ -490,16 +519,18 @@ export function createApp({
         body.level === undefined ? 1 : integer(body.level, "level", 1, 20);
     const magic = magicInput(body);
     await classRecord(classId, user.id);
+    const sub=await subclassData.validate(body,{classId,level},user.id);
     const id = Number(
       (
         await run(
-          "INSERT INTO characters(name,user_id,class_id,level,spellcasting_ability,spellcasting_score) VALUES(?,?,?,?,?,?)",
+          "INSERT INTO characters(name,user_id,class_id,level,spellcasting_ability,spellcasting_score,subclass_id,subclass_variant) VALUES(?,?,?,?,?,?,?,?)",
           name,
           user.id,
           classId,
           level,
           magic.ability,
           magic.score,
+          sub.id,sub.variant,
         )
       ).lastInsertRowid,
     );
@@ -516,6 +547,7 @@ export function createApp({
       "clearPrepared",
       "spellcastingAbility",
       "spellcastingScore",
+      "subclassId", "subclassVariant",
     ]);
     const c = await character(params.id, user.id);
     const magic = magicInput(body, c);
@@ -526,6 +558,7 @@ export function createApp({
         "level",
         "spellcastingAbility",
         "spellcastingScore",
+      "subclassId", "subclassVariant",
       ].some((k) => body[k] !== undefined)
     )
       fail(400, "VALIDATION_ERROR", "Informe um campo do personagem.");
@@ -544,6 +577,7 @@ export function createApp({
           ? c.classId
           : integer(body.classId, "classId");
     await classRecord(classId, user.id);
+    const sub=await subclassData.validate(body,{...c,classId,level,...(classId!==c.classId?{subclassId:null,subclassVariant:null}:{})},user.id);
     return await transaction(db, async () => {
       const changing = classId !== c.classId;
       if (
@@ -562,14 +596,19 @@ export function createApp({
       if (changing && body.clearPrepared === true)
         await run("DELETE FROM prepared_spells WHERE character_id=?", c.id);
       await run(
-        "UPDATE characters SET name=?,level=?,class_id=?,spellcasting_ability=?,spellcasting_score=? WHERE id=?",
+        "UPDATE characters SET name=?,level=?,class_id=?,spellcasting_ability=?,spellcasting_score=?,subclass_id=?,subclass_variant=? WHERE id=?",
         name,
         level,
         classId,
         magic.ability,
         magic.score,
+        sub.id,sub.variant,
         c.id,
       );
+      if(sub.id!==c.subclassId||sub.variant!==c.subclassVariant){
+        await run('DELETE FROM character_subclass_prepared WHERE character_id=?',c.id);
+        await run('UPDATE character_casting SET concentration_spell_id=NULL,last_use=NULL WHERE character_id=?',c.id);
+      }
       return { data: await character(c.id, user.id) };
     });
   });
@@ -592,6 +631,7 @@ export function createApp({
     for (const key of query.keys())
       if (!allowed.includes(key))
         fail(400, "VALIDATION_ERROR", `Filtro desconhecido: ${key}.`);
+    const filterCharacter=query.has('characterId')?await character(queryInteger(query.get('characterId'),'characterId'),user.id):null;
     const name = query.get("name") ?? "";
     if (name.length > 200) fail(400, "VALIDATION_ERROR", "Busca muito longa.");
     const limit = query.has("limit")
@@ -617,9 +657,14 @@ export function createApp({
     if (query.has("classId")) {
       const classId = queryInteger(query.get("classId"), "classId");
       await classRecord(classId, user.id);
-      where += ` AND EXISTS(SELECT 1 FROM class_spells cs JOIN sources ls ON ls.id=cs.source_id
+      where += ` AND (EXISTS(SELECT 1 FROM class_spells cs JOIN sources ls ON ls.id=cs.source_id
        WHERE cs.spell_id=s.id AND cs.class_id=? AND (ls.owner_user_id IS NULL OR ls.owner_user_id=?))`;
-      args.push(classId, user.id);
+      args.push(classId,user.id);
+      if(filterCharacter?.subclassId&&filterCharacter.classId===classId){
+        where+=` OR EXISTS(SELECT 1 FROM subclass_spells ss WHERE ss.spell_id=s.id AND ss.subclass_id=? AND ss.min_level<=? AND (ss.variant='' OR ss.variant=?))`;
+        args.push(filterCharacter.subclassId,filterCharacter.level,filterCharacter.subclassVariant??'');
+      }
+      where+=')';
     }
     if (query.has("excludeClassId")) {
       const classId = queryInteger(
@@ -647,10 +692,7 @@ export function createApp({
       offset,
     );
     if (query.has("characterId")) {
-      const c = await character(
-        queryInteger(query.get("characterId"), "characterId"),
-        user.id,
-      );
+      const c = filterCharacter;
       const prepared = new Set(
         (
           await all(
@@ -680,9 +722,12 @@ export function createApp({
             ).map((s) => s.id)
           : [],
       );
+      const grants=await subclassData.spells(c);
+      for(const grant of grants){eligible.add(grant.spellId);if(grant.alwaysPrepared||grant.selected)prepared.add(grant.spellId);}
       for (const s of data) {
         s.canPrepare = eligible.has(s.id);
         s.isPrepared = prepared.has(s.id);
+        const grant=grants.find(g=>g.spellId===s.id);s.alwaysPrepared=!!grant?.alwaysPrepared;s.subclassGrant=!!grant;
       }
     }
     for (const s of data) s.canUpcast = !!s.canUpcast;
@@ -867,14 +912,9 @@ export function createApp({
         );
       return transaction(db, async () => {
         await lockCasting(params.id);
-        const prepared = await get(
-          `SELECT s.level,s.name,s.can_upcast AS canUpcast,s.duration_text AS duration FROM prepared_spells p
-       JOIN class_spells cs ON cs.id=p.class_spell_id JOIN spells s ON s.id=cs.spell_id
-       WHERE p.character_id=? AND s.id=?`,
-          params.id,
-          params.spellId,
-        );
-        if (!prepared)
+        const c=await character(params.id,user.id);
+      const prepared=(await preparedFor(c)).find(sp=>sp.id===params.spellId);
+      if (!prepared)
           fail(
             422,
             "SPELL_NOT_PREPARED",
@@ -1083,18 +1123,8 @@ export function createApp({
     "GET",
     "/api/characters/:id/prepared-spells",
     async ({ params, user }) => {
-      await character(params.id, user.id);
-      const data = await all(
-        detailSelect.replace(
-          " FROM spells s",
-          ", p.prepared_at AS preparedAt FROM spells s",
-        ) +
-          ` JOIN class_spells cs ON cs.spell_id=s.id JOIN prepared_spells p ON p.class_spell_id=cs.id
-     WHERE p.character_id=? ORDER BY s.level,s.search_name,s.id`,
-        params.id,
-      );
-      for (const s of data) s.canUpcast = !!s.canUpcast;
-      return { data };
+      const c=await character(params.id,user.id);
+      return {data:await preparedFor(c)};
     },
   );
   route(
@@ -1102,9 +1132,30 @@ export function createApp({
     "/api/characters/:id/prepared-spells/:spellId",
     async ({ params, user, body }) => {
       object(body, []);
-      const c = await character(params.id, user.id);
+      await character(params.id,user.id);
+      return transaction(db,async()=>{
+      await lockCasting(params.id);
+      const c=await character(params.id,user.id);
       await spell(params.spellId, user.id);
-      return await transaction(db, async () => {
+      const grants=await subclassData.spells(c);
+      const grant=grants.find(g=>g.spellId===params.spellId);
+      if(grant?.alwaysPrepared|| (grant&&!(await resolveLink(c,params.spellId,user.id)))){if(!grant.alwaysPrepared){
+        if(!grant.selected){
+          const selectedGrants=grants.filter(g=>g.selected&&!g.alwaysPrepared);
+          const chosen=selectedGrants.length?await all(`SELECT level FROM spells WHERE id IN (${selectedGrants.map(()=>'?').join(',')})`,...selectedGrants.map(g=>g.spellId)):[];
+          const target=await get('SELECT level FROM spells WHERE id=?',params.spellId);
+          let limit=Infinity,count=chosen.length;
+          if(c.subclassId===7)limit=2;
+          if([30,36].includes(c.subclassId)){
+            if(target.level===0){limit=2+(c.level>=10?1:0);count=chosen.filter(s=>s.level===0).length;}
+            else{limit=[3,4,4,4,5,6,6,7,8,8,9,10,10,11,11,11,12,13][c.level-3];count=chosen.filter(s=>s.level>0).length;}
+          }
+          if(count>=limit)fail(409,'SUBCLASS_CHOICE_LIMIT','Limite de escolhas da subclasse atingido. Remova uma escolha antes de preparar outra.');
+        }
+        await run('INSERT INTO character_subclass_prepared(character_id,subclass_spell_id) VALUES(?,?) ON CONFLICT(character_id,subclass_spell_id) DO NOTHING',c.id,grant.linkId);
+      }return {data:await spell(params.spellId,user.id)};}
+
+
         const existing = await get(
           `SELECT 1 FROM prepared_spells p JOIN class_spells cs ON cs.id=p.class_spell_id WHERE p.character_id=? AND cs.spell_id=?`,
           c.id,
@@ -1132,12 +1183,13 @@ export function createApp({
     "DELETE",
     "/api/characters/:id/prepared-spells/:spellId",
     async ({ params, user }) => {
-      await character(params.id, user.id);
-      await run(
-        "DELETE FROM prepared_spells WHERE character_id=? AND class_spell_id IN (SELECT id FROM class_spells WHERE spell_id=?)",
-        params.id,
-        params.spellId,
-      );
+      const c=await character(params.id,user.id);
+      const grants=await subclassData.spells(c);
+      if(grants.some(g=>g.spellId===params.spellId&&g.alwaysPrepared))fail(409,'SUBCLASS_ALWAYS_PREPARED','Esta magia está sempre preparada pela subclasse.');
+      await transaction(db,async()=>{
+        await run('DELETE FROM character_subclass_prepared WHERE character_id=? AND subclass_spell_id IN (SELECT id FROM subclass_spells WHERE spell_id=?)',params.id,params.spellId);
+        await run('DELETE FROM prepared_spells WHERE character_id=? AND class_spell_id IN (SELECT id FROM class_spells WHERE spell_id=?)',params.id,params.spellId);
+      });
       return { status: 204 };
     },
   );
