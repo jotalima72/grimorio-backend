@@ -276,7 +276,7 @@ test('inicialização e reabertura não duplicam catálogo; sessões sobrevivem'
     assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM class_spells').get()).n,1068);
     assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM users').get()).n,1);
     assert.equal(db.prepare('SELECT used FROM character_spell_slots WHERE character_id=1 AND level=1').get().used,2);
-    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').get()).n,1);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,8);db.close();
+    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').get()).n,1);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,9);db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -287,7 +287,7 @@ test('migração do catálogo existente da versão 1 preserva os dados',async()=
     db.exec(readFileSync(new URL('../database/001-catalog.sql',import.meta.url),'utf8'));
     db.exec(readFileSync(new URL('../database/seed.sql',import.meta.url),'utf8'));
     const original=(await db.prepare('SELECT description_text FROM spells WHERE id=2').get()).description_text;db.close();
-    db=openDatabase(path);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,8);
+    db=openDatabase(path);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,9);
     assert.equal((await db.prepare('SELECT description_text FROM spells WHERE id=2').get()).description_text,original);assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM users').get()).n,0);db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
@@ -437,4 +437,72 @@ test('Artífice UA 2024: fonte de teste pública, classe, quatro subclasses, pod
  const cast=await request(path+`/prepared-spells/${servant.id}/use`,{method:'POST',token});assert.equal(cast.status,200);assert.equal(cast.data.slot.used,1);
  assert.equal((await request('/api/spells?name=Servo%20Homunculo',{token:beto.token})).meta.total,1);
  assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM sources WHERE kind='homebrew'").get()).n,0);
+});
+
+
+test('75 talentos: catálogo, bônus sem duplicação, magias, limites de usos, desfazer e isolamento',async t=>{
+ const f=await fixture();t.after(f.close);const {request,register}=f;const account=await register('talentos-ana'),other=await register('talentos-beto'),token=account.token;
+ const first=await request('/api/feats?limit=1',{token});assert.equal(first.meta.total,75);assert.equal(first.data.length,1);
+ const next=await request('/api/feats?limit=1&offset=1',{token});assert.notEqual(next.data[0].id,first.data[0].id);
+ for(const [category,count] of [['origin',10],['general',43],['fighting',10],['epic',12]])assert.equal((await request('/api/feats?category='+category,{token})).meta.total,count);
+ assert.equal((await request('/api/feats?name=Conjurador%20Belico',{token})).data[0].id,20);
+ const c=(await request('/api/characters',{method:'POST',token,body:{name:'Conjurador',classId:2,level:5,spellcastingAbility:'int',spellcastingScore:17}})).data;const base=`/api/characters/${c.id}`;
+ const add=body=>request(base+'/feats',{method:'POST',token,body});
+ assert.equal((await add({featId:20,increases:[{ability:'int',amount:1}]})).status,422);
+ const warBody={featId:20,increases:[{ability:'int',amount:1}],confirmPrerequisites:true};const war=await add(warBody);assert.equal(war.status,201);assert.equal(war.data.character.spellcastingScore,17);assert.equal(war.data.character.effectiveSpellcastingScore,18);assert.equal(war.data.character.spellSaveDc,15);assert.equal(war.data.character.concentrationAdvantage,true);
+ assert.equal((await request('/api/characters',{token})).data.find(r=>r.id===c.id).spellSaveDc,15);
+ assert.equal((await add(warBody)).status,409);
+ const update=await request(base+`/feats/${war.data.id}`,{method:'PUT',token,body:warBody});assert.equal(update.status,200);assert.equal(update.data.character.effectiveSpellcastingScore,18);
+ assert.equal((await request(base+'/feats',{token:other.token})).status,404);
+ assert.equal((await request(base+`/feats/${war.data.id}`,{method:'DELETE',token:other.token})).status,404);
+ assert.equal((await request(base+`/feats/${war.data.id}`,{method:'DELETE',token})).status,204);assert.equal((await request(base,{token})).data.spellSaveDc,14);
+ assert.equal((await add({featId:48,increases:[{ability:'str',amount:1}]})).status,400);
+ const opts=(await request('/api/feats/6/spell-options?classId=5',{token})).data;const cantrips=opts.groups.find(g=>g.id==='cantrips').spells.slice(0,2).map(s=>s.id);const spell=opts.groups.find(g=>g.id==='spell').spells.find(s=>s.name==='Escudo Arcano');assert.ok(spell);
+ const initBody={featId:6,castingAbility:'int',classId:5,spellIds:[...cantrips,spell.id]};
+ assert.equal((await add({...initBody,spellIds:[...cantrips,999999]})).status,400);
+ const initiate=await add(initBody);assert.equal(initiate.status,201);const entryId=initiate.data.id;
+ let prepared=(await request(base+'/prepared-spells',{token})).data;assert.equal(prepared.length,3);assert.ok(prepared.every(s=>s.featGrant&&s.alwaysPrepared));assert.equal(prepared.find(s=>s.id===spell.id).featGrants[0].freeRemaining,1);
+ assert.equal((await request(base+`/prepared-spells/${spell.id}`,{method:'DELETE',token})).error.code,'FEAT_ALWAYS_PREPARED');
+ const filtered=await request(`/api/spells?classId=2&characterId=${c.id}&name=Escudo%20Arcano`,{token});assert.equal(filtered.data[0].featGrant,true);assert.equal(filtered.data[0].isPrepared,true);
+ const use=()=>request(base+`/prepared-spells/${spell.id}/use`,{method:'POST',token,body:{useFeatFree:true,featGrantId:entryId}});
+ const cast=await use();assert.equal(cast.status,200);assert.equal(cast.data.freeUse,true);assert.equal(cast.data.slot,null);assert.equal(cast.data.lastUse.freeUse,true);
+ assert.equal((await use()).error.code,'FEAT_USES_EXHAUSTED');
+ const undo=await request(base+'/casting/undo',{method:'POST',token,body:{useId:cast.data.lastUse.id}});assert.equal(undo.status,200);assert.equal(undo.data.featGrants.find(g=>g.spellId===spell.id).freeRemaining,1);assert.equal(undo.data.slot,null);
+ const results=await Promise.all([use(),use()]);assert.deepEqual(results.map(r=>r.status).sort(),[200,409]);
+ assert.ok((await request(base+'/spell-slots',{token})).data.every(s=>s.used===0));
+ assert.equal((await add(initBody)).status,409);
+ await request(base+'/feats/reset',{method:'POST',token});assert.equal((await use()).status,200);
+ await request(base+`/feats/${entryId}`,{method:'DELETE',token});assert.equal((await request(base+'/prepared-spells',{token})).data.length,0);
+ const feyOptions=(await request('/api/feats/51/spell-options',{token})).data;const selected=feyOptions.groups[0].spells[0].id;
+ const fey=await add({featId:51,increases:[{ability:'int',amount:1}],spellIds:[selected]});assert.equal(fey.status,201);prepared=(await request(base+'/prepared-spells',{token})).data;assert.equal(prepared.length,2);assert.ok(prepared.some(s=>s.name==='Passo Nebuloso'));
+ await request(base+`/feats/${fey.data.id}`,{method:'DELETE',token});
+ const rituals=(await request('/api/feats/21/spell-options',{token})).data.groups[0].spells.slice(0,3).map(s=>s.id);
+ const ritual=await add({featId:21,increases:[{ability:'int',amount:1}],spellIds:rituals,confirmPrerequisites:true});assert.equal(ritual.status,201);
+ const free=await request(base+`/prepared-spells/${rituals[0]}/use`,{method:'POST',token,body:{useFeatFree:true,featGrantId:ritual.data.id}});assert.equal(free.status,200);assert.ok(free.data.featGrants.every(g=>g.freeRemaining===0));
+ assert.equal((await request(base+`/prepared-spells/${rituals[1]}/use`,{method:'POST',token,body:{useFeatFree:true,featGrantId:ritual.data.id}})).status,409);
+ await request(base+'/feats/reset',{method:'POST',token});
+ const outside=(await request('/api/spells?name=Purificar%20Alimentos',{token})).data[0];assert.ok(!rituals.includes(outside.id));
+ assert.equal((await request(base+`/prepared-spells/${outside.id}`,{method:'PUT',token})).status,200);
+ const rapid=await request(base+`/prepared-spells/${outside.id}/use`,{method:'POST',token,body:{useFeatFree:true,featGrantId:ritual.data.id}});assert.equal(rapid.status,200);assert.equal(rapid.data.freeUse,true);
+
+ await request(base,{method:'PATCH',token,body:{level:9}});assert.equal((await request(base+'/feats',{token})).data[0].missingSpellChoices,1);
+ await request(base+`/feats/${ritual.data.id}`,{method:'DELETE',token});
+ const asi=await add({featId:17,increases:[{ability:'int',amount:2}]});assert.equal(asi.status,201);assert.equal(asi.data.character.effectiveSpellcastingScore,19);
+ const asi2=await add({featId:17,increases:[{ability:'int',amount:2}]});assert.equal(asi2.data.character.effectiveSpellcastingScore,20);assert.equal(asi2.data.character.spellcastingScore,17);
+ assert.equal((await add({featId:67,increases:[{ability:'int',amount:1}],confirmPrerequisites:true})).status,422);
+ await request(base,{method:'PATCH',token,body:{level:19}});const epic=await add({featId:67,increases:[{ability:'int',amount:1}],confirmPrerequisites:true});assert.equal(epic.status,201);assert.equal(epic.data.character.effectiveSpellcastingScore,21);
+ await request(base,{method:'PATCH',token,body:{level:18}});assert.equal((await request(base,{token})).data.effectiveSpellcastingScore,20);
+});
+
+
+test('Dádiva da Recordação de Magia: 1d4, preservação do espaço e desfazer sem duplicar recursos',async t=>{
+ const f=await fixture({rollD4:()=>4});t.after(f.close);const token=(await f.register('recordacao')).token;
+ const c=(await f.request('/api/characters',{method:'POST',token,body:{name:'Mago épico',classId:5,level:19,spellcastingAbility:'int',spellcastingScore:19}})).data;const path=`/api/characters/${c.id}`;
+ const feat=await f.request(path+'/feats',{method:'POST',token,body:{featId:67,increases:[{ability:'int',amount:1}],confirmPrerequisites:true}});assert.equal(feat.status,201);assert.equal(feat.data.character.spellRecall,true);
+ const shield=(await f.request('/api/spells?name=Escudo%20Ardente',{token})).data[0];await f.request(path+`/prepared-spells/${shield.id}`,{method:'PUT',token});await f.request(path+'/spell-slots/4',{method:'PATCH',token,body:{total:1}});
+ const cast=await f.request(path+`/prepared-spells/${shield.id}/use`,{method:'POST',token});assert.equal(cast.status,200);assert.deepEqual(cast.data.spellRecall,{roll:4,level:4,retained:true});assert.equal(cast.data.slot.used,0);assert.equal(cast.data.lastUse.slotSpent,false);
+ const undo=await f.request(path+'/casting/undo',{method:'POST',token,body:{useId:cast.data.lastUse.id}});assert.equal(undo.status,200);assert.equal(undo.data.slot.used,0);
+ const fire=(await f.request('/api/spells?name=Bola%20de%20Fogo',{token})).data[0];await f.request(path+`/prepared-spells/${fire.id}`,{method:'PUT',token});await f.request(path+'/spell-slots/3',{method:'PATCH',token,body:{total:1}});
+ const spent=await f.request(path+`/prepared-spells/${fire.id}/use`,{method:'POST',token});assert.equal(spent.data.spellRecall.retained,false);assert.equal(spent.data.slot.used,1);
+ assert.equal((await f.request(path+`/prepared-spells/${fire.id}/use`,{method:'POST',token})).status,409);
 });

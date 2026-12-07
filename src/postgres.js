@@ -31,7 +31,7 @@ export async function migratePostgres(client) {
     const rows = await tx.unsafe(
       "SELECT version,checksum FROM schema_migrations ORDER BY version",
     );
-    if (rows.some((row) => row.version > 7))
+    if (rows.some((row) => row.version > 8))
       throw new Error(
         "Banco PostgreSQL possui versão mais recente que esta API.",
       );
@@ -133,6 +133,11 @@ export async function migratePostgres(client) {
       await tx.unsafe(artificer);
       await tx.unsafe('INSERT INTO schema_migrations(version,checksum) VALUES(7,$1)',[artificerChecksum]);
     }
+    const feats=read('postgres/008-feats.sql');
+    const featsChecksum=createHash('sha256').update(feats).digest('hex');
+    const featsApplied=rows.find(row=>row.version===8);
+    if(featsApplied){if(featsApplied.checksum!==featsChecksum)throw new Error('A migração de talentos aplicada foi alterada.');}
+    else{await tx.unsafe(feats);await tx.unsafe('INSERT INTO schema_migrations(version,checksum) VALUES(8,$1)',[featsChecksum]);}
   });
 }
 

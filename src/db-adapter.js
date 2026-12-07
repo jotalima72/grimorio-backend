@@ -46,7 +46,7 @@ export function postgresAdapter(client) {
     get: async (sql, ...args) => (await query(sql, args))[0],
     all: async (sql, ...args) => Array.from(await query(sql, args)),
     run: async (sql, ...args) => {
-      const insert = /^\s*INSERT\s+INTO\s+(users|sources|classes|spells|class_spells|characters)\b/i.test(sql);
+      const insert = /^\s*INSERT\s+INTO\s+(users|sources|classes|spells|class_spells|characters|character_feats)\b/i.test(sql);
       const rows = await query(insert ? `${sql} RETURNING id` : sql, args);
       return { lastInsertRowid: rows[0]?.id, changes: rows.count ?? rows.length };
     },

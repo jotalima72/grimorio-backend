@@ -1,7 +1,8 @@
+import {featService,featScore} from './feats.js';
 import { subclassService } from './subclasses.js';
 import { readSessionCookie, sessionCookie } from "./session-cookie.js";
 import { createServer } from "node:http";
-import { randomUUID } from "node:crypto";
+import { randomUUID,randomInt } from "node:crypto";
 import {
   hashPassword,
   verifyPassword,
@@ -65,6 +66,7 @@ export function createApp({
   sessionTtlHours = 168,
   authLimit = 30,
   logger = console,
+  rollD4=()=>randomInt(1,5),
   cookieSecure = process.env.NODE_ENV === "production",
 }) {
   if (!Number.isFinite(sessionTtlHours) || sessionTtlHours <= 0)
@@ -100,14 +102,16 @@ export function createApp({
       fail(403, "FORBIDDEN", "Use uma origem sua.");
     return s;
   }
-  function characterMagic(c) {
+  function characterMagic(c,entries=[]) {
     const proficiencyBonus = 2 + Math.floor((c.level - 1) / 4);
-    const spellcastingModifier =
-      c.spellcastingScore === null
-        ? null
-        : Math.floor((c.spellcastingScore - 10) / 2);
+    const featBonuses=featData.bonuses(entries);
+    const effectiveSpellcastingScore=featScore(c.spellcastingScore,c.spellcastingAbility,featBonuses,c.level);
+    const spellcastingModifier=effectiveSpellcastingScore===null?null:Math.floor((effectiveSpellcastingScore-10)/2);
     return {
       ...c,
+      hasFeats:!!c.hasFeats,featBonuses,effectiveSpellcastingScore,featAbilityBonus:effectiveSpellcastingScore===null?0:effectiveSpellcastingScore-c.spellcastingScore,
+      spellRecall:entries.some(r=>r.rules.spellRecall&&c.level>=Math.max(r.minLevel,r.acquiredLevel)),
+      concentrationAdvantage:entries.some(r=>r.rules.concentrationAdvantage&&c.level>=Math.max(r.minLevel,r.acquiredLevel)),
       proficiencyBonus,
       spellcastingModifier,
       spellSaveDc:
@@ -142,6 +146,11 @@ export function createApp({
     return { ability, score: integer(score, "spellcastingScore", 1, 30) };
   }
   const subclassData=subclassService({get,all,fail});
+  const featData=featService({get,all,run,fail,integer,object});
+  async function decorateCharacters(data){
+    const rows=await featData.rows(data.filter(c=>c.hasFeats).map(c=>c.id));
+    return data.map(c=>characterMagic(c,rows.filter(r=>r.characterId===c.id)));
+  }
   async function preparedFor(c){
     const base=await all(detailSelect.replace(" FROM spells s",", p.prepared_at AS preparedAt FROM spells s")+` JOIN class_spells cs ON cs.spell_id=s.id JOIN prepared_spells p ON p.class_spell_id=cs.id WHERE p.character_id=?`,c.id);
     const grants=await subclassData.spells(c);
@@ -151,18 +160,26 @@ export function createApp({
       const extra=await all(detailSelect+` WHERE s.id IN (${selected.map(()=>'?').join(',')})`,...selected.map(g=>g.spellId));
       for(const sp of extra){const grant=selected.find(g=>g.spellId===sp.id);map.set(sp.id,{...sp,canUpcast:!!sp.canUpcast,alwaysPrepared:!!grant.alwaysPrepared,subclassGrant:true,grantNote:grant.note});}
     }
+    const feats=await featData.grants(c);
+    const missing=[...new Set(feats.filter(g=>!map.has(g.spellId)).map(g=>g.spellId))];
+    if(missing.length){for(const sp of await all(detailSelect+` WHERE s.id IN (${missing.map(()=>'?').join(',')})`,...missing))map.set(sp.id,{...sp,canUpcast:!!sp.canUpcast});}
+    for(const sp of map.values()){
+      const grants=feats.filter(g=>g.spellId===sp.id);
+      if(grants.length){sp.featGrants=grants;sp.featGrant=true;sp.alwaysPrepared=true;sp.grantNote=[sp.grantNote,...grants.map(g=>`${g.name}: atributo de conjuração ${g.castingAbility}. Consulte as condições no talento.`)].filter(Boolean).join(' ');}
+      if(/ritual/i.test(sp.castingTime||'')){const pools=[...new Map(feats.filter(g=>g.sharedFree).map(g=>[g.characterFeatId,g])).values()];const extras=pools.filter(g=>!grants.some(r=>r.characterFeatId===g.characterFeatId)).map(g=>({...g,spellId:sp.id}));if(extras.length)sp.featGrants=[...grants,...extras];}
+    }
     return [...map.values()].sort((a,b)=>a.level-b.level||a.name.localeCompare(b.name,'pt-BR'));
   }
   async function character(id, userId) {
     const c = await get(
-      `SELECT c.id,c.name,c.level,c.subclass_id AS subclassId,c.subclass_variant AS subclassVariant,(SELECT sub.name FROM subclasses sub WHERE sub.id=c.subclass_id) AS subclassName,c.spellcasting_ability AS spellcastingAbility,c.spellcasting_score AS spellcastingScore,c.class_id AS classId,cl.name AS class,
+      `SELECT c.id,c.name,c.level,EXISTS(SELECT 1 FROM character_feats cf WHERE cf.character_id=c.id) AS hasFeats,c.subclass_id AS subclassId,c.subclass_variant AS subclassVariant,(SELECT sub.name FROM subclasses sub WHERE sub.id=c.subclass_id) AS subclassName,c.spellcasting_ability AS spellcastingAbility,c.spellcasting_score AS spellcastingScore,c.class_id AS classId,cl.name AS class,
      c.user_id AS userId,c.created_at AS createdAt FROM characters c
      JOIN classes cl ON cl.id=c.class_id WHERE c.id=? AND c.user_id=?`,
       id,
       userId,
     );
     if (!c) fail(404, "NOT_FOUND", "Personagem não encontrado.");
-    return characterMagic(c);
+    return characterMagic(c,c.hasFeats?await featData.rows([c.id]):[]);
   }
   async function classRecord(id, userId) {
     const c = await get(
@@ -491,18 +508,19 @@ export function createApp({
   });
   route('GET','/api/characters/:id/subclass',async({params,user})=>({data:await subclassData.detail(await character(params.id,user.id))}));
   route("GET", "/api/characters", async ({ user }) => ({
-    data: (
+    data: await decorateCharacters(
       await all(
-        `SELECT c.id,c.name,c.level,c.subclass_id AS subclassId,c.subclass_variant AS subclassVariant,(SELECT sub.name FROM subclasses sub WHERE sub.id=c.subclass_id) AS subclassName,c.spellcasting_ability AS spellcastingAbility,c.spellcasting_score AS spellcastingScore,c.class_id AS classId,cl.name AS class,c.created_at AS createdAt,
+        `SELECT c.id,c.name,c.level,EXISTS(SELECT 1 FROM character_feats cf WHERE cf.character_id=c.id) AS hasFeats,c.subclass_id AS subclassId,c.subclass_variant AS subclassVariant,(SELECT sub.name FROM subclasses sub WHERE sub.id=c.subclass_id) AS subclassName,c.spellcasting_ability AS spellcastingAbility,c.spellcasting_score AS spellcastingScore,c.class_id AS classId,cl.name AS class,c.created_at AS createdAt,
    (SELECT COUNT(*) FROM (
       SELECT cs.spell_id FROM prepared_spells p JOIN class_spells cs ON cs.id=p.class_spell_id WHERE p.character_id=c.id
       UNION SELECT ss.spell_id FROM subclass_spells ss WHERE ss.subclass_id=c.subclass_id AND ss.min_level<=c.level AND (ss.variant='' OR ss.variant=c.subclass_variant)
       AND (ss.always_prepared=1 OR EXISTS(SELECT 1 FROM character_subclass_prepared cp WHERE cp.character_id=c.id AND cp.subclass_spell_id=ss.id))
+      UNION SELECT fs.spell_id FROM character_feat_spells fs JOIN character_feats cf ON cf.id=fs.character_feat_id JOIN feats f ON f.id=cf.feat_id WHERE cf.character_id=c.id AND cf.acquired_level<=c.level AND f.min_level<=c.level
     ) available) AS preparedCount
    FROM characters c JOIN classes cl ON cl.id=c.class_id WHERE c.user_id=? ORDER BY c.id`,
         user.id,
       )
-    ).map(characterMagic),
+    ),
   }));
   route("POST", "/api/characters", async ({ body, user }) => {
     object(body, [
@@ -664,6 +682,10 @@ export function createApp({
         where+=` OR EXISTS(SELECT 1 FROM subclass_spells ss WHERE ss.spell_id=s.id AND ss.subclass_id=? AND ss.min_level<=? AND (ss.variant='' OR ss.variant=?))`;
         args.push(filterCharacter.subclassId,filterCharacter.level,filterCharacter.subclassVariant??'');
       }
+      if(filterCharacter?.hasFeats&&filterCharacter.classId===classId){
+        where+=` OR EXISTS(SELECT 1 FROM character_feat_spells fs JOIN character_feats cf ON cf.id=fs.character_feat_id JOIN feats f ON f.id=cf.feat_id WHERE fs.spell_id=s.id AND cf.character_id=? AND cf.acquired_level<=? AND f.min_level<=?)`;
+        args.push(filterCharacter.id,filterCharacter.level,filterCharacter.level);
+      }
       where+=')';
     }
     if (query.has("excludeClassId")) {
@@ -723,11 +745,13 @@ export function createApp({
           : [],
       );
       const grants=await subclassData.spells(c);
+      const featGrants=await featData.grants(c);
+      for(const g of featGrants){eligible.add(g.spellId);prepared.add(g.spellId);}
       for(const grant of grants){eligible.add(grant.spellId);if(grant.alwaysPrepared||grant.selected)prepared.add(grant.spellId);}
       for (const s of data) {
         s.canPrepare = eligible.has(s.id);
         s.isPrepared = prepared.has(s.id);
-        const grant=grants.find(g=>g.spellId===s.id);s.alwaysPrepared=!!grant?.alwaysPrepared;s.subclassGrant=!!grant;
+        const grant=grants.find(g=>g.spellId===s.id);s.alwaysPrepared=!!grant?.alwaysPrepared||featGrants.some(g=>g.spellId===s.id);s.subclassGrant=!!grant;s.featGrant=featGrants.some(g=>g.spellId===s.id);
       }
     }
     for (const s of data) s.canUpcast = !!s.canUpcast;
@@ -819,6 +843,7 @@ export function createApp({
             spellId: last.spellId,
             name: last.name,
             level: last.level,
+            freeUse:!!last.freeUse,slotSpent:last.slotSpent,spellRecall:last.spellRecall,
           }
         : null,
     };
@@ -870,7 +895,11 @@ export function createApp({
             "UNDO_UNAVAILABLE",
             "Este uso não pode mais ser desfeito. Atualize a página.",
           );
-        if (last.level > 0) {
+        if(last.freeUse){
+          const result=last.sharedFree?await run('UPDATE character_feats SET shared_free_used=shared_free_used-1 WHERE id=? AND character_id=? AND shared_free_used>0',last.featGrantId,params.id):await run('UPDATE character_feat_spells SET free_used=free_used-1 WHERE character_feat_id=? AND spell_id=? AND free_used>0',last.featGrantId,last.spellId);
+          if(!result.changes)fail(409,'UNDO_UNAVAILABLE','O uso gratuito já foi restaurado.');
+        }
+        if (last.level > 0 && !last.freeUse && last.slotSpent!==false) {
           const result = await run(
             "UPDATE character_spell_slots SET used=used-1 WHERE character_id=? AND level=? AND used>0",
             params.id,
@@ -887,7 +916,8 @@ export function createApp({
         return {
           data: {
             ...(await castingView(params.id)),
-            slot: last.level
+            featGrants:await featData.grants(await character(params.id,user.id)),
+            slot: last.level&&!last.freeUse
               ? (await slotView(params.id)).find((r) => r.level === last.level)
               : null,
           },
@@ -899,8 +929,10 @@ export function createApp({
     "POST",
     "/api/characters/:id/prepared-spells/:spellId/use",
     async ({ params, body, user }) => {
-      object(body, ["slotLevel", "replaceConcentration"]);
+      object(body, ["slotLevel", "replaceConcentration", "featGrantId", "useFeatFree"]);
       await character(params.id, user.id);
+      if(body.useFeatFree!==undefined&&typeof body.useFeatFree!=='boolean')fail(400,'VALIDATION_ERROR','useFeatFree deve ser booleano.');
+      const featGrantId=body.useFeatFree?integer(body.featGrantId,'featGrantId'):null;
       if (
         body.replaceConcentration !== undefined &&
         typeof body.replaceConcentration !== "boolean"
@@ -946,7 +978,9 @@ export function createApp({
             "CONCENTRATION_ACTIVE",
             "Você já está concentrando em uma magia. Confirme a substituição.",
           );
-        if (level > 0) {
+        const featGrant=body.useFeatFree?await featData.spendFree(c,featGrantId,params.spellId):null;
+        if(featGrant&&level!==prepared.level)fail(400,'VALIDATION_ERROR','O uso gratuito utiliza o círculo original da magia.');
+        if (level > 0 && !featGrant) {
           const result = await run(
             "UPDATE character_spell_slots SET used=used+1 WHERE character_id=? AND level=? AND used<total",
             params.id,
@@ -959,12 +993,19 @@ export function createApp({
               "Não há espaços restantes no círculo escolhido.",
             );
         }
+        let spellRecall=null;
+        if(!featGrant&&level>0&&level<=4&&c.spellRecall){
+          const roll=rollD4();if(!Number.isInteger(roll)||roll<1||roll>4)throw new Error('Invalid d4 result');
+          spellRecall={roll,level,retained:roll===level};
+          if(spellRecall.retained)await run('UPDATE character_spell_slots SET used=used-1 WHERE character_id=? AND level=? AND used>0',params.id,level);
+        }
         const last = {
           id: randomUUID(),
           spellId: params.spellId,
           name: prepared.name,
           level,
           previousConcentration: previous.spellId,
+          freeUse:!!featGrant,featGrantId,sharedFree:!!featGrant?.sharedFree,spellRecall,slotSpent:level>0&&!featGrant&&!spellRecall?.retained,
         };
         await run(
           "UPDATE character_casting SET concentration_spell_id=?,last_use=? WHERE character_id=?",
@@ -976,7 +1017,8 @@ export function createApp({
           data: {
             spellId: params.spellId,
             level,
-            slot: level
+            freeUse:!!featGrant,spellRecall,featGrants:await featData.grants(c),
+            slot: level&&!featGrant
               ? (await slotView(params.id)).find((row) => row.level === level)
               : null,
             ...(await castingView(params.id)),
@@ -1137,6 +1179,7 @@ export function createApp({
       await lockCasting(params.id);
       const c=await character(params.id,user.id);
       await spell(params.spellId, user.id);
+      if((await featData.grants(c)).some(g=>g.spellId===params.spellId))return {data:await spell(params.spellId,user.id)};
       const grants=await subclassData.spells(c);
       const grant=grants.find(g=>g.spellId===params.spellId);
       if(grant?.alwaysPrepared|| (grant&&!(await resolveLink(c,params.spellId,user.id)))){if(!grant.alwaysPrepared){
@@ -1184,6 +1227,7 @@ export function createApp({
     "/api/characters/:id/prepared-spells/:spellId",
     async ({ params, user }) => {
       const c=await character(params.id,user.id);
+      if((await featData.grants(c)).some(g=>g.spellId===params.spellId))fail(409,'FEAT_ALWAYS_PREPARED','Esta magia foi concedida por um talento. Edite o talento para alterar a escolha.');
       const grants=await subclassData.spells(c);
       if(grants.some(g=>g.spellId===params.spellId&&g.alwaysPrepared))fail(409,'SUBCLASS_ALWAYS_PREPARED','Esta magia está sempre preparada pela subclasse.');
       await transaction(db,async()=>{
@@ -1194,6 +1238,33 @@ export function createApp({
     },
   );
 
+  route('GET','/api/feats',async({query,user})=>{
+    for(const k of query.keys())if(!['name','category','limit','offset'].includes(k))fail(400,'VALIDATION_ERROR','Filtro de talento desconhecido.');
+    const name=query.get('name')??'';if(name.length>200)fail(400,'VALIDATION_ERROR','Busca muito longa.');
+    const category=query.get('category')??'';if(category&&!['origin','general','fighting','epic'].includes(category))fail(400,'VALIDATION_ERROR','Categoria de talento inválida.');
+    const limit=query.has('limit')?queryInteger(query.get('limit'),'limit',1,100):40,offset=query.has('offset')?queryInteger(query.get('offset'),'offset',0):0;
+    let where=' WHERE (src.owner_user_id IS NULL OR src.owner_user_id=?)',args=[user.id];
+    if(name){where+=" AND f.search_name LIKE ? ESCAPE '!'";args.push('%'+normalize(name).replace(/[!%_]/g,m=>'!'+m)+'%');}
+    if(category){where+=' AND f.category=?';args.push(category);}
+    const total=(await get('SELECT COUNT(*) AS n FROM feats f JOIN sources src ON src.id=f.source_id'+where,...args)).n;
+    const rows=await all(featData.select+where+' ORDER BY f.search_name,f.id LIMIT ? OFFSET ?',...args,limit,offset);
+    return {data:rows.map(featData.view),meta:{total,limit,offset}};
+  });
+  route('GET','/api/feats/:id',async({params,user})=>({data:await featData.record(params.id,user.id)}));
+  route('GET','/api/feats/:id/spell-options',async({params,query,user})=>({data:await featData.options(await featData.record(params.id,user.id),user.id,query.has('classId')?queryInteger(query.get('classId'),'classId'):null)}));
+  route('GET','/api/characters/:id/feats',async({params,user})=>({data:await featData.list(await character(params.id,user.id))}));
+  route('POST','/api/characters/:id/feats',async({params,body,user})=>{
+    await character(params.id,user.id);return transaction(db,async()=>{await lockCasting(params.id);const c=await character(params.id,user.id);const id=await featData.save(c,user.id,body);return {status:201,data:{id,character:await character(c.id,user.id)}};});
+  });
+  route('PUT','/api/characters/:id/feats/:entryId',async({params,body,user})=>{
+    await character(params.id,user.id);return transaction(db,async()=>{await lockCasting(params.id);const c=await character(params.id,user.id);const id=await featData.save(c,user.id,body,params.entryId);return {data:{id,character:await character(c.id,user.id)}};});
+  });
+  route('DELETE','/api/characters/:id/feats/:entryId',async({params,user})=>{
+    await character(params.id,user.id);return transaction(db,async()=>{await lockCasting(params.id);const result=await run('DELETE FROM character_feats WHERE id=? AND character_id=?',params.entryId,params.id);if(!result.changes)fail(404,'NOT_FOUND','Talento do personagem não encontrado.');await run('UPDATE character_casting SET last_use=NULL WHERE character_id=?',params.id);return {status:204};});
+  });
+  route('POST','/api/characters/:id/feats/reset',async({params,body,user})=>{
+    object(body,[]);await character(params.id,user.id);return transaction(db,async()=>{await lockCasting(params.id);await run('UPDATE character_feats SET shared_free_used=0 WHERE character_id=?',params.id);await run('UPDATE character_feat_spells SET free_used=0 WHERE character_feat_id IN (SELECT id FROM character_feats WHERE character_id=?)',params.id);await run('UPDATE character_casting SET last_use=NULL WHERE character_id=?',params.id);return {data:await featData.list(await character(params.id,user.id))};});
+  });
   const server = createServer(async (req, res) => {
     const requestId = randomUUID(),
       started = performance.now();

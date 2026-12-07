@@ -288,3 +288,28 @@ A tradução lista Invisibilidade Maior no 2º círculo; o original confirma Inv
 `GET /api/classes/:id/features` retorna as características de classe com fonte e página. `GET /api/characters/:id/subclass` passa a incluir `classFeatures`, com `unlocked` conforme nível, mesmo sem subclasse selecionada. Isso permite consultar Conjuração e Funilaria Mágica no nível 1. Os modelos do Armeiro são `infiltrador`, `protetor` e `reforcado`, configurados em `subclassVariant`. As magias fixas usam o mesmo mecanismo por nível já implementado para as outras subclasses; o Alquimista inclui os acessos especiais a Restauração Menor e Caldeirão Borbulhante de Tasha com observações das condições de uso.
 
 As características e referências são consultas de regras: não criam inventário pessoal nem aplicam automaticamente bônus de armadura, itens, elixires ou usos gratuitos. Os espaços de magia continuam configurados pelo jogador e os poderes informam os custos e condições específicos. Publique o backend antes do frontend; a inicialização aplica a carga uma vez e preserva personagens, sessões e configurações existentes.
+
+
+### Limpeza de quebras de linha dos textos
+
+`npm run db:cleanup-text -- --dry-run` apresenta a contagem de alterações sem modificar textos. `npm run db:cleanup-text -- --apply` aplica a limpeza ao banco do `.env` (PostgreSQL com `DATABASE_URL`, SQLite com `DATABASE_PATH`). O script atua nas descrições e metadados textuais de magias e nas descrições de subclasses e características de classe/subclasse. Não modifica nomes, vínculos, níveis, recursos de personagens, JSONs originais ou migrações de carga.
+
+A limpeza une linhas de diagramação com espaços, preserva parágrafos em branco, quebras existentes após pontuação final, títulos, listas e linhas de tabelas. Não cria quebras em todos os pontos do texto. Hífens de divisão de palavra são reconstruídos; pronomes enclíticos, compostos reconhecidos no catálogo e prefixos comuns de compostos mantêm o hífen. A reconstrução de estrutura é heurística, já que o texto extraído não registra todos os limites tipográficos do PDF.
+
+Cada execução com alterações grava os valores anteriores e posteriores em `text_cleanup_backups`, identificados por `runId`, dentro da mesma transação das atualizações. Comparações com o valor lido impedem sobrescrever edições concorrentes; qualquer conflito reverte a execução inteira. Para restaurar: `npm run db:cleanup-text -- --restore UUID_DA_EXECUCAO`. A restauração também é transacional e recusa textos editados depois da limpeza. Guarde o backup no banco enquanto desejar manter a possibilidade de restauração. O script não é executado automaticamente ao iniciar ou publicar a API; pode ser reaplicado após futuras importações.
+
+### Talentos do Livro do Jogador 5.5
+
+As migrações SQLite 9 / PostgreSQL 8 acrescentam 75 talentos: 10 de Origem, 43 Gerais, 10 Estilos de Luta e 12 Dádivas Épicas. O catálogo `database/feats-2024.json` conserva o texto extraído e a descrição para consulta, fonte, página e regras estruturadas. A inicialização aplica a carga uma vez, preservando os personagens existentes. Publique o backend antes do frontend.
+
+- `GET /api/feats?name=&category=&limit=30&offset=0`: busca e paginação no servidor; categorias `origin`, `general`, `fighting`, `epic`.
+- `GET /api/feats/:id` e `GET /api/feats/:id/spell-options?classId=`: regras e escolhas válidas do catálogo.
+- `GET/POST /api/characters/:id/feats`: consultar ou adicionar talentos.
+- `PUT/DELETE /api/characters/:id/feats/:entryId`: editar escolhas ou remover o vínculo.
+- `POST /api/characters/:id/feats/reset`: restaurar usos gratuitos após um Descanso Longo, por ação explícita do jogador.
+
+A seleção informa `featId` e, quando necessário, `confirmPrerequisites: true`. Os campos de escolha são `increases` (lista de `{ ability, amount }`), `castingAbility`, `classId`, `spellIds` e `repeatChoice`, conforme o talento. O nível de aquisição é registrado pelo servidor a partir do nível atual do personagem. Consulte o contrato das regras retornado pelo catálogo e os exemplos dos testes da API. A API valida nível, repetição, lista, escola, círculo e escolhas; pré-requisitos sem dados na ficha exigem confirmação do jogador. Todas as alterações exigem propriedade do personagem e são serializadas em transação.
+
+Bônus ao atributo de conjuração configurado recalculam modificador, CD e ataque. `spellcastingScore` continua sendo o valor base; `effectiveSpellcastingScore` e `featAbilityBonus` representam o resultado, sem duplicar aumentos ao editar. Limites de 20/30 e nível de aquisição são respeitados. Outros atributos têm suas escolhas guardadas, mas não possuem ficha numérica neste grimório. Benefícios de perícias, armas, armadura, vida e demais regras não representadas ficam descritos para aplicação manual.
+
+Magias concedidas entram automaticamente nas preparadas, sem cópias homebrew nem alteração global da lista da classe. Iniciado em Magia, Conjurador Ritualista, Telecinético, Telepático, Tocado Pelas Sombras e Tocado Por Fadas oferecem as escolhas e concessões correspondentes. Usos gratuitos têm contadores próprios, seleção no diálogo de conjuração e restauração ao desfazer. O uso compartilhado de Conjurador Ritualista também reconhece outros rituais preparados; mudanças de proficiência sinalizam escolhas adicionais pendentes. Conjurador Bélico sinaliza vantagem para manter concentração. Dádiva da Recordação de Magia rola 1d4 no servidor ao gastar espaços de círculos 1–4 e preserva o espaço quando o resultado coincide, sem duplicação ao desfazer. Benefícios ficam inativos se o nível deixar de atender ao vínculo.

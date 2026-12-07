@@ -1,0 +1,1818 @@
+{
+  "source": "5.5-Livro do Jogador.pdf",
+  "feats": [
+    {
+      "id": 1,
+      "name": "Alerta",
+      "category": "origin",
+      "sourcePage": 200,
+      "prerequisites": "",
+      "minLevel": 0,
+      "description": "Você adquire os seguintes benefícios.\nProficiência em Iniciativa. Quando você joga Iniciativa, pode adicionar seu Bônus de Proficiência à jogada.\nTroca de Iniciativa. Imediatamente após jogar Iniciativa, você pode trocar sua Iniciativa com a Iniciativa de um aliado voluntário no mesmo combate. Não é possível fazer a troca se você ou o aliado tem a condição Incapacitado.",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nProficiência em Iniciativa. Quando você joga Inicia-\ntiva, pode adicionar seu Bônus de Proficiência à jogada.\nTroca de Iniciativa. Imediatamente após jogar Inicia-\ntiva, você pode trocar sua Iniciativa com a Iniciativa\nde um aliado voluntário no mesmo combate. Não é\npossível fazer a troca se você ou o aliado tem a condi-\nção Incapacitado."
+    },
+    {
+      "id": 2,
+      "name": "Artifista",
+      "category": "origin",
+      "sourcePage": 200,
+      "prerequisites": "",
+      "minLevel": 0,
+      "description": "Você adquire os seguintes benefícios.\nProficiência com Ferramentas. Você adquire proficiência com três Ferramentas de Artesão diferentes à sua escolha na tabela Fabricação Rápida.\nDesconto. Sempre que você compra um item não mágico, recebe um desconto de 20% nele.\nFabricação Rápida. Quando completa um Descanso Longo, você pode fabricar uma peça de equipamento da tabela Fabricação Rápida, se tiver as Ferramentas de Artesão associadas a esse item e tenha proficiência com essas ferramentas. O item permanece até que você complete outro Descanso Longo, momento em que o item se desfaz.\nFabricação Rápida\nFerramentas de Artesão Itens de Fabricação\nFerramentas de Carpinteiro Escada, Tocha Ferramentas de Coureiro Algibeira, Estojo Ferramentas de Entalhador Cajado, Clava, Clava Grande Ferramentas de Ferreiro Arpéu, Balde, Esferas de Metal, Estrepes, Panela de Ferro Ferramentas de Funileiro Pederneira, Pá, Sino Ferramentas de Oleiro Jarro, Lâmpada\nFerramentas de Pedreiro Roldana e Polias\nFerramentas de Tecelão Cesta, Corda, Rede, Tenda",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nProficiência com Ferramentas. Você adquire profici-\nência com três Ferramentas de Artesão diferentes à sua\nescolha na tabela Fabricação Rápida.\nDesconto. Sempre que você compra um item não\nmágico, recebe um desconto de 20% nele.\nFabricação Rápida. Quando completa um Descanso\nLongo, você pode fabricar uma peça de equipamento\nda tabela Fabricação Rápida, se tiver as Ferramentas\nde Artesão associadas a esse item e tenha proficiência\ncom essas ferramentas. O item permanece até que você\ncomplete outro Descanso Longo, momento em que o\nitem se desfaz.\nFabricação Rápida\nFerramentas de Artesão Itens de Fabricação\nFerramentas de Carpinteiro Escada, Tocha\nFerramentas de Coureiro Algibeira, Estojo\nFerramentas de Entalhador Cajado, Clava, Clava Grande\nFerramentas de Ferreiro Arpéu, Balde, Esferas de Metal,\nEstrepes, Panela de Ferro\nFerramentas de Funileiro Pederneira, Pá, Sino\nFerramentas de Oleiro Jarro, Lâmpada\nFerramentas de Pedreiro Roldana e Polias\nFerramentas de Tecelão Cesta, Corda, Rede, Tenda"
+    },
+    {
+      "id": 3,
+      "name": "Atacante Selvagem",
+      "category": "origin",
+      "sourcePage": 201,
+      "prerequisites": "",
+      "minLevel": 0,
+      "description": "Você treinou para causar ataques particularmente nocivos. Uma vez por turno, quando você atinge um alvo com uma arma, pode jogar os dados de dano da arma duas vezes e usar qualquer uma das jogadas contra o alvo.",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você treinou para causar ataques particularmente no-\ncivos. Uma vez por turno, quando você atinge um alvo\ncom uma arma, pode jogar os dados de dano da arma\nduas vezes e usar qualquer uma das jogadas contra o\nalvo."
+    },
+    {
+      "id": 4,
+      "name": "Curandeiro",
+      "category": "origin",
+      "sourcePage": 201,
+      "prerequisites": "",
+      "minLevel": 0,
+      "description": "Você adquire os seguintes benefícios.\nMédico de Combate. Caso tenha um Kit de Curandeiro, você pode gastar um uso e cuidar de uma criatura a até 1,5 metro de você como uma ação Usar Objeto.\nEssa criatura pode gastar um dos Dados de Pontos de Vida dela e você joga esse dado. A criatura recupera um número de Pontos de Vida igual à jogada mais o seu Bônus de Proficiência.\nCura Garantida. Sempre que jogar um dado para determinar o número de Pontos de Vida que você recupera com uma magia ou com o benefício do talento Médico de Combate, você pode jogar novamente o dado se o resultado for 1, e você deve usar a nova jogada.",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nMédico de Combate. Caso tenha um Kit de Curandei-\nro, você pode gastar um uso e cuidar de uma criatura\na até 1,5 metro de você como uma ação Usar Objeto.\nEssa criatura pode gastar um dos Dados de Pontos de\nVida dela e você joga esse dado. A criatura recupera\num número de Pontos de Vida igual à jogada mais o\nseu Bônus de Proficiência.\nCura Garantida. Sempre que jogar um dado para de-\nterminar o número de Pontos de Vida que você recupe-\nra com uma magia ou com o benefício do talento Mé-\ndico de Combate, você pode jogar novamente o dado se\no resultado for 1, e você deve usar a nova jogada."
+    },
+    {
+      "id": 5,
+      "name": "Habilidoso",
+      "category": "origin",
+      "sourcePage": 201,
+      "prerequisites": "",
+      "minLevel": 0,
+      "description": "Você adquire proficiência em qualquer combinação de três perícias ou ferramentas à sua escolha.\nRepetível. Você pode adquirir este talento mais de uma vez.",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": null,
+        "repeat": true,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire proficiência em qualquer combinação de\ntrês perícias ou ferramentas à sua escolha.\nRepetível. Você pode adquirir este talento mais de\numa vez."
+    },
+    {
+      "id": 6,
+      "name": "Iniciado em Magia",
+      "category": "origin",
+      "sourcePage": 201,
+      "prerequisites": "",
+      "minLevel": 0,
+      "description": "Você adquire os seguintes benefícios.\nDois Truques. Você aprende dois truques à sua escolha na lista de magias de Clérigo, Druida ou Mago.\nInteligência, Sabedoria ou Carisma é seu atributo de conjuração para as magias deste talento (escolha quando selecionar este talento).\nMagia de 1º Círculo. Escolha uma magia de 1º círculo da mesma lista que você selecionou para os truques deste talento. Você tem essa magia sempre preparada. Você pode conjurá-la uma vez sem um espaço de magia, e você restaura a capacidade de conjurá-la dessa maneira quando completa um Descanso Longo. Você também pode conjurar a magia usando qualquer espaço de magia que tiver.\nSubstituição de Magia. Sempre que você alcança um novo nível, pode substituir uma das magias que escolheu para este talento por uma magia diferente do mesmo círculo da lista de magias escolhida.\nRepetível. Você pode adquirir este talento mais de uma vez, mas deve escolher uma lista de magias diferente a cada vez.",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": {
+          "type": "initiate",
+          "classNames": [
+            "Clérigo",
+            "Druida",
+            "Mago"
+          ],
+          "castingChoices": [
+            "int",
+            "wis",
+            "cha"
+          ],
+          "fixed": [],
+          "groups": [
+            {
+              "id": "cantrips",
+              "count": 2,
+              "level": 0
+            },
+            {
+              "id": "spell",
+              "count": 1,
+              "level": 1
+            }
+          ],
+          "freeUse": "per-spell"
+        },
+        "repeat": true,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nDois Truques. Você aprende dois truques à sua\nescolha na lista de magias de Clérigo, Druida ou Mago.\nInteligência, Sabedoria ou Carisma é seu atributo de\nconjuração para as magias deste talento (escolha quan-\ndo selecionar este talento).\nMagia de 1º Círculo. Escolha uma magia de 1º círculo\nda mesma lista que você selecionou para os truques\ndeste talento. Você tem essa magia sempre prepara-\nda. Você pode conjurá-la uma vez sem um espaço de\nmagia, e você restaura a capacidade de conjurá-la dessa\nmaneira quando completa um Descanso Longo. Você\ntambém pode conjurar a magia usando qualquer espa-\nço de magia que tiver.\nSubstituição de Magia. Sempre que você alcança\num novo nível, pode substituir uma das magias que\nescolheu para este talento por uma magia diferente do\nmesmo círculo da lista de magias escolhida.\nRepetível. Você pode adquirir este talento mais de\numa vez, mas deve escolher uma lista de magias dife-\nrente a cada vez."
+    },
+    {
+      "id": 7,
+      "name": "Músico",
+      "category": "origin",
+      "sourcePage": 201,
+      "prerequisites": "",
+      "minLevel": 0,
+      "description": "Você adquire os seguintes benefícios.\nTreinamento em Instrumentos. Você adquire proficiência com três Instrumentos Musicais à sua escolha.\nCanção Encorajadora. Ao completar um Descanso Curto ou Longo, você pode tocar uma música em um Instrumento Musical com o qual tem proficiência e conceder Inspiração Heroica a aliados que ouvem a música. O número de aliados que você pode afetar desse modo é igual ao seu Bônus de Proficiência.",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nTreinamento em Instrumentos. Você adquire profici-\nência com três Instrumentos Musicais à sua escolha.\nCanção Encorajadora. Ao completar um Descanso\nCurto ou Longo, você pode tocar uma música em um\nInstrumento Musical com o qual tem proficiência e\nconceder Inspiração Heroica a aliados que ouvem a\nmúsica. O número de aliados que você pode afetar\ndesse modo é igual ao seu Bônus de Proficiência."
+    },
+    {
+      "id": 8,
+      "name": "Sortudo",
+      "category": "origin",
+      "sourcePage": 201,
+      "prerequisites": "",
+      "minLevel": 0,
+      "description": "Você adquire os seguintes benefícios.\nPontos de Sorte. Você tem um número de Pontos de Sorte igual ao seu Bônus de Proficiência e pode gastar os pontos nos benefícios abaixo. Você restaura seus Pontos de Sorte gastos quando completa um Descanso Longo.\nVantagem. Quando você joga um d20 para um Teste de D20, pode gastar 1 Ponto de Sorte para ter Vantagem na jogada.\nDesvantagem. Quando uma criatura jogar um d20 para uma jogada de ataque contra você, você pode gastar 1 Ponto de Sorte para impor Desvantagem nessa jogada.",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nPontos de Sorte. Você tem um número de Pontos de\nSorte igual ao seu Bônus de Proficiência e pode gastar\nos pontos nos benefícios abaixo. Você restaura seus\nPontos de Sorte gastos quando completa um Descanso\nLongo.\nVantagem. Quando você joga um d20 para um Teste\nde D20, pode gastar 1 Ponto de Sorte para ter Vanta-\ngem na jogada.\nDesvantagem. Quando uma criatura jogar um d20\npara uma jogada de ataque contra você, você pode\ngastar 1 Ponto de Sorte para impor Desvantagem nessa\njogada."
+    },
+    {
+      "id": 9,
+      "name": "Valentão de Taverna",
+      "category": "origin",
+      "sourcePage": 202,
+      "prerequisites": "",
+      "minLevel": 0,
+      "description": "Você adquire os seguintes benefícios.\nAtaque Desarmado Aprimorado. Quando você atinge com seu Ataque Desarmado e causar dano, pode causar dano Contundente igual a 1d4 pontos mais seu modificador de Força em vez do dano normal de um Ataque Desarmado.\nDano Garantido. Sempre que você joga um dado de dano para seu Ataque Desarmado, pode jogar novamente o dado se o resultado for 1, e deve usar a nova jogada.\nArmamento Improvisado. Você tem proficiência com armas improvisadas.\nEmpurrar. Quando você atinge uma criatura com um Ataque Desarmado como parte da ação Atacar no seu turno, pode causar dano ao alvo e também empurrá-lo 1,5 metro para longe de você. Você pode usar esse benefício apenas uma vez por turno.",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAtaque Desarmado Aprimorado. Quando você atinge\ncom seu Ataque Desarmado e causar dano, pode causar\ndano Contundente igual a 1d4 pontos mais seu modifi-\ncador de Força em vez do dano normal de um Ataque\nDesarmado.\nDano Garantido. Sempre que você joga um dado de\ndano para seu Ataque Desarmado, pode jogar nova-\nmente o dado se o resultado for 1, e deve usar a nova\njogada.\nArmamento Improvisado. Você tem proficiência com\narmas improvisadas.\nEmpurrar. Quando você atinge uma criatura com um\nAtaque Desarmado como parte da ação Atacar no seu\nturno, pode causar dano ao alvo e também empurrá-\n-lo 1,5 metro para longe de você. Você pode usar esse\nbenefício apenas uma vez por turno."
+    },
+    {
+      "id": 10,
+      "name": "Vigoroso",
+      "category": "origin",
+      "sourcePage": 202,
+      "prerequisites": "",
+      "minLevel": 0,
+      "description": "Seus Pontos de Vida máximos aumentam em um valor igual ao dobro do seu nível de personagem quando você obtém este talento. Sempre que você alcança um nível de personagem depois disso, seus Pontos de Vida máximos aumentam em 2 Pontos de Vida adicionais.",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Seus Pontos de Vida máximos aumentam em um valor\nigual ao dobro do seu nível de personagem quando\nvocê obtém este talento. Sempre que você alcança um\nnível de personagem depois disso, seus Pontos de Vida\nmáximos aumentam em 2 Pontos de Vida adicionais."
+    },
+    {
+      "id": 11,
+      "name": "Adepto Elemental",
+      "category": "general",
+      "sourcePage": 202,
+      "prerequisites": "Nível 4 ou superior, Característica Conjuração ou Magia de Pacto",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Inteligência, Sabedoria ou Carisma em 1, até no máximo 20.\nDomínio Elemental. Escolha um dos seguintes tipos de dano: Ácido, Elétrico, Gélido, Ígneo ou Trovejante.\nMagias que você conjura ignoram a Resistência a dano do tipo escolhido. Além disso, ao jogar dano para uma magia que causa dano deste tipo, você pode tratar qualquer 1 em um dado de dano como um 2.\nRepetível. Você pode adquirir este talento mais de uma vez, mas deve escolher um tipo de dano diferente a cada vez para Domínio Elemental.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": null,
+        "repeat": true,
+        "externalPrerequisites": true,
+        "repeatChoices": [
+          "Ácido",
+          "Elétrico",
+          "Gélido",
+          "Ígneo",
+          "Trovejante"
+        ],
+        "requiresSpellcasting": true
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor\nde Inteligência, Sabedoria ou Carisma em 1, até no\nmáximo 20.\nDomínio Elemental. Escolha um dos seguintes tipos\nde dano: Ácido, Elétrico, Gélido, Ígneo ou Trovejante.\nMagias que você conjura ignoram a Resistência a dano\ndo tipo escolhido. Além disso, ao jogar dano para uma\nmagia que causa dano deste tipo, você pode tratar\nqualquer 1 em um dado de dano como um 2.\nRepetível. Você pode adquirir este talento mais de\numa vez, mas deve escolher um tipo de dano diferente\na cada vez para Domínio Elemental."
+    },
+    {
+      "id": 12,
+      "name": "Agressor",
+      "category": "general",
+      "sourcePage": 202,
+      "prerequisites": "Nível 4 ou superior, Força ou Destreza 13 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força ou Destreza em 1, até no máximo 20.\nCorrida Aprimorada. Quando você executa a ação Correr, seu Deslocamento aumenta em 3 metros para esta ação.\nAtaque em Investida. Se você se mover pelo menos 3 metros em linha reta em direção a um alvo imediatamente antes de atingi-lo com uma jogada de ataque corpo a corpo como parte da ação Atacar, escolha um dos seguintes efeitos: obter um bônus de +1d8 na jogada de dano do ataque ou empurrar o alvo até 3 metros se ele não for um tamanho maior que você. Você pode usar esse benefício apenas uma vez em cada um dos seus turnos.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "dex"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça ou Destreza em 1, até no máximo 20.\nCorrida Aprimorada. Quando você executa a ação\nCorrer, seu Deslocamento aumenta em 3 metros para\nesta ação.\nAtaque em Investida. Se você se mover pelo menos\n3 metros em linha reta em direção a um alvo imedia-\ntamente antes de atingi-lo com uma jogada de ataque\ncorpo a corpo como parte da ação Atacar, escolha um\ndos seguintes efeitos: obter um bônus de +1d8 na joga-\nda de dano do ataque ou empurrar o alvo até 3 metros\nse ele não for um tamanho maior que você. Você pode\nusar esse benefício apenas uma vez em cada um dos\nseus turnos."
+    },
+    {
+      "id": 13,
+      "name": "Analítico",
+      "category": "general",
+      "sourcePage": 202,
+      "prerequisites": "Nível 4 ou superior, Inteligência ou Sabedoria 13 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Inteligência ou Sabedoria em 1, até no máximo 20.\nObservador Atento. Escolha uma das seguintes perícias: Intuição, Investigação ou Percepção. Se não tiver proficiência na perícia escolhida, você a adquire; se já for proficiente, adquire Especialização.\nPesquisa Rápida. Você pode executar a ação Procurar como uma Ação Bônus.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "int",
+            "wis"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nInteligência ou Sabedoria em 1, até no máximo 20.\nObservador Atento. Escolha uma das seguintes perí-\ncias: Intuição, Investigação ou Percepção. Se não tiver\nproficiência na perícia escolhida, você a adquire; se já\nfor proficiente, adquire Especialização.\nPesquisa Rápida. Você pode executar a ação Procurar\ncomo uma Ação Bônus."
+    },
+    {
+      "id": 14,
+      "name": "Atirador Arcano",
+      "category": "general",
+      "sourcePage": 202,
+      "prerequisites": "Nível 4 ou superior, Característica Conjuração ou Magia de Pacto",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Inteligência, Sabedoria ou Carisma em 1, até no máximo 20.\nIgnorar Cobertura. Jogadas de ataque com magias ignoram Cobertura Parcial e Cobertura de Três Quartos.\nConjuração à Queima-Roupa. Estar a 1,5 metro de um inimigo não impõe Desvantagem em suas jogadas de ataque com magias.\nAlcance Aumentado. Ao conjurar uma magia que tem um alcance de pelo menos 3 metros e exija realizar uma jogada de ataque, você pode aumentar o alcance da magia em 18 metros.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": true
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor\nde Inteligência, Sabedoria ou Carisma em 1, até no\nmáximo 20.\nIgnorar Cobertura. Jogadas de ataque com magias ig-\nnoram Cobertura Parcial e Cobertura de Três Quartos.\nConjuração à Queima-Roupa. Estar a 1,5 metro de um\ninimigo não impõe Desvantagem em suas jogadas de\nataque com magias.\nAlcance Aumentado. Ao conjurar uma magia que tem\num alcance de pelo menos 3 metros e exija realizar\numa jogada de ataque, você pode aumentar o alcance\nda magia em 18 metros."
+    },
+    {
+      "id": 15,
+      "name": "Atleta",
+      "category": "general",
+      "sourcePage": 202,
+      "prerequisites": "Nível 4 ou superior, Força ou Destreza 13 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força ou Destreza em 1, até no máximo 20.\nDeslocamento de Escalada. Você adquire Deslocamento de Escalada igual ao seu Deslocamento.\nLevantar. Quando você tem a condição Caído, pode se reerguer com apenas 1,5 metro de movimento.\nSaltar. Você pode realizar um Salto em Distância ou Salto em Altura correndo após mover-se apenas 1,5 metro.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "dex"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça ou Destreza em 1, até no máximo 20.\nDeslocamento de Escalada. Você adquire Desloca-\nmento de Escalada igual ao seu Deslocamento.\nLevantar. Quando você tem a condição Caído, pode\nse reerguer com apenas 1,5 metro de movimento.\nSaltar. Você pode realizar um Salto em Distância ou\nSalto em Altura correndo após mover-se apenas 1,5\nmetro."
+    },
+    {
+      "id": 16,
+      "name": "Ator",
+      "category": "general",
+      "sourcePage": 203,
+      "prerequisites": "Nível 4 ou superior, Carisma 13 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Carisma em 1, até no máximo 20.\nPersonificação. Enquanto está disfarçado como uma pessoa real ou fictícia, você tem Vantagem em testes de Carisma (Atuação ou Enganação) para convencer os outros de que você é essa pessoa.\nMimetismo. Você pode imitar os sons de outras criaturas, incluindo a fala. Uma criatura que ouve a imitação deve ser bem-sucedida em um teste de Sabedoria (Intuição) para determinar que o efeito é falso (CD 8 mais seu modificador de Carisma e seu Bônus de Proficiência).",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "cha"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nCarisma em 1, até no máximo 20.\nPersonificação. Enquanto está disfarçado como uma\npessoa real ou fictícia, você tem Vantagem em testes de\nCarisma (Atuação ou Enganação) para convencer os\noutros de que você é essa pessoa.\nMimetismo. Você pode imitar os sons de outras\ncriaturas, incluindo a fala. Uma criatura que ouve a\nimitação deve ser bem-sucedida em um teste de Sabe-\ndoria (Intuição) para determinar que o efeito é falso\n(CD 8 mais seu modificador de Carisma e seu Bônus de\nProficiência)."
+    },
+    {
+      "id": 17,
+      "name": "Aumento no Valor de Atributo",
+      "category": "general",
+      "sourcePage": 203,
+      "prerequisites": "Nível 4 ou superior",
+      "minLevel": 4,
+      "description": "Aumente um valor de atributo à sua escolha em 2, ou aumente dois valores de atributo à sua escolha em 1.\nEste talento não pode aumentar um valor de atributo acima de 20.\nRepetível. Você pode adquirir este talento mais de uma vez.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 2,
+          "max": 20,
+          "choices": [
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": null,
+        "repeat": true,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Aumente um valor de atributo à sua escolha em 2, ou\naumente dois valores de atributo à sua escolha em 1.\nEste talento não pode aumentar um valor de atributo\nacima de 20.\nRepetível. Você pode adquirir este talento mais de\numa vez."
+    },
+    {
+      "id": 18,
+      "name": "Chef",
+      "category": "general",
+      "sourcePage": 203,
+      "prerequisites": "Nível 4 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Constituição ou Sabedoria em 1, até no máximo 20.\nUtensílios de Cozinheiro. Você adquire proficiência com Utensílios de Cozinheiro se ainda não o tiver.\nRefeição Satisfatória. Como parte de um Descanso Curto, você pode cozinhar alimentos especiais se tiver ingredientes e Utensílios de Cozinheiro à mão. Você pode preparar comida suficiente para um número de criaturas igual a 4 mais seu Bônus de Proficiência. No final do Descanso Curto, qualquer criatura que comer a comida e gastar um ou mais Dados de Vida para recuperar Pontos de Vida recupera 1d8 Pontos de Vida adicionais.\nGuloseimas Revigorantes. Com 1 hora de trabalho ou quando completar um Descanso Longo, você pode cozinhar um número de guloseimas igual ao seu Bônus de Proficiência se tiver ingredientes e Utensílios de Cozinheiro à mão. Essas guloseimas especiais permanecem por 8 horas após serem feitas. Uma criatura pode executar uma Ação Bônus para comer uma dessas guloseimas e obter um número de Pontos de Vida Temporários igual ao seu Bônus de Proficiência.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "con",
+            "wis"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nConstituição ou Sabedoria em 1, até no máximo 20.\nUtensílios de Cozinheiro. Você adquire proficiência\ncom Utensílios de Cozinheiro se ainda não o tiver.\nRefeição Satisfatória. Como parte de um Descanso\nCurto, você pode cozinhar alimentos especiais se tiver\ningredientes e Utensílios de Cozinheiro à mão. Você\npode preparar comida suficiente para um número de\ncriaturas igual a 4 mais seu Bônus de Proficiência. No\nfinal do Descanso Curto, qualquer criatura que comer\na comida e gastar um ou mais Dados de Vida para\nrecuperar Pontos de Vida recupera 1d8 Pontos de Vida\nadicionais.\nGuloseimas Revigorantes. Com 1 hora de trabalho\nou quando completar um Descanso Longo, você pode\ncozinhar um número de guloseimas igual ao seu Bônus\nde Proficiência se tiver ingredientes e Utensílios de\nCozinheiro à mão. Essas guloseimas especiais perma-\nnecem por 8 horas após serem feitas. Uma criatura\npode executar uma Ação Bônus para comer uma dessas\nguloseimas e obter um número de Pontos de Vida Tem-\nporários igual ao seu Bônus de Proficiência."
+    },
+    {
+      "id": 19,
+      "name": "Combatente Montado",
+      "category": "general",
+      "sourcePage": 203,
+      "prerequisites": "Nível 4 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força, Destreza ou Sabedoria em 1, até no máximo 20.\nGolpe Montado. Enquanto estiver montado, você tem Vantagem em jogadas de ataque contra qualquer criatura desmontada a até 1,5 metro de sua montaria que seja pelo menos um tamanho menor que a montaria.\nPulo Lateral. Se sua montaria for submetida a um efeito que lhe permita realizar uma salvaguarda de Destreza para sofrer apenas metade do dano, ela não sofre dano em caso de sucesso, e apenas metade do dano se falhar. Para que sua montaria obtenha esse benefício, você deve estar montando-a, e nenhum de vocês pode ter a condição Incapacitado.\nRedirecionar Ataque. Enquanto estiver montado, você pode forçar um ataque que atinge sua montaria a atingi-lo se você não tem a condição Incapacitado.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "dex",
+            "wis"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça, Destreza ou Sabedoria em 1, até no máximo 20.\nGolpe Montado. Enquanto estiver montado, você tem\nVantagem em jogadas de ataque contra qualquer cria-\ntura desmontada a até 1,5 metro de sua montaria que\nseja pelo menos um tamanho menor que a montaria.\nPulo Lateral. Se sua montaria for submetida a um\nefeito que lhe permita realizar uma salvaguarda de\nDestreza para sofrer apenas metade do dano, ela não\nsofre dano em caso de sucesso, e apenas metade do\ndano se falhar. Para que sua montaria obtenha esse\nbenefício, você deve estar montando-a, e nenhum de\nvocês pode ter a condição Incapacitado.\nRedirecionar Ataque. Enquanto estiver montado,\nvocê pode forçar um ataque que atinge sua montaria a\natingi-lo se você não tem a condição Incapacitado."
+    },
+    {
+      "id": 20,
+      "name": "Conjurador Bélico",
+      "category": "general",
+      "sourcePage": 203,
+      "prerequisites": "Nível 4 ou superior, Característica Conjuração ou Magia de Pacto",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Inteligência, Sabedoria ou Carisma em 1, até no máximo 20.\nConcentração. Você tem Vantagem em salvaguardas de Constituição que realiza para manter a Concentração.\nMagia Reativa. Quando uma criatura provocar um Ataque de Oportunidade a você ao sair do seu alcance, você pode executar uma Reação para conjurar uma magia contra a criatura, em vez de realizar o Ataque de Oportunidade. A magia deve ter um tempo de conjuração de uma ação e deve ter como alvo apenas aquela criatura.\nComponentes Somáticos. Você pode realizar os componentes somáticos de magias mesmo quando estiver com armas ou um Escudo em uma ou ambas as mãos.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "concentrationAdvantage": true,
+        "requiresSpellcasting": true
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor\nde Inteligência, Sabedoria ou Carisma em 1, até no\nmáximo 20.\nConcentração. Você tem Vantagem em salva-\nguardas de Constituição que realiza para manter a\nConcentração.\nMagia Reativa. Quando uma criatura provocar um\nAtaque de Oportunidade a você ao sair do seu alcance,\nvocê pode executar uma Reação para conjurar uma\nmagia contra a criatura, em vez de realizar o Ataque de\nOportunidade. A magia deve ter um tempo de conju-\nração de uma ação e deve ter como alvo apenas aquela\ncriatura.\nComponentes Somáticos. Você pode realizar os com-\nponentes somáticos de magias mesmo quando estiver\ncom armas ou um Escudo em uma ou ambas as mãos."
+    },
+    {
+      "id": 21,
+      "name": "Conjurador Ritualista",
+      "category": "general",
+      "sourcePage": 203,
+      "prerequisites": "Nível 4 ou superior, Inteligência, Sabedoria ou Carisma 13 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Inteligência, Sabedoria ou Carisma em 1, até no máximo 20.\nMagias Rituais. Escolha um número de magias de 1º círculo igual ao seu Bônus de Proficiência que tem o marcador Ritual. Você tem essas magias sempre preparadas e pode conjurá-las com qualquer espaço de magia que tiver. O atributo de conjuração das magias é o atributo aumentado por este talento. Sempre que seu Bônus de Proficiência aumentar depois disso, você pode adicionar uma magia de 1º círculo com o marcador Ritual às magias sempre preparadas com esta característica.\nRitual Rápido. Com este benefício, você pode conjurar uma magia Ritual que tem preparada usando seu tempo de conjuração normal, em vez do tempo prolongado para um Ritual. Realizar isso não requer um espaço de magia. Após conjurar a magia desse modo, você não pode usar esse benefício novamente até completar um Descanso Longo.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": {
+          "type": "ritual",
+          "castingFromIncrease": true,
+          "fixed": [],
+          "groups": [
+            {
+              "id": "rituals",
+              "count": "proficiency",
+              "level": 1,
+              "ritual": true
+            }
+          ],
+          "freeUse": "shared"
+        },
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor\nde Inteligência, Sabedoria ou Carisma em 1, até no\nmáximo 20.\nMagias Rituais. Escolha um número de magias de\n1º círculo igual ao seu Bônus de Proficiência que tem\no marcador Ritual. Você tem essas magias sempre\npreparadas e pode conjurá-las com qualquer espaço de\nmagia que tiver. O atributo de conjuração das magias\né o atributo aumentado por este talento. Sempre que\nseu Bônus de Proficiência aumentar depois disso, você\npode adicionar uma magia de 1º círculo com o mar-\ncador Ritual às magias sempre preparadas com esta\ncaracterística.\nRitual Rápido. Com este benefício, você pode conju-\nrar uma magia Ritual que tem preparada usando seu\ntempo de conjuração normal, em vez do tempo prolon-\ngado para um Ritual. Realizar isso não requer um espa-\nço de magia. Após conjurar a magia desse modo, você\nnão pode usar esse benefício novamente até completar\num Descanso Longo."
+    },
+    {
+      "id": 22,
+      "name": "Duelista Defensivo",
+      "category": "general",
+      "sourcePage": 204,
+      "prerequisites": "Nível 4 ou superior, Destreza 13 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Destreza em 1, até no máximo 20.\nAparar. Se estiver segurando uma arma de Acuidade e outra criatura acertar você com um ataque corpo a corpo, você pode executar uma Reação para adicionar seu Bônus de Proficiência à sua Classe de Armadura, potencialmente fazendo com que o ataque erre. Você obtém este bônus na sua CA contra ataques corpo a corpo até o início do seu próximo turno.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "dex"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nDestreza em 1, até no máximo 20.\nAparar. Se estiver segurando uma arma de Acuidade\ne outra criatura acertar você com um ataque corpo a\ncorpo, você pode executar uma Reação para adicionar\nseu Bônus de Proficiência à sua Classe de Armadura,\npotencialmente fazendo com que o ataque erre. Você\nobtém este bônus na sua CA contra ataques corpo a\ncorpo até o início do seu próximo turno."
+    },
+    {
+      "id": 23,
+      "name": "Envenenador",
+      "category": "general",
+      "sourcePage": 204,
+      "prerequisites": "Nível 4 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Destreza ou Inteligência em 1, até no máximo 20.\nVeneno Potente. Ao realizar uma jogada de dano que causa dano Venenoso, você ignora Resistência a dano Venenoso.\nPreparar Veneno. Você adquire proficiência com o\nKit de Veneno. Com 1 hora de trabalho usando esse kit e gastando 50 PO em materiais, você pode fabricar um número de doses de veneno igual ao seu Bônus de Proficiência. Como uma Ação Bônus, você pode aplicar uma dose de veneno a uma arma ou peça de munição.\nUma vez aplicado, o veneno retém sua potência por 1 minuto ou até você causar dano com o item envenenado, o que for mais curto. Ao sofrer dano do item envenenado, uma criatura deve ser bem-sucedida em uma salvaguarda de Constituição (CD 8 mais o modificador do atributo aumentado por este talento e seu Bônus de Proficiência) ou sofre 2d8 pontos de dano Venenoso e está com a condição Envenenado até o final do seu próximo turno.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "dex",
+            "int"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nDestreza ou Inteligência em 1, até no máximo 20.\nVeneno Potente. Ao realizar uma jogada de dano que\ncausa dano Venenoso, você ignora Resistência a dano\nVenenoso.\nPreparar Veneno. Você adquire proficiência com o\nKit de Veneno. Com 1 hora de trabalho usando esse\nkit e gastando 50 PO em materiais, você pode fabricar\num número de doses de veneno igual ao seu Bônus de\nProficiência. Como uma Ação Bônus, você pode aplicar\numa dose de veneno a uma arma ou peça de munição.\nUma vez aplicado, o veneno retém sua potência por 1\nminuto ou até você causar dano com o item envenena-\ndo, o que for mais curto. Ao sofrer dano do item enve-\nnenado, uma criatura deve ser bem-sucedida em uma\nsalvaguarda de Constituição (CD 8 mais o modificador\ndo atributo aumentado por este talento e seu Bônus de\nProficiência) ou sofre 2d8 pontos de dano Venenoso\ne está com a condição Envenenado até o final do seu\npróximo turno."
+    },
+    {
+      "id": 24,
+      "name": "Esmagador",
+      "category": "general",
+      "sourcePage": 204,
+      "prerequisites": "Nível 4 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força ou Constituição em 1, até no máximo 20.\nEmpurrar. Uma vez por turno, quando você atinge uma criatura com um ataque que causa dano Contundente, você pode movê-la 1,5 metro para um espaço desocupado se o alvo não for um tamanho maior que você.\nCrítico Melhorado. Ao obter um Acerto Crítico que causa dano Contundente a uma criatura, jogadas de ataque contra essa criatura tem Vantagem até o início do seu próximo turno.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "con"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça ou Constituição em 1, até no máximo 20.\nEmpurrar. Uma vez por turno, quando você atinge\numa criatura com um ataque que causa dano Contun-\ndente, você pode movê-la 1,5 metro para um espaço\ndesocupado se o alvo não for um tamanho maior que\nvocê.\nCrítico Melhorado. Ao obter um Acerto Crítico que\ncausa dano Contundente a uma criatura, jogadas de\nataque contra essa criatura tem Vantagem até o início\ndo seu próximo turno."
+    },
+    {
+      "id": 25,
+      "name": "Especialista Ambidestro",
+      "category": "general",
+      "sourcePage": 204,
+      "prerequisites": "Nível 4 ou superior, Força ou Destreza 13 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força ou Destreza em 1, até no máximo 20.\nCombate com Duas Armas Aprimorado. Quando você executa a ação Atacar no seu turno com uma arma que tenha a propriedade Leve, pode realizar um ataque adicional como uma Ação Bônus no mesmo turno com uma arma diferente, que deve ser uma arma Corpo a Corpo que não possua a propriedade Duas Mãos. Você não pode adicionar o seu modificador de atributo ao dano do ataque adicional, a menos que o modificador seja negativo.\nSaque Rápido. Você pode desembainhar ou embainhar duas armas que não possuam a propriedade Duas Mãos quando normalmente poderia desembainhar ou embainhar apenas uma.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "dex"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça ou Destreza em 1, até no máximo 20.\nCombate com Duas Armas Aprimorado. Quando você\nexecuta a ação Atacar no seu turno com uma arma\nque tenha a propriedade Leve, pode realizar um ataque\nadicional como uma Ação Bônus no mesmo turno com\numa arma diferente, que deve ser uma arma Corpo a\nCorpo que não possua a propriedade Duas Mãos. Você\nnão pode adicionar o seu modificador de atributo ao\ndano do ataque adicional, a menos que o modificador\nseja negativo.\nSaque Rápido. Você pode desembainhar ou embai-\nnhar duas armas que não possuam a propriedade Duas\nMãos quando normalmente poderia desembainhar ou\nembainhar apenas uma."
+    },
+    {
+      "id": 26,
+      "name": "Especialista em Armaduras Leves",
+      "category": "general",
+      "sourcePage": 204,
+      "prerequisites": "Nível 4 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força ou Destreza em 1, até no máximo 20.\nTreinamento com Armadura. Você obtém treinamento com Armadura Leve e Escudos.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "dex"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça ou Destreza em 1, até no máximo 20.\nTreinamento com Armadura. Você obtém treinamen-\nto com Armadura Leve e Escudos."
+    },
+    {
+      "id": 27,
+      "name": "Especialista em Armaduras Médias",
+      "category": "general",
+      "sourcePage": 204,
+      "prerequisites": "Nível 4 ou superior, Treinamento com Armadura Leve",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força ou Destreza em 1, até no máximo 20.\nTreinamento com Armadura. Você obtém treinamento com Armadura Média.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "dex"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça ou Destreza em 1, até no máximo 20.\nTreinamento com Armadura. Você obtém treinamen-\nto com Armadura Média."
+    },
+    {
+      "id": 28,
+      "name": "Especialista em Armaduras Pesadas",
+      "category": "general",
+      "sourcePage": 205,
+      "prerequisites": "Nível 4 ou superior, Treinamento com Armadura Média",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Constituição ou Força em 1, até no máximo 20.\nTreinamento com Armadura. Você adquire treinamento com Armadura Pesada.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "con"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nConstituição ou Força em 1, até no máximo 20.\nTreinamento com Armadura. Você adquire treina-\nmento com Armadura Pesada."
+    },
+    {
+      "id": 29,
+      "name": "Especialista em Besta",
+      "category": "general",
+      "sourcePage": 205,
+      "prerequisites": "Nível 4 ou superior, Destreza 13 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Destreza em 1, até no máximo 20.\nIgnorar Recarga. Você ignora a propriedade Recarga da Besta de Mão, Besta Leve e Besta Pesada (todas chamadas de bestas em outras partes deste talento).\nSe estiver segurando uma dessas bestas, você pode carregar uma peça de munição nela mesmo sem ter uma mão livre.\nDisparo à Queima-Roupa. Estar a 1,5 metro de um inimigo não impõe Desvantagem em suas jogadas de ataque com bestas.\nCombate com Duas Armas. Ao realizar o ataque adicional da propriedade Leve, você pode adicionar seu modificador de atributo ao dano do ataque adicional se esse ataque for com uma besta que tenha a propriedade Leve e você ainda não estiver adicionando esse modificador ao dano.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "dex"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nDestreza em 1, até no máximo 20.\nIgnorar Recarga. Você ignora a propriedade Recarga\nda Besta de Mão, Besta Leve e Besta Pesada (todas\nchamadas de bestas em outras partes deste talento).\nSe estiver segurando uma dessas bestas, você pode\ncarregar uma peça de munição nela mesmo sem ter\numa mão livre.\nDisparo à Queima-Roupa. Estar a 1,5 metro de um\ninimigo não impõe Desvantagem em suas jogadas de\nataque com bestas.\nCombate com Duas Armas. Ao realizar o ataque\nadicional da propriedade Leve, você pode adicionar seu\nmodificador de atributo ao dano do ataque adicional\nse esse ataque for com uma besta que tenha a proprie-\ndade Leve e você ainda não estiver adicionando esse\nmodificador ao dano."
+    },
+    {
+      "id": 30,
+      "name": "Especialista em Perícia",
+      "category": "general",
+      "sourcePage": 205,
+      "prerequisites": "Nível 4 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de atributo à sua escolha em 1, até no máximo 20.\nProficiência em Perícia. Você adquire proficiência em uma perícia à sua escolha.\nEspecialização. Escolha uma perícia na qual você tenha proficiência, mas não seja Especialização. Você obtém Especialização nessa perícia.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de\natributo à sua escolha em 1, até no máximo 20.\nProficiência em Perícia. Você adquire proficiência em\numa perícia à sua escolha.\nEspecialização. Escolha uma perícia na qual você\ntenha proficiência, mas não seja Especialização. Você\nobtém Especialização nessa perícia."
+    },
+    {
+      "id": 31,
+      "name": "Exterminador de Conjuradores",
+      "category": "general",
+      "sourcePage": 205,
+      "prerequisites": "Nível 4 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força ou Destreza em 1, até no máximo 20.\nQuebrador de Concentração. Quando você causa dano a uma criatura que está se concentrando em uma magia, ela tem Desvantagem na salvaguarda que realiza para manter a Concentração.\nResguardo Mental. Se falhar em uma salvaguarda de Inteligência, Sabedoria ou Carisma, em vez disso você escolhe ser bem-sucedido. Após usar esse benefício, você não pode usá-lo novamente até completar um Descanso Curto ou Longo.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "dex"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça ou Destreza em 1, até no máximo 20.\nQuebrador de Concentração. Quando você causa\ndano a uma criatura que está se concentrando em uma\nmagia, ela tem Desvantagem na salvaguarda que realiza\npara manter a Concentração.\nResguardo Mental. Se falhar em uma salvaguarda de\nInteligência, Sabedoria ou Carisma, em vez disso você\nescolhe ser bem-sucedido. Após usar esse benefício,\nvocê não pode usá-lo novamente até completar um\nDescanso Curto ou Longo."
+    },
+    {
+      "id": 32,
+      "name": "Imobilizador",
+      "category": "general",
+      "sourcePage": 205,
+      "prerequisites": "Nível 4 ou superior, Força ou Destreza 13 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força ou Destreza em 1, até no máximo 20.\nSocar e Imobilizar. Quando você atinge uma criatura com um Ataque Desarmado como parte da ação Atacar no seu turno, pode usar as opções Dano e Imobilizar apenas uma vez por turno.\nVantagem no Ataque. Você tem Vantagem em jogadas de ataque contra uma criatura Imobilizada por você.\nImobilizador Veloz. Você não precisa gastar movimento adicional para se mover enquanto estiver imobilizando uma criatura Imobilizada, desde que ela seja do seu tamanho ou menor.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "dex"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça ou Destreza em 1, até no máximo 20.\nSocar e Imobilizar. Quando você atinge uma criatura\ncom um Ataque Desarmado como parte da ação Atacar\nno seu turno, pode usar as opções Dano e Imobilizar\napenas uma vez por turno.\nVantagem no Ataque. Você tem Vantagem em jogadas\nde ataque contra uma criatura Imobilizada por você.\nImobilizador Veloz. Você não precisa gastar movi-\nmento adicional para se mover enquanto estiver imobi-\nlizando uma criatura Imobilizada, desde que ela seja do\nseu tamanho ou menor."
+    },
+    {
+      "id": 33,
+      "name": "Líder Inspirador",
+      "category": "general",
+      "sourcePage": 205,
+      "prerequisites": "Nível 4 ou superior, Sabedoria ou Carisma 13 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Sabedoria ou Carisma em 1, até no máximo 20.\nAtuação Encorajadora. Ao completar um Descanso Curto ou Longo, você pode fazer uma atuação encorajadora: um discurso, música ou dança. Ao realizar isso, escolha até seis aliados (você pode se incluir) a até 9 metros de você que presenciaram a atuação. Criaturas escolhidas recebem Pontos de Vida Temporários iguais ao seu nível de personagem mais o modificador do atributo que você aumentou com este talento.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nSabedoria ou Carisma em 1, até no máximo 20.\nAtuação Encorajadora. Ao completar um Descanso\nCurto ou Longo, você pode fazer uma atuação encora-\njadora: um discurso, música ou dança. Ao realizar isso,\nescolha até seis aliados (você pode se incluir) a até 9\nmetros de você que presenciaram a atuação. Criaturas\nescolhidas recebem Pontos de Vida Temporários iguais\nao seu nível de personagem mais o modificador do atri-\nbuto que você aumentou com este talento."
+    },
+    {
+      "id": 34,
+      "name": "Mente Aguçada",
+      "category": "general",
+      "sourcePage": 205,
+      "prerequisites": "Nível 4 ou superior, Inteligência 13 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Inteligência em 1, até no máximo 20.\nConhecimento Vasto. Escolha uma das seguintes perícias: Arcanismo, História, Investigação, Natureza ou Religião. Se não tiver proficiência na perícia escolhida, você a adquire; se já for proficiente, adquire Especialização.\nAnálise Rápida. Você pode executar a ação Analisar como uma Ação Bônus.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "int"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nInteligência em 1, até no máximo 20.\nConhecimento Vasto. Escolha uma das seguintes\nperícias: Arcanismo, História, Investigação, Nature-\nza ou Religião. Se não tiver proficiência na perícia\nescolhida, você a adquire; se já for proficiente, adquire\nEspecialização.\nAnálise Rápida. Você pode executar a ação Analisar\ncomo uma Ação Bônus."
+    },
+    {
+      "id": 35,
+      "name": "Mestre das Armas",
+      "category": "general",
+      "sourcePage": 206,
+      "prerequisites": "Nível 4 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força ou Destreza em 1, até no máximo 20.\nPropriedade de Maestria. Seu treinamento com armas permite que você use a propriedade de maestria de um tipo de arma Simples ou Marcial à sua escolha, desde que você tenha proficiência com ela. Sempre que completar um Descanso Longo, você pode trocar o tipo de arma por outro elegível.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "dex"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça ou Destreza em 1, até no máximo 20.\nPropriedade de Maestria. Seu treinamento com\narmas permite que você use a propriedade de maestria\nde um tipo de arma Simples ou Marcial à sua escolha,\ndesde que você tenha proficiência com ela. Sempre que\ncompletar um Descanso Longo, você pode trocar o tipo\nde arma por outro elegível."
+    },
+    {
+      "id": 36,
+      "name": "Mestre em Armaduras Médias",
+      "category": "general",
+      "sourcePage": 206,
+      "prerequisites": "Nível 4 ou superior, Treinamento com Armadura Média",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força ou Destreza em 1, até no máximo 20.\nPortador Ágil. Enquanto estiver usando armadura Média, você pode adicionar 3, em vez de 2, à sua CA se tiver um valor de Destreza 16 ou superior.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "dex"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça ou Destreza em 1, até no máximo 20.\nPortador Ágil. Enquanto estiver usando armadura\nMédia, você pode adicionar 3, em vez de 2, à sua CA se\ntiver um valor de Destreza 16 ou superior."
+    },
+    {
+      "id": 37,
+      "name": "Mestre em Armaduras Pesadas",
+      "category": "general",
+      "sourcePage": 206,
+      "prerequisites": "Nível 4 ou superior, Treinamento com Armadura Pesada",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força ou Constituição em 1, até no máximo 20.\nRedução de Dano. Quando você é atingido por um ataque enquanto está vestido com uma armadura Pesada, qualquer dano Contundente, Cortante e Perfurante causado a você por esse ataque é reduzido em uma quantidade de pontos igual ao seu Bônus de Proficiência.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "con"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça ou Constituição em 1, até no máximo 20.\nRedução de Dano. Quando você é atingido por um\nataque enquanto está vestido com uma armadura\nPesada, qualquer dano Contundente, Cortante e\nPerfurante causado a você por esse ataque é reduzido\nem uma quantidade de pontos igual ao seu Bônus de\nProficiência."
+    },
+    {
+      "id": 38,
+      "name": "Mestre em Armas de Haste",
+      "category": "general",
+      "sourcePage": 206,
+      "prerequisites": "Nível 4 ou superior, Força ou Destreza 13 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força ou Destreza em 1, até no máximo 20.\nGolpe de Haste. Como uma ação, imediatamente após atacar com um Cajado, Lança ou uma arma que tenha a propriedade Extensão e Pesado, você pode executar uma Ação Bônus para realizar um ataque corpo a corpo com a extremidade oposta da arma. A arma causa dano Contundente, e o dado de dano da arma para este ataque é um d4.\nGolpe Reativo. Ao empunhar um Cajado, Lança ou uma arma que tenha as propriedades Extensão e Pesado, você pode executar uma Reação para realizar um ataque corpo a corpo com essa arma contra uma criatura que entra no seu alcance.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "dex"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça ou Destreza em 1, até no máximo 20.\nGolpe de Haste. Como uma ação, imediatamente após\natacar com um Cajado, Lança ou uma arma que tenha\na propriedade Extensão e Pesado, você pode executar\numa Ação Bônus para realizar um ataque corpo a cor-\npo com a extremidade oposta da arma. A arma causa\ndano Contundente, e o dado de dano da arma para este\nataque é um d4.\nGolpe Reativo. Ao empunhar um Cajado, Lança\nou uma arma que tenha as propriedades Extensão e\nPesado, você pode executar uma Reação para realizar\num ataque corpo a corpo com essa arma contra uma\ncriatura que entra no seu alcance."
+    },
+    {
+      "id": 39,
+      "name": "Mestre em Armas Grandes",
+      "category": "general",
+      "sourcePage": 206,
+      "prerequisites": "Nível 4 ou superior, Força 13 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força em 1, até no máximo 20.\nMaestria em Armas Pesadas. Quando você atinge uma criatura com uma arma que tem a propriedade Pesada como parte da ação Atacar no seu turno, você pode causar dano adicional ao alvo com a arma. O dano adicional é igual ao seu Bônus de Proficiência.\nCortar. Imediatamente após obter um Acerto Crítico ou reduzir uma criatura a 0 Pontos de Vida com uma arma Corpo a Corpo, você pode realizar um ataque com a mesma arma como uma Ação Bônus.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça em 1, até no máximo 20.\nMaestria em Armas Pesadas. Quando você atinge\numa criatura com uma arma que tem a propriedade\nPesada como parte da ação Atacar no seu turno, você\npode causar dano adicional ao alvo com a arma. O\ndano adicional é igual ao seu Bônus de Proficiência.\nCortar. Imediatamente após obter um Acerto Crítico\nou reduzir uma criatura a 0 Pontos de Vida com uma\narma Corpo a Corpo, você pode realizar um ataque\ncom a mesma arma como uma Ação Bônus."
+    },
+    {
+      "id": 40,
+      "name": "Mestre em Escudos",
+      "category": "general",
+      "sourcePage": 206,
+      "prerequisites": "Nível 4 ou superior, Treinamento com Escudo",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força em 1, até no máximo 20.\nGolpe de Escudo. Ao atacar uma criatura a até 1,5 metro de você como parte da ação Atacar e atingir com uma arma Corpo a Corpo, você pode atacar imediatamente o alvo com seu Escudo se ele estiver equipado, forçando o alvo a realizar uma salvaguarda de Força (CD 8 mais seu modificador de Força e seu Bônus\nde Proficiência). Se falhar, você empurra o alvo a 1,5 metro de você ou impõe a ele a condição Caído (à sua escolha). Você pode usar esse benefício apenas uma vez em cada um dos seus turnos.\nInterpor Escudo. Se você for submetido a um efeito que lhe permita realizar uma salvaguarda de Destreza para sofrer apenas metade do dano, pode usar uma Reação para não sofrer dano se você for bem-sucedido na salvaguarda e estiver segurando um Escudo.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça em 1, até no máximo 20.\nGolpe de Escudo. Ao atacar uma criatura a até 1,5\nmetro de você como parte da ação Atacar e atingir com\numa arma Corpo a Corpo, você pode atacar imediata-\nmente o alvo com seu Escudo se ele estiver equipado,\nforçando o alvo a realizar uma salvaguarda de Força\n(CD 8 mais seu modificador de Força e seu Bônus\nde Proficiência). Se falhar, você empurra o alvo a 1,5\nmetro de você ou impõe a ele a condição Caído (à sua\nescolha). Você pode usar esse benefício apenas uma\nvez em cada um dos seus turnos.\nInterpor Escudo. Se você for submetido a um efeito\nque lhe permita realizar uma salvaguarda de Destreza\npara sofrer apenas metade do dano, pode usar uma\nReação para não sofrer dano se você for bem-sucedido\nna salvaguarda e estiver segurando um Escudo."
+    },
+    {
+      "id": 41,
+      "name": "Mestre-Atirador",
+      "category": "general",
+      "sourcePage": 207,
+      "prerequisites": "Nível 4 ou superior, Destreza 13 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Destreza em 1, até no máximo 20.\nIgnorar Cobertura. Seus ataques à distância com armas ignoram Cobertura Parcial e Cobertura de Três Quartos.\nDisparo à Queima-Roupa. Estar a 1,5 metro de um inimigo não impõe Desvantagem em suas jogadas de ataque com armas à Distância.\nTiro Longo. Atacar com alcance máximo não impõe Desvantagem em suas jogadas de ataque com armas à Distância.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "dex"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nDestreza em 1, até no máximo 20.\nIgnorar Cobertura. Seus ataques à distância com\narmas ignoram Cobertura Parcial e Cobertura de Três\nQuartos.\nDisparo à Queima-Roupa. Estar a 1,5 metro de um\ninimigo não impõe Desvantagem em suas jogadas de\nataque com armas à Distância.\nTiro Longo. Atacar com alcance máximo não impõe\nDesvantagem em suas jogadas de ataque com armas à\nDistância."
+    },
+    {
+      "id": 42,
+      "name": "Perfurador",
+      "category": "general",
+      "sourcePage": 207,
+      "prerequisites": "Nível 4 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força ou Destreza em 1, até no máximo 20.\nPunção. Uma vez por turno, quando você atinge uma criatura com um ataque que causa dano Perfurante, pode jogar novamente um dos dados de dano do ataque, e você deve usar a nova jogada.\nCrítico Melhorado. Ao obter um Acerto Crítico que causa dano Perfurante a uma criatura, você pode jogar um dado de dano adicional ao determinar o dano Perfurante adicional que o alvo sofre.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "dex"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça ou Destreza em 1, até no máximo 20.\nPunção. Uma vez por turno, quando você atinge uma\ncriatura com um ataque que causa dano Perfurante,\npode jogar novamente um dos dados de dano do ata-\nque, e você deve usar a nova jogada.\nCrítico Melhorado. Ao obter um Acerto Crítico que\ncausa dano Perfurante a uma criatura, você pode jogar\num dado de dano adicional ao determinar o dano Per-\nfurante adicional que o alvo sofre."
+    },
+    {
+      "id": 43,
+      "name": "Resiliente",
+      "category": "general",
+      "sourcePage": 207,
+      "prerequisites": "Nível 4 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Escolha um atributo no qual você não tenha proficiência em salvaguarda.\nAumente o valor de atributo escolhido em 1, até no máximo 20.\nProficiência em Salvaguarda. Você adquire proficiência em salvaguardas com o atributo escolhido.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Escolha um atributo\nno qual você não tenha proficiência em salvaguarda.\nAumente o valor de atributo escolhido em 1, até no\nmáximo 20.\nProficiência em Salvaguarda. Você adquire proficiên-\ncia em salvaguardas com o atributo escolhido."
+    },
+    {
+      "id": 44,
+      "name": "Resistente",
+      "category": "general",
+      "sourcePage": 207,
+      "prerequisites": "Nível 4 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Constituição em 1, até no máximo 20.\nDesafie a Morte. Você tem Vantagem em Salvaguardas Contra Morte.\nRecuperação Rápida. Como uma Ação Bônus, você pode gastar um de seus Dados de Pontos de Vida, jogar o dado e recuperar um número de Pontos de Vida igual ao resultado.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "con"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nConstituição em 1, até no máximo 20.\nDesafie a Morte. Você tem Vantagem em Salvaguar-\ndas Contra Morte.\nRecuperação Rápida. Como uma Ação Bônus, você\npode gastar um de seus Dados de Pontos de Vida, jo-\ngar o dado e recuperar um número de Pontos de Vida\nigual ao resultado."
+    },
+    {
+      "id": 45,
+      "name": "Sentinela",
+      "category": "general",
+      "sourcePage": 207,
+      "prerequisites": "Nível 4 ou superior, Força ou Destreza 13 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força ou Destreza em 1, até no máximo 20.\nDiligente. Imediatamente após uma criatura em até 1,5 metro de você executar a ação Desengajar ou atingir um alvo diferente de você com um ataque, você pode realizar um Ataque de Oportunidade contra essa criatura.\nDeter. Ao atingir uma criatura com um Ataque de Oportunidade, o Deslocamento da criatura se torna 0 pelo resto do turno atual.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "dex"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça ou Destreza em 1, até no máximo 20.\nDiligente. Imediatamente após uma criatura em\naté 1,5 metro de você executar a ação Desengajar ou\natingir um alvo diferente de você com um ataque, você\npode realizar um Ataque de Oportunidade contra essa\ncriatura.\nDeter. Ao atingir uma criatura com um Ataque de\nOportunidade, o Deslocamento da criatura se torna 0\npelo resto do turno atual."
+    },
+    {
+      "id": 46,
+      "name": "Sorrateiro",
+      "category": "general",
+      "sourcePage": 207,
+      "prerequisites": "Nível 4 ou superior, Destreza 13 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Destreza em 1, até no máximo 20.\nVisão às Cegas. Você tem Visão às Cegas com um alcance de 3 metros.\nNévoa de Guerra. Você explora as distrações da batalha e tem Vantagem em qualquer teste de Destreza (Furtividade) que realiza como parte da ação Esconder durante o combate.\nAtirador. Se você realizar uma jogada de ataque enquanto estiver escondido e errar a jogada, realizar a jogada de ataque não revela sua localização.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "dex"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nDestreza em 1, até no máximo 20.\nVisão às Cegas. Você tem Visão às Cegas com um\nalcance de 3 metros.\nNévoa de Guerra. Você explora as distrações da ba-\ntalha e tem Vantagem em qualquer teste de Destreza\n(Furtividade) que realiza como parte da ação Esconder\ndurante o combate.\nAtirador. Se você realizar uma jogada de ataque\nenquanto estiver escondido e errar a jogada, realizar a\njogada de ataque não revela sua localização."
+    },
+    {
+      "id": 47,
+      "name": "Talhador",
+      "category": "general",
+      "sourcePage": 208,
+      "prerequisites": "Nível 4 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força ou Destreza em 1, até no máximo 20.\nDebilitar. Uma vez por turno, quando você atinge uma criatura com um ataque que causa dano Cortan-te, você pode reduzir o Deslocamento dessa criatura em 3 metros até o início do seu próximo turno.\nCrítico Melhorado. Ao obter um Acerto Crítico que causa dano Cortante a uma criatura, ela tem Desvantagem nas jogadas de ataque até o início do seu próximo turno.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "dex"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça ou Destreza em 1, até no máximo 20.\nDebilitar. Uma vez por turno, quando você atinge\numa criatura com um ataque que causa dano Cortan-\nte, você pode reduzir o Deslocamento dessa criatura\nem 3 metros até o início do seu próximo turno.\nCrítico Melhorado. Ao obter um Acerto Crítico que\ncausa dano Cortante a uma criatura, ela tem Desvanta-\ngem nas jogadas de ataque até o início do seu próximo\nturno."
+    },
+    {
+      "id": 48,
+      "name": "Telecinético",
+      "category": "general",
+      "sourcePage": 208,
+      "prerequisites": "Nível 4 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Inteligência, Sabedoria ou Carisma em 1, até no máximo 20.\nTelecinese Menor. Você aprende a magia Mãos Mágicas. Você pode conjurá-la sem componentes Verbais ou Somáticos, pode usar a mão espectral Invisível e o alcance dela e a distância que ela pode estar de você aumentam em 9 metros ao conjurá-la. O atributo de conjuração da magia é o atributo aumentado por este talento.\nEmpurrão Telecinético. Como uma Ação Bônus, você pode empurrar telecinéticamente uma criatura à sua vista a até 9 metros de você. Ao realizar isso, o alvo deve ser bem-sucedido em uma salvaguarda de Força (CD 8 mais o modificador de atributo do aumento por este talento e seu Bônus de Proficiência) ou é movido 1,5 metro na sua direção ou para longe de você.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": {
+          "type": "fixed",
+          "castingFromIncrease": true,
+          "fixed": [
+            "Mãos Mágicas"
+          ],
+          "groups": [],
+          "freeUse": "none"
+        },
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor\nde Inteligência, Sabedoria ou Carisma em 1, até no\nmáximo 20.\nTelecinese Menor. Você aprende a magia Mãos Má-\ngicas. Você pode conjurá-la sem componentes Verbais\nou Somáticos, pode usar a mão espectral Invisível e o\nalcance dela e a distância que ela pode estar de você\naumentam em 9 metros ao conjurá-la. O atributo de\nconjuração da magia é o atributo aumentado por este\ntalento.\nEmpurrão Telecinético. Como uma Ação Bônus, você\npode empurrar telecinéticamente uma criatura à sua\nvista a até 9 metros de você. Ao realizar isso, o alvo\ndeve ser bem-sucedido em uma salvaguarda de Força\n(CD 8 mais o modificador de atributo do aumento por\neste talento e seu Bônus de Proficiência) ou é movido\n1,5 metro na sua direção ou para longe de você."
+    },
+    {
+      "id": 49,
+      "name": "Telepático",
+      "category": "general",
+      "sourcePage": 208,
+      "prerequisites": "Nível 4 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Inteligência, Sabedoria ou Carisma em 1, até no máximo 20.\nEnunciado Telepático. Você pode falar telepaticamen-te com qualquer criatura à sua vista a até 18 metros de você. Seus enunciados telepáticos estão em um idioma que você conhece, e a criatura só o entende se souber esse idioma. Sua comunicação não dá à criatura a capacidade de responder a você telepaticamente.\nDetectar Pensamentos. Você tem a magia Detectar Pensamentos sempre preparada. Você pode conjurá-la sem um espaço de magia ou componentes de magia, não podendo conjurá-la dessa forma novamente antes de completar um Descanso Longo. Além disso, pode conjurá-la gastando o espaço de magia que você tem do círculo apropriado. Seu atributo de conjuração para a magia é o atributo aumentado por este talento.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": {
+          "type": "fixed",
+          "castingFromIncrease": true,
+          "fixed": [
+            "Detectar Pensamentos"
+          ],
+          "groups": [],
+          "freeUse": "per-spell"
+        },
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor\nde Inteligência, Sabedoria ou Carisma em 1, até no\nmáximo 20.\nEnunciado Telepático. Você pode falar telepaticamen-\nte com qualquer criatura à sua vista a até 18 metros de\nvocê. Seus enunciados telepáticos estão em um idioma\nque você conhece, e a criatura só o entende se souber\nesse idioma. Sua comunicação não dá à criatura a ca-\npacidade de responder a você telepaticamente.\nDetectar Pensamentos. Você tem a magia Detectar\nPensamentos sempre preparada. Você pode conjurá-la\nsem um espaço de magia ou componentes de magia,\nnão podendo conjurá-la dessa forma novamente antes\nde completar um Descanso Longo. Além disso, pode\nconjurá-la gastando o espaço de magia que você tem\ndo círculo apropriado. Seu atributo de conjuração para\na magia é o atributo aumentado por este talento."
+    },
+    {
+      "id": 50,
+      "name": "Tocado Pelas Sombras",
+      "category": "general",
+      "sourcePage": 208,
+      "prerequisites": "Nível 4 ou superior",
+      "minLevel": 4,
+      "description": "Sua exposição à magia do Sombral lhe concede os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Inteligência, Sabedoria ou Carisma em 1, até no máximo 20.\nMagia Sombria. Escolha uma magia de 1º círculo da escola de magia Ilusão ou Necromancia. Você tem essa magia e Invisibilidade sempre preparadas, podendo conjurá-las sem gastar espaço de magia. Após usar uma delas desse modo, você não pode conjurá-la assim novamente até completar um Descanso Longo. Também é possível conjurar estas magias utilizando espaços de magia de círculos apropriados. O atributo de conjuração das magias é o aprimorado por este talento.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": {
+          "type": "touched",
+          "castingFromIncrease": true,
+          "fixed": [
+            "Invisibilidade"
+          ],
+          "groups": [
+            {
+              "id": "spell",
+              "count": 1,
+              "level": 1,
+              "schools": [
+                "Ilusão",
+                "Necromancia"
+              ]
+            }
+          ],
+          "freeUse": "per-spell"
+        },
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Sua exposição à magia do Sombral lhe concede os\nseguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor\nde Inteligência, Sabedoria ou Carisma em 1, até no\nmáximo 20.\nMagia Sombria. Escolha uma magia de 1º círculo\nda escola de magia Ilusão ou Necromancia. Você tem\nessa magia e Invisibilidade sempre preparadas, podendo\nconjurá-las sem gastar espaço de magia. Após usar uma\ndelas desse modo, você não pode conjurá-la assim no-\nvamente até completar um Descanso Longo. Também\né possível conjurar estas magias utilizando espaços de\nmagia de círculos apropriados. O atributo de conjura-\nção das magias é o aprimorado por este talento."
+    },
+    {
+      "id": 51,
+      "name": "Tocado Por Fadas",
+      "category": "general",
+      "sourcePage": 208,
+      "prerequisites": "Nível 4 ou superior",
+      "minLevel": 4,
+      "description": "Sua exposição à magia Feérica lhe concede os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Inteligência, Sabedoria ou Carisma em 1, até no máximo 20.\nMagia Feérica. Escolha uma magia de 1º círculo da escola de magia Adivinhação ou Encantamento. Você tem sempre essa magia e Passo Nebuloso preparadas, podendo conjurá-las sem gastar espaço de magia. Após usar uma delas desse modo, você não pode conjurá-la assim novamente até completar um Descanso Longo.\nTambém é possível conjurar essas magias utilizando espaços de magia de círculos apropriados. O atributo de conjuração das magias é o aprimorado por este talento.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": {
+          "type": "touched",
+          "castingFromIncrease": true,
+          "fixed": [
+            "Passo Nebuloso"
+          ],
+          "groups": [
+            {
+              "id": "spell",
+              "count": 1,
+              "level": 1,
+              "schools": [
+                "Adivinhação",
+                "Encantamento"
+              ]
+            }
+          ],
+          "freeUse": "per-spell"
+        },
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Sua exposição à magia Feérica lhe concede os seguintes\nbenefícios.\nAumento no Valor de Atributo. Aumente seu valor\nde Inteligência, Sabedoria ou Carisma em 1, até no\nmáximo 20.\nMagia Feérica. Escolha uma magia de 1º círculo da\nescola de magia Adivinhação ou Encantamento. Você\ntem sempre essa magia e Passo Nebuloso preparadas,\npodendo conjurá-las sem gastar espaço de magia. Após\nusar uma delas desse modo, você não pode conjurá-la\nassim novamente até completar um Descanso Longo.\nTambém é possível conjurar essas magias utilizando es-\npaços de magia de círculos apropriados. O atributo de\nconjuração das magias é o aprimorado por este talento."
+    },
+    {
+      "id": 52,
+      "name": "Treinamento com Armas Marciais",
+      "category": "general",
+      "sourcePage": 209,
+      "prerequisites": "Nível 4 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força ou Destreza em 1, até no máximo 20.\nProficiência com Armas. Você adquire proficiência com armas Marciais.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "str",
+            "dex"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça ou Destreza em 1, até no máximo 20.\nProficiência com Armas. Você adquire proficiência\ncom armas Marciais."
+    },
+    {
+      "id": 53,
+      "name": "Velocista",
+      "category": "general",
+      "sourcePage": 209,
+      "prerequisites": "Nível 4 ou superior, Destreza ou Constituição 13 ou superior",
+      "minLevel": 4,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Destreza ou Constituição em 1, até no máximo 20.\nAumento de Deslocamento. Seu Deslocamento aumenta em 3 metros.\nCorrer em Terreno Difícil. Ao executar a ação Correr no seu turno, Terreno Difícil não custa movimento adicional pelo resto deste turno.\nMovimentação Ágil. Ataques de Oportunidade têm Desvantagem contra você.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 20,
+          "choices": [
+            "dex",
+            "con"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nDestreza ou Constituição em 1, até no máximo 20.\nAumento de Deslocamento. Seu Deslocamento au-\nmenta em 3 metros.\nCorrer em Terreno Difícil. Ao executar a ação Correr\nno seu turno, Terreno Difícil não custa movimento\nadicional pelo resto deste turno.\nMovimentação Ágil. Ataques de Oportunidade têm\nDesvantagem contra você."
+    },
+    {
+      "id": 54,
+      "name": "Arquearia",
+      "category": "fighting",
+      "sourcePage": 209,
+      "prerequisites": "Característica de Estilo de Luta",
+      "minLevel": 0,
+      "description": "Você recebe um bônus de +2 nas jogadas de ataque com armas à Distância.",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você recebe um bônus de +2 nas jogadas de ataque\ncom armas à Distância."
+    },
+    {
+      "id": 55,
+      "name": "Combate com Armas de Arremesso",
+      "category": "fighting",
+      "sourcePage": 209,
+      "prerequisites": "Característica de Estilo de Luta",
+      "minLevel": 0,
+      "description": "Quando você atinge com uma jogada de ataque à distância usando uma arma com a propriedade Arremesso, você obtém um bônus de +2 na jogada de dano.",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Quando você atinge com uma jogada de ataque à dis-\ntância usando uma arma com a propriedade Arremes-\nso, você obtém um bônus de +2 na jogada de dano."
+    },
+    {
+      "id": 56,
+      "name": "Combate com Armas Grandes",
+      "category": "fighting",
+      "sourcePage": 209,
+      "prerequisites": "Característica de Estilo de Luta",
+      "minLevel": 0,
+      "description": "Quando você joga dano para um ataque que realiza com uma arma Corpo a Corpo que está empunhando com as duas mãos, pode tratar qualquer 1 ou 2 em um dado de dano como um 3. A arma deve ter a propriedade Duas Mãos ou Versátil para obter este benefício.",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Quando você joga dano para um ataque que realiza\ncom uma arma Corpo a Corpo que está empunhando\ncom as duas mãos, pode tratar qualquer 1 ou 2 em um\ndado de dano como um 3. A arma deve ter a proprieda-\nde Duas Mãos ou Versátil para obter este benefício."
+    },
+    {
+      "id": 57,
+      "name": "Combate com Duas Armas",
+      "category": "fighting",
+      "sourcePage": 209,
+      "prerequisites": "Característica de Estilo de Luta",
+      "minLevel": 0,
+      "description": "Quando você realiza um ataque adicional como resultado de usar uma arma com a propriedade Leve, você pode adicionar seu modificador de atributo ao dano desse ataque, se já não estiver adicionando-o ao dano.",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Quando você realiza um ataque adicional como resul-\ntado de usar uma arma com a propriedade Leve, você\npode adicionar seu modificador de atributo ao dano\ndesse ataque, se já não estiver adicionando-o ao dano."
+    },
+    {
+      "id": 58,
+      "name": "Combate Desarmado",
+      "category": "fighting",
+      "sourcePage": 209,
+      "prerequisites": "Característica de Estilo de Luta",
+      "minLevel": 0,
+      "description": "Quando você atinge com seu Ataque Desarmado e causa dano, pode causar dano Contundente igual a\n1d6 mais seu modificador de Força em vez do dano\nnormal de um Ataque Desarmado. Se você não estiver segurando nenhuma arma ou Escudo quando realizar a jogada de ataque, o d6 se torna um d8.\nNo início de cada um dos seus turnos, você pode causar 1d4 pontos de dano Contundente a uma criatura Imobilizada por você.",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Quando você atinge com seu Ataque Desarmado e\ncausa dano, pode causar dano Contundente igual a\n1d6 mais seu modificador de Força em vez do dano\nnormal de um Ataque Desarmado. Se você não estiver\nsegurando nenhuma arma ou Escudo quando realizar a\njogada de ataque, o d6 se torna um d8.\nNo início de cada um dos seus turnos, você pode cau-\nsar 1d4 pontos de dano Contundente a uma criatura\nImobilizada por você."
+    },
+    {
+      "id": 59,
+      "name": "Defensivo",
+      "category": "fighting",
+      "sourcePage": 209,
+      "prerequisites": "Característica de Estilo de Luta",
+      "minLevel": 0,
+      "description": "Enquanto estiver usando armadura Leve, Média ou Pesada, você recebe um bônus de +1 na Classe de Armadura.",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Enquanto estiver usando armadura Leve, Média ou\nPesada, você recebe um bônus de +1 na Classe de\nArmadura."
+    },
+    {
+      "id": 60,
+      "name": "Duelismo",
+      "category": "fighting",
+      "sourcePage": 209,
+      "prerequisites": "Característica de Estilo de Luta",
+      "minLevel": 0,
+      "description": "Quando você segura uma arma Corpo a Corpo em uma mão e nenhuma outra arma, você recebe um bônus de +2 nas jogadas de dano desta arma.",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Quando você segura uma arma Corpo a Corpo em uma\nmão e nenhuma outra arma, você recebe um bônus de\n+2 nas jogadas de dano desta arma."
+    },
+    {
+      "id": 61,
+      "name": "Interceptação",
+      "category": "fighting",
+      "sourcePage": 209,
+      "prerequisites": "Característica de Estilo de Luta",
+      "minLevel": 0,
+      "description": "Quando uma criatura à sua vista atinge outra criatura a até 1,5 metro de você com uma jogada de ataque, você pode executar uma Reação para reduzir o dano causado ao alvo em 1d10 mais seu Bônus de Proficiência. Você deve estar segurando um Escudo ou uma arma Simples ou Marcial para executar esta Reação.",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Quando uma criatura à sua vista atinge outra criatura\na até 1,5 metro de você com uma jogada de ataque,\nvocê pode executar uma Reação para reduzir o dano\ncausado ao alvo em 1d10 mais seu Bônus de Profici-\nência. Você deve estar segurando um Escudo ou uma\narma Simples ou Marcial para executar esta Reação."
+    },
+    {
+      "id": 62,
+      "name": "Luta às Cegas",
+      "category": "fighting",
+      "sourcePage": 210,
+      "prerequisites": "Característica de Estilo de Luta",
+      "minLevel": 0,
+      "description": "Você tem Visão às Cegas com um alcance de 3 metros.",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você tem Visão às Cegas com um alcance de 3 metros."
+    },
+    {
+      "id": 63,
+      "name": "Protetivo",
+      "category": "fighting",
+      "sourcePage": 210,
+      "prerequisites": "Característica de Estilo de Luta",
+      "minLevel": 0,
+      "description": "Quando uma criatura à sua vista ataca um alvo que não é você e que está a até 1,5 metro de distância, você pode executar uma Reação para interpor seu Escudo, se o estiver segurando. Isso impõe Desvantagem na jogada de ataque que acionou a reação e em todas as jogadas contra o alvo até o início do seu próximo turno, enquanto você estiver a até 1,5 metro do alvo.",
+      "rules": {
+        "abilityIncrease": null,
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Quando uma criatura à sua vista ataca um alvo que\nnão é você e que está a até 1,5 metro de distância, você\npode executar uma Reação para interpor seu Escudo,\nse o estiver segurando. Isso impõe Desvantagem na\njogada de ataque que acionou a reação e em todas as\njogadas contra o alvo até o início do seu próximo tur-\nno, enquanto você estiver a até 1,5 metro do alvo."
+    },
+    {
+      "id": 64,
+      "name": "Dádiva da Fortitude",
+      "category": "epic",
+      "sourcePage": 210,
+      "prerequisites": "Nível 19 ou superior",
+      "minLevel": 19,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de atributo à sua escolha em 1, até no máximo 30.\nSaúde Fortalecida. Seus Pontos de Vida máximos aumentam em 40. Além disso, sempre que você recuperar Pontos de Vida, pode recuperar Pontos de Vida adicionais iguais ao seu modificador de Constituição.\nApós recuperar esses Pontos de Vida adicionais, você não pode fazer isso novamente até o início do seu próximo turno.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 30,
+          "choices": [
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de\natributo à sua escolha em 1, até no máximo 30.\nSaúde Fortalecida. Seus Pontos de Vida máximos\naumentam em 40. Além disso, sempre que você recu-\nperar Pontos de Vida, pode recuperar Pontos de Vida\nadicionais iguais ao seu modificador de Constituição.\nApós recuperar esses Pontos de Vida adicionais, você\nnão pode fazer isso novamente até o início do seu\npróximo turno."
+    },
+    {
+      "id": 65,
+      "name": "Dádiva da Proeza em Combate",
+      "category": "epic",
+      "sourcePage": 210,
+      "prerequisites": "Nível 19 ou superior",
+      "minLevel": 19,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de atributo à sua escolha em 1, até no máximo 30.\nPontaria Inigualável. Quando você erra uma jogada de ataque, em vez disso você acerta. Após usar este benefício, você não pode utilizá-lo novamente até o início do seu próximo turno.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 30,
+          "choices": [
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de\natributo à sua escolha em 1, até no máximo 30.\nPontaria Inigualável. Quando você erra uma jogada\nde ataque, em vez disso você acerta. Após usar este be-\nnefício, você não pode utilizá-lo novamente até o início\ndo seu próximo turno."
+    },
+    {
+      "id": 66,
+      "name": "Dádiva da Proficiência em Perícia",
+      "category": "epic",
+      "sourcePage": 210,
+      "prerequisites": "Nível 19 ou superior",
+      "minLevel": 19,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de atributo à sua escolha em 1, até no máximo 30.\nAssecla Completo. Você adquire proficiência em todas as perícias.\nEspecialização. Escolha uma perícia na qual você tenha proficiência, mas não tenha Especialização. Você obtém Especialização nessa perícia.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 30,
+          "choices": [
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de\natributo à sua escolha em 1, até no máximo 30.\nAssecla Completo. Você adquire proficiência em\ntodas as perícias.\nEspecialização. Escolha uma perícia na qual você\ntenha proficiência, mas não tenha Especialização. Você\nobtém Especialização nessa perícia."
+    },
+    {
+      "id": 67,
+      "name": "Dádiva da Recordação de Magia",
+      "category": "epic",
+      "sourcePage": 210,
+      "prerequisites": "Nível 19 ou superior, Característica de Conjuração",
+      "minLevel": 19,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Inteligência, Sabedoria ou Carisma em 1, até no máximo 30.\nConjuração Livre. Sempre que você conjurar uma magia com um espaço de magia de 1º a 4º círculo, jogue 1d4. Se o resultado que você tirar for o mesmo que o círculo do espaço, o espaço não é gasto.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 30,
+          "choices": [
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": true,
+        "requiresSpellcasting": true,
+        "spellRecall": true
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor\nde Inteligência, Sabedoria ou Carisma em 1, até no\nmáximo 30.\nConjuração Livre. Sempre que você conjurar uma\nmagia com um espaço de magia de 1º a 4º círculo, jo-\ngue 1d4. Se o resultado que você tirar for o mesmo que\no círculo do espaço, o espaço não é gasto."
+    },
+    {
+      "id": 68,
+      "name": "Dádiva da Recuperação",
+      "category": "epic",
+      "sourcePage": 210,
+      "prerequisites": "Nível 19 ou superior",
+      "minLevel": 19,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de atributo à sua escolha em 1, até no máximo 30.\nAté a Morte. Quando você for reduzido a 0 Pontos de Vida, pode escolher ficar com 1 Ponto de Vida e recuperar um número de Pontos de Vida igual à metade dos seus Pontos de Vida máximos. Após usar esse benefício, você não pode usá-lo novamente até completar um Descanso Longo.\nRecuperar Vitalidade. Você tem uma reserva de dez d10s. Como uma Ação Bônus, você pode gastar dados da reserva, jogá-los e recuperar um número de Pontos de Vida igual ao total do resultado. Você restaura todos os dados gastos quando você completa um Descanso Longo.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 30,
+          "choices": [
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de\natributo à sua escolha em 1, até no máximo 30.\nAté a Morte. Quando você for reduzido a 0 Pontos\nde Vida, pode escolher ficar com 1 Ponto de Vida e re-\ncuperar um número de Pontos de Vida igual à metade\ndos seus Pontos de Vida máximos. Após usar esse be-\nnefício, você não pode usá-lo novamente até completar\num Descanso Longo.\nRecuperar Vitalidade. Você tem uma reserva de dez\nd10s. Como uma Ação Bônus, você pode gastar dados\nda reserva, jogá-los e recuperar um número de Pontos\nde Vida igual ao total do resultado. Você restaura todos\nos dados gastos quando você completa um Descanso\nLongo."
+    },
+    {
+      "id": 69,
+      "name": "Dádiva da Resistência à Energia",
+      "category": "epic",
+      "sourcePage": 211,
+      "prerequisites": "Nível 19 ou superior",
+      "minLevel": 19,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de atributo à sua escolha em 1, até no máximo 30.\nResistências à Energia. Você obtém Resistência a dois dos seguintes tipos de dano à sua escolha: Ácido, Elétrico, Gélido, Ígneo, Necrótico, Psíquico, Radiante, Trovejante ou Venenoso. Sempre que completar um Descanso Longo, você pode mudar suas escolhas.\nRedirecionamento de Energia. Ao sofrer dano de um dos tipos escolhidos para o benefício Resistências à Energia, você pode executar uma Reação para direcionar o dano do mesmo tipo para outra criatura à sua vista a até 18 metros de você que não esteja sob Cobertura Total. Se você fizer isso, essa criatura deve ser bem-sucedida em uma salvaguarda de Destreza (CD 8 mais seu modificador de Constituição e seu Bônus de Proficiência) ou sofre dano igual a 2d12 mais seu modificador de Constituição.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 30,
+          "choices": [
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de\natributo à sua escolha em 1, até no máximo 30.\nResistências à Energia. Você obtém Resistência a\ndois dos seguintes tipos de dano à sua escolha: Ácido,\nElétrico, Gélido, Ígneo, Necrótico, Psíquico, Radiante,\nTrovejante ou Venenoso. Sempre que completar um\nDescanso Longo, você pode mudar suas escolhas.\nRedirecionamento de Energia. Ao sofrer dano de um\ndos tipos escolhidos para o benefício Resistências à\nEnergia, você pode executar uma Reação para direcio-\nnar o dano do mesmo tipo para outra criatura à sua\nvista a até 18 metros de você que não esteja sob Co-\nbertura Total. Se você fizer isso, essa criatura deve ser\nbem-sucedida em uma salvaguarda de Destreza (CD\n8 mais seu modificador de Constituição e seu Bônus\nde Proficiência) ou sofre dano igual a 2d12 mais seu\nmodificador de Constituição."
+    },
+    {
+      "id": 70,
+      "name": "Dádiva da Velocidade",
+      "category": "epic",
+      "sourcePage": 211,
+      "prerequisites": "Nível 19 ou superior",
+      "minLevel": 19,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de atributo à sua escolha em 1, até no máximo 30.\nArtista de Fuga. Como uma Ação Bônus, você pode executar a ação Desengajar, que também encerra a condição Imobilizado em você.\nAgilidade. Seu Deslocamento aumenta em 9 metros.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 30,
+          "choices": [
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de\natributo à sua escolha em 1, até no máximo 30.\nArtista de Fuga. Como uma Ação Bônus, você pode\nexecutar a ação Desengajar, que também encerra a\ncondição Imobilizado em você.\nAgilidade. Seu Deslocamento aumenta em 9 metros."
+    },
+    {
+      "id": 71,
+      "name": "Dádiva da Viagem Dimensional",
+      "category": "epic",
+      "sourcePage": 211,
+      "prerequisites": "Nível 19 ou superior",
+      "minLevel": 19,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de atributo à sua escolha em 1, até no máximo 30.\nPassos Fugazes. Imediatamente após executar a ação Atacar ou Usar Magia, você pode se teleportar até 9 metros para um espaço desocupado à sua vista.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 30,
+          "choices": [
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de\natributo à sua escolha em 1, até no máximo 30.\nPassos Fugazes. Imediatamente após executar a ação\nAtacar ou Usar Magia, você pode se teleportar até 9\nmetros para um espaço desocupado à sua vista."
+    },
+    {
+      "id": 72,
+      "name": "Dádiva da Visão Verdadeira",
+      "category": "epic",
+      "sourcePage": 211,
+      "prerequisites": "Nível 19 ou superior",
+      "minLevel": 19,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de atributo à sua escolha em 1, até no máximo 30.\nVisão Verdadeira. Você tem Visão Verdadeira com um alcance de 18 metros.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 30,
+          "choices": [
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de\natributo à sua escolha em 1, até no máximo 30.\nVisão Verdadeira. Você tem Visão Verdadeira com\num alcance de 18 metros."
+    },
+    {
+      "id": 73,
+      "name": "Dádiva do Ataque Irresistível",
+      "category": "epic",
+      "sourcePage": 211,
+      "prerequisites": "Nível 19 ou superior",
+      "minLevel": 19,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de Força ou Destreza em 1, até no máximo 30.\nSuperar Defesas. O dano Contundente, Cortante e Perfurante que você causa sempre ignora Resistência.\nGolpe Devastador. Quando você tira 20 no d20 para uma jogada de ataque, pode causar dano adicional ao alvo igual ao valor do atributo aumentado por este talento. O tipo de dano adicional é o mesmo do ataque.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 30,
+          "choices": [
+            "str",
+            "dex"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente seu valor de\nForça ou Destreza em 1, até no máximo 30.\nSuperar Defesas. O dano Contundente, Cortante e\nPerfurante que você causa sempre ignora Resistência.\nGolpe Devastador. Quando você tira 20 no d20 para\numa jogada de ataque, pode causar dano adicional ao\nalvo igual ao valor do atributo aumentado por este\ntalento. O tipo de dano adicional é o mesmo do ataque."
+    },
+    {
+      "id": 74,
+      "name": "Dádiva do Destino",
+      "category": "epic",
+      "sourcePage": 211,
+      "prerequisites": "Nível 19 ou superior",
+      "minLevel": 19,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de atributo à sua escolha em 1, até no máximo 30.\nAprimorar Destino. Quando você ou outra criatura a até 18 metros de você for bem-sucedida ou falhar em um Teste D20, você pode jogar 2d4 e aplicar os resultados como bônus ou penalidade na jogada de d20. Após usar este benefício, você não pode utilizá-lo novamente até jogar Iniciativa ou completar um Descanso Curto ou Longo.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 30,
+          "choices": [
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de\natributo à sua escolha em 1, até no máximo 30.\nAprimorar Destino. Quando você ou outra criatura\na até 18 metros de você for bem-sucedida ou falhar em\num Teste D20, você pode jogar 2d4 e aplicar os resulta-\ndos como bônus ou penalidade na jogada de d20. Após\nusar este benefício, você não pode utilizá-lo novamente\naté jogar Iniciativa ou completar um Descanso Curto\nou Longo."
+    },
+    {
+      "id": 75,
+      "name": "Dádiva do Espírito da Noite",
+      "category": "epic",
+      "sourcePage": 211,
+      "prerequisites": "Nível 19 ou superior",
+      "minLevel": 19,
+      "description": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de atributo à sua escolha em 1, até no máximo 30.\nFundir-se com Sombras. Enquanto estiver em Meia-luz ou Escuridão, você pode se conceder a condição Invisível como uma Ação Bônus. A condição encerra imediatamente após você executar uma ação, uma Ação Bônus ou uma Reação.\nForma Sombria. Enquanto estiver em Meia-luz ou Escuridão, você tem Resistência a todos os danos, exceto Psíquico e Radiante.",
+      "rules": {
+        "abilityIncrease": {
+          "points": 1,
+          "max": 30,
+          "choices": [
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "magic": null,
+        "repeat": false,
+        "externalPrerequisites": false,
+        "requiresSpellcasting": false
+      },
+      "originalDescription": "Você adquire os seguintes benefícios.\nAumento no Valor de Atributo. Aumente um valor de\natributo à sua escolha em 1, até no máximo 30.\nFundir-se com Sombras. Enquanto estiver em Meia-\n-luz ou Escuridão, você pode se conceder a condição\nInvisível como uma Ação Bônus. A condição encerra\nimediatamente após você executar uma ação, uma\nAção Bônus ou uma Reação.\nForma Sombria. Enquanto estiver em Meia-luz ou Es-\ncuridão, você tem Resistência a todos os danos, exceto\nPsíquico e Radiante."
+    }
+  ]
+}
