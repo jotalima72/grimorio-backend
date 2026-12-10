@@ -276,7 +276,7 @@ test('inicialização e reabertura não duplicam catálogo; sessões sobrevivem'
     assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM class_spells').get()).n,1068);
     assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM users').get()).n,1);
     assert.equal(db.prepare('SELECT used FROM character_spell_slots WHERE character_id=1 AND level=1').get().used,2);
-    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').get()).n,1);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,9);db.close();
+    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').get()).n,1);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,12);db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -287,7 +287,7 @@ test('migração do catálogo existente da versão 1 preserva os dados',async()=
     db.exec(readFileSync(new URL('../database/001-catalog.sql',import.meta.url),'utf8'));
     db.exec(readFileSync(new URL('../database/seed.sql',import.meta.url),'utf8'));
     const original=(await db.prepare('SELECT description_text FROM spells WHERE id=2').get()).description_text;db.close();
-    db=openDatabase(path);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,9);
+    db=openDatabase(path);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,12);
     assert.equal((await db.prepare('SELECT description_text FROM spells WHERE id=2').get()).description_text,original);assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM users').get()).n,0);db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
@@ -505,4 +505,61 @@ test('Dádiva da Recordação de Magia: 1d4, preservação do espaço e desfazer
  const fire=(await f.request('/api/spells?name=Bola%20de%20Fogo',{token})).data[0];await f.request(path+`/prepared-spells/${fire.id}`,{method:'PUT',token});await f.request(path+'/spell-slots/3',{method:'PATCH',token,body:{total:1}});
  const spent=await f.request(path+`/prepared-spells/${fire.id}/use`,{method:'POST',token});assert.equal(spent.data.spellRecall.retained,false);assert.equal(spent.data.slot.used,1);
  assert.equal((await f.request(path+`/prepared-spells/${fire.id}/use`,{method:'POST',token})).status,409);
+});
+
+test('ficha integrada: seis atributos, perícias, espécies, poderes, conflitos e isolamento',async t=>{
+ const f=await fixture();t.after(f.close);const {request,register}=f;const user=await register('ficha-ana'),other=await register('ficha-beto'),token=user.token;
+ const classes=(await request('/api/classes',{token})).data;
+ const fighter=classes.find(c=>c.name==='Guerreiro');const c=(await request('/api/characters',{method:'POST',token,body:{name:'Guerreiro',classId:fighter.id,level:5}})).data;
+ const path=`/api/characters/${c.id}/sheet`;const initial=(await request(path,{token})).data;assert.equal(initial.abilities.length,6);assert.equal(initial.skills.length,18);assert.equal(initial.abilities[0].modifier,null);assert.deepEqual(initial.savingThrows,['str','con']);
+ const species=(await request('/api/species',{token})).data;assert.equal(species.length,10);assert.ok(species.every(s=>s.description.length>500&&s.sourcePage>=186));
+ const powers=(await request(`/api/characters/${c.id}/subclass`,{token})).data;assert.ok(powers.classFeatures.some(p=>p.name==='Ataque Extra'&&p.unlocked));assert.ok(powers.classFeatures.some(p=>p.name==='Dois Ataques Extras'&&!p.unlocked));
+ for(const cls of classes){const p=(await request(`/api/classes/${cls.id}/features`,{token})).data;if(cls.ownerUserId===undefined)assert.ok(p.length>0,cls.name);}
+ const body={revision:0,abilities:{str:18,dex:14,con:16,int:10,wis:12,cha:8},skills:{athletics:1,perception:2},savingThrows:['str','con'],speciesId:species.find(s=>s.name==='Golias').id,choices:{size:'Médio',variant:'Gigante do Gelo'},notes:'Ficha de teste.'};
+ const save=await request(path,{method:'PUT',token,body});assert.equal(save.status,200);assert.equal(save.data.revision,1);assert.equal(save.data.speed,10.5);assert.equal(save.data.skills.find(s=>s.id==='athletics').bonus,7);assert.equal(save.data.skills.find(s=>s.id==='perception').bonus,7);assert.equal(save.data.passivePerception,17);
+ assert.equal((await request(path,{method:'PUT',token,body})).status,409);assert.equal((await request(path,{token:other.token})).status,404);assert.equal((await request(path,{method:'PUT',token:other.token,body})).status,404);
+ const bad=await request(path,{method:'PUT',token,body:{...body,revision:1,abilities:{...body.abilities,str:31}}});assert.equal(bad.status,400);assert.equal((await request(path,{token})).data.revision,1);
+ assert.equal((await request(path,{method:'PUT',token,body:{...body,revision:1,choices:{size:'Médio',variant:'Inválida'}}})).status,400);
+ const elf=species.find(s=>s.name==='Elfo');const elfBody={...body,revision:1,speciesId:elf.id,choices:{size:'Médio',variant:'Drow',castingAbility:'int'}};assert.equal((await request(path,{method:'PUT',token,body:elfBody})).data.darkvision,36);
+ const mageClass=classes.find(c=>c.name==='Mago');const mage=(await request('/api/characters',{method:'POST',token,body:{name:'Mago',classId:mageClass.id,level:5,spellcastingAbility:'int',spellcastingScore:17}})).data;const magePath=`/api/characters/${mage.id}/sheet`;assert.equal((await request(magePath,{token})).data.abilities.find(a=>a.id==='int').base,17);
+ await request(`/api/characters/${mage.id}/feats`,{method:'POST',token,body:{featId:20,increases:[{ability:'int',amount:1}],confirmPrerequisites:true}});
+ const mageSheet=await request(magePath,{method:'PUT',token,body:{...body,abilities:{...body.abilities,int:18},speciesId:null,choices:{}}});assert.equal(mageSheet.status,200);assert.equal(mageSheet.data.abilities.find(a=>a.id==='int').effective,19);assert.equal((await request(`/api/characters/${mage.id}`,{token})).data.spellcastingScore,18);
+ await request(`/api/characters/${mage.id}`,{method:'PATCH',token,body:{spellcastingScore:20}});assert.equal((await request(magePath,{token})).data.abilities.find(a=>a.id==='int').base,20);
+ const concurrent=await Promise.all([0,1].map(()=>request(path,{method:'PUT',token,body:{...elfBody,revision:2}})));assert.deepEqual(concurrent.map(r=>r.status).sort(),[200,409]);
+});
+
+test('estado de jogo: vida, temporários, escudo, inspiração, morte e revisões independentes',async t=>{
+ const f=await fixture();t.after(f.close);const {request,register}=f;const a=await register('vida-ana'),b=await register('vida-beto'),token=a.token;
+ const c=(await request('/api/characters',{method:'POST',token,body:{name:'Arden',classId:2,level:5}})).data;const path=`/api/characters/${c.id}/combat`,sheetPath=`/api/characters/${c.id}/sheet`;
+ assert.equal((await request(sheetPath,{token})).data.combat.currentHp,null);
+ assert.equal((await request(path,{method:'PATCH',token,body:{revision:0,currentHp:0}})).status,400);
+ const start=await request(path,{method:'PATCH',token,body:{revision:0,maxHp:30}});assert.equal(start.status,200);assert.equal(start.data.currentHp,30);assert.equal(start.data.revision,1);
+ const state=await request(path,{method:'PATCH',token,body:{revision:1,currentHp:-2,temporaryHp:8,shield:true,inspiration:true}});assert.equal(state.data.currentHp,-2);assert.equal(state.data.temporaryHp,8);assert.equal(state.data.shield,true);assert.equal(state.data.inspiration,true);
+ assert.equal((await request(path,{method:'PATCH',token,body:{revision:1,shield:false}})).status,409);
+ assert.equal((await request(path,{method:'PATCH',token,body:{revision:2,deathSuccesses:2,deathFailures:1}})).status,200);
+ assert.equal((await request(path,{method:'PATCH',token,body:{revision:3,deathSuccesses:3,deathFailures:3}})).status,400);
+ const heal=await request(path,{method:'PATCH',token,body:{revision:3,currentHp:5}});assert.equal(heal.data.deathSuccesses,0);assert.equal(heal.data.deathFailures,0);assert.equal(heal.data.temporaryHp,8);
+ assert.equal((await request(path,{method:'PATCH',token,body:{revision:4,deathSuccesses:1}})).status,400);
+ for(const bad of [{currentHp:31},{temporaryHp:-1},{shield:1},{inspiration:'true'},{deathFailures:4},{maxHp:0}])assert.equal((await request(path,{method:'PATCH',token,body:{revision:4,...bad}})).status,400);
+ assert.equal((await request(path,{method:'PATCH',token:b.token,body:{revision:4,currentHp:0}})).status,404);
+ const concurrent=await Promise.all([0,1].map(()=>request(path,{method:'PATCH',token,body:{revision:4,inspiration:false}})));assert.deepEqual(concurrent.map(r=>r.status).sort(),[200,409]);
+ const before=(await request(sheetPath,{token})).data;assert.equal(before.revision,0);const body={revision:0,maxHp:4,abilities:{},skills:{},savingThrows:[],speciesId:null,choices:{},notes:''};
+ const save=await request(sheetPath,{method:'PUT',token,body});assert.equal(save.status,200);assert.equal(save.data.combat.maxHp,4);assert.equal(save.data.combat.currentHp,4);assert.equal(save.data.combat.temporaryHp,8);assert.equal(save.data.combat.shield,true);
+ const row=(await request(sheetPath,{token})).data;assert.equal(row.combat.currentHp,4);assert.equal(row.revision,1);
+ const failed=await request(sheetPath,{method:'PUT',token,body:{...body,revision:1,maxHp:0,notes:'Não salvar'}});assert.equal(failed.status,400);assert.equal((await request(sheetPath,{token})).data.revision,1);
+});
+
+test('características de espécie: dez espécies, linhagem, nível, magias e isolamento',async t=>{
+ const f=await fixture();t.after(f.close);const {request,register}=f;const a=await register('especie-ana'),b=await register('especie-beto'),token=a.token;
+ const c=(await request('/api/characters',{method:'POST',token,body:{name:'Heranças',classId:2,level:1}})).data,base=`/api/characters/${c.id}`;
+ assert.equal((await request(base+'/species',{token})).data.species,null);assert.equal((await request(base+'/species',{token:b.token})).status,404);
+ const species=(await request('/api/species',{token})).data;const gnomo=species.find(s=>s.name==='Gnomo');assert.deepEqual(gnomo.rules.variants,['Gnomo do Bosque','Gnomo das Rochas']);
+ let revision=0;
+ async function choose(s,variant=''){const r=await request(base+'/sheet',{method:'PUT',token,body:{revision,abilities:{},skills:{},savingThrows:[],speciesId:s.id,choices:{size:s.rules.sizeOptions[0],variant},notes:''}});assert.equal(r.status,200);revision=r.data.revision;return (await request(base+'/species',{token})).data;}
+ for(const s of species)for(const variant of (s.rules.variants.length?s.rules.variants:[''])){const result=await choose(s,variant);assert.ok(result.features.length>1,s.name);assert.ok(result.features.every(f=>!f.variant||f.variant===variant));for(const feature of result.features){assert.equal(feature.unlocked,feature.minLevel<=1);for(const spell of feature.spells)assert.ok(spell.spellId,spell.name);}}
+ const elf=species.find(s=>s.name==='Elfo');let result=await choose(elf,'Drow');assert.ok(result.features.some(f=>f.name==='Drow — Herança'&&f.unlocked));assert.ok(!result.features.some(f=>f.variant==='Alto Elfo'));assert.ok(result.features.some(f=>f.minLevel===3&&!f.unlocked&&f.spells[0].name==='Fogo das Fadas'));assert.ok(result.features.some(f=>f.minLevel===5&&!f.unlocked&&f.spells[0].name==='Escuridão'));
+ await request(base,{method:'PATCH',token,body:{level:5}});revision=(await request(base+'/sheet',{token})).data.revision;result=(await request(base+'/species',{token})).data;assert.ok(result.features.every(f=>f.unlocked));
+ result=await choose(species.find(s=>s.name==='Draconato'),'Ouro');assert.ok(result.features.some(f=>f.name==='Voo Dracônico'&&f.unlocked));
+ result=await choose(gnomo,'Gnomo do Bosque');assert.ok(result.features.some(f=>f.name==='Gnomo do Bosque'&&f.spells.some(s=>s.name==='Falar com Animais')));assert.ok(!result.features.some(f=>f.name==='Gnomo das Rochas'));
+ assert.equal((await request('/api/characters',{token:b.token})).data.length,0);
 });

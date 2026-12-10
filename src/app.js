@@ -1,3 +1,4 @@
+import {sheetService} from './character-sheet.js';
 import {featService,featScore} from './feats.js';
 import { subclassService } from './subclasses.js';
 import { readSessionCookie, sessionCookie } from "./session-cookie.js";
@@ -90,6 +91,15 @@ export function createApp({
     );
     routes.push({ method, path, pattern, keys, handler, isPublic });
   };
+  const sheetData=sheetService({get,all,run,fail,object,integer,normalize});
+  route('PATCH','/api/characters/:id/combat',async({params,user,body})=>{await character(params.id,user.id);return transaction(db,async()=>{await lockCasting(params.id);return {data:await sheetData.updateCombat(await character(params.id,user.id),body)};});});
+  route('GET','/api/characters/:id/species',async({params,user})=>({data:await sheetData.speciesFeatures(await character(params.id,user.id))}));
+  route('GET','/api/species',async()=>({data:await sheetData.speciesList()}));
+  route('GET','/api/characters/:id/sheet',async({params,user})=>({data:await sheetData.read(await character(params.id,user.id))}));
+  route('PUT','/api/characters/:id/sheet',async({params,user,body})=>{
+    await character(params.id,user.id);
+    return transaction(db,async()=>{await lockCasting(params.id);const c=await character(params.id,user.id);await sheetData.save(c,body);return {data:await sheetData.read(await character(params.id,user.id))};});
+  });
   const visible = (owner, userId) => owner === null || owner === userId;
   async function source(id, userId, own = false) {
     const s = await get(
@@ -623,6 +633,7 @@ export function createApp({
         sub.id,sub.variant,
         c.id,
       );
+      await sheetData.sync(c,magic);
       if(sub.id!==c.subclassId||sub.variant!==c.subclassVariant){
         await run('DELETE FROM character_subclass_prepared WHERE character_id=?',c.id);
         await run('UPDATE character_casting SET concentration_spell_id=NULL,last_use=NULL WHERE character_id=?',c.id);

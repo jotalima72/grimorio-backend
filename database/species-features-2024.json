@@ -1,0 +1,788 @@
+{
+  "source": "5.5-Livro do Jogador.pdf",
+  "features": [
+    {
+      "speciesId": 1,
+      "name": "Resistência Celestial",
+      "description": "Você tem Resistência a dano Necrótico e Radiante.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 186,
+      "id": 1,
+      "originalDescription": "Você tem Resistência a dano\nNecrótico e Radiante.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 1,
+      "name": "Visão no Escuro",
+      "description": "Você tem Visão no Escuro com um alcance de 18 metros.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 186,
+      "id": 2,
+      "originalDescription": "Você tem Visão no Escuro com um\nalcance de 18 metros.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 1,
+      "name": "Mãos Curativas",
+      "description": "Você executa uma ação Usar Magia, toca uma criatura e joga um número de d4s igual ao seu Bônus de Proficiência. A criatura restaura número de Pontos de Vida igual ao total jogado. Após usar esse traço, você não pode usá-lo novamente até completar um Descanso Longo.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 186,
+      "id": 3,
+      "originalDescription": "Você executa uma ação Usar Magia,\ntoca uma criatura e joga um número de d4s igual ao\nseu Bônus de Proficiência. A criatura restaura número\nde Pontos de Vida igual ao total jogado. Após usar esse\ntraço, você não pode usá-lo novamente até completar\num Descanso Longo.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 1,
+      "name": "Portador da Luz",
+      "description": "Você conhece o truque Luz. Carisma é seu atributo de conjuração para isso.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 186,
+      "id": 4,
+      "originalDescription": "Você conhece o truque Luz. Carisma\né seu atributo de conjuração para isso.\n",
+      "spellNames": [
+        "Luz"
+      ]
+    },
+    {
+      "speciesId": 1,
+      "name": "Revelação Celestial",
+      "description": "No nível 3 de personagem, você pode se transformar como uma Ação Bônus usando uma das opções abaixo (escolha a opção cada vez que você se transformar). A transformação se mantém por 1 minuto ou até você a encerrar (nenhuma ação é necessária). Uma vez que você se transforma, não pode fazê-lo novamente até completar um Descanso Longo.\nUma vez em cada um dos seus turnos, até que a transformação termine, você pode infligir dano adicional a um alvo ao causar dano a ele com um ataque ou uma magia. O dano adicional é igual ao seu Bônus de Proficiência, e o tipo de dano adicional é Necrótico para Manto Necrótico ou Radiante para Asas Celestiais e Transfiguração Radiante.\nAqui estão as opções de transformação:",
+      "minLevel": 3,
+      "variant": "",
+      "sourcePage": 186,
+      "id": 5,
+      "originalDescription": "No nível 3 de personagem, você\npode se transformar como uma Ação Bônus usando\numa das opções abaixo (escolha a opção cada vez que\nvocê se transformar). A transformação se mantém\npor 1 minuto ou até você a encerrar (nenhuma ação é\nnecessária). Uma vez que você se transforma, não pode\nfazê-lo novamente até completar um Descanso Longo.\nUma vez em cada um dos seus turnos, até que a\ntransformação termine, você pode infligir dano adi-\ncional a um alvo ao causar dano a ele com um ataque\nou uma magia. O dano adicional é igual ao seu Bônus\nde Proficiência, e o tipo de dano adicional é Necrótico\npara Manto Necrótico ou Radiante para Asas Celestiais\ne Transfiguração Radiante.\nAqui estão as opções de transformação:\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 1,
+      "name": "Asas Celestiais",
+      "description": "Duas asas espectrais brotam em suas costas temporariamente. Até que a transformação se encerre, você tem um Deslocamento de Voo igual ao seu Deslocamento.",
+      "minLevel": 3,
+      "variant": "",
+      "sourcePage": 186,
+      "id": 6,
+      "originalDescription": "Duas asas espectrais brotam em suas\ncostas temporariamente. Até que a transformação se\nencerre, você tem um Deslocamento de Voo igual ao\nseu Deslocamento.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 1,
+      "name": "Manto Necrótico",
+      "description": "Seus olhos se tornam brevemente poças de escuridão, e asas que não voam brotam em suas costas temporariamente. Criaturas que não sejam seus aliados a até 3 metros de você devem ser bem-sucedidas em uma salvaguarda de Carisma (CD 8 + seu modificador de Carisma e seu Bônus de Proficiência) ou têm a condição Amedrontado até o final do seu próximo turno.",
+      "minLevel": 3,
+      "variant": "",
+      "sourcePage": 186,
+      "id": 7,
+      "originalDescription": "Seus olhos se tornam brevemente\npoças de escuridão, e asas que não voam brotam\nem suas costas temporariamente. Criaturas que não\nsejam seus aliados a até 3 metros de você devem ser\nbem-sucedidas em uma salvaguarda de Carisma (CD\n8 + seu modificador de Carisma e seu Bônus de Profi-\nciência) ou têm a condição Amedrontado até o final\ndo seu próximo turno.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 1,
+      "name": "Transfiguração Radiante",
+      "description": "Luz abrasadora irradia temporariamente de seus olhos e boca. Pela duração da transformação, você emite Luz Plena em um raio de 3 metros e Meia-luz por mais 3 metros, e no fim de cada um de seus turnos, cada criatura a até 3 metros de você sofre dano Radiante igual ao seu Bônus de Proficiência.",
+      "minLevel": 3,
+      "variant": "",
+      "sourcePage": 186,
+      "id": 8,
+      "originalDescription": "Luz abrasadora irradia\ntemporariamente de seus olhos e boca. Pela duração\nda transformação, você emite Luz Plena em um raio\nde 3 metros e Meia-luz por mais 3 metros, e no fim\nde cada um de seus turnos, cada criatura a até 3 me-\ntros de você sofre dano Radiante igual ao seu Bônus\nde Proficiência.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 2,
+      "name": "Visão no Escuro",
+      "description": "Você tem Visão no Escuro com um alcance de 36 metros.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 187,
+      "id": 9,
+      "originalDescription": "Você tem Visão no Escuro com um\nalcance de 36 metros.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 2,
+      "name": "Resistência a Toxinas",
+      "description": "Você tem Resistência a Dano Venenoso. Você também tem Vantagem nas salvaguardas que realizar para evitar ou encerrar a condição Envenenado.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 187,
+      "id": 10,
+      "originalDescription": "Você tem Resistência a Dano\nVenenoso. Você também tem Vantagem nas salvaguar-\ndas que realizar para evitar ou encerrar a condição\nEnvenenado.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 2,
+      "name": "Tenacidade Anã",
+      "description": "Seus Pontos de Vida máximos aumentam em 1, e novamente em 1, sempre que você atinge um nível de personagem.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 187,
+      "id": 11,
+      "originalDescription": "Seus Pontos de Vida máximos\naumentam em 1, e novamente em 1, sempre que você\natinge um nível de personagem.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 2,
+      "name": "Conhecimento de Pedras",
+      "description": "Como uma Ação Bônus, você adquire Sismiconsciência com um alcance de 18 metros por 10 minutos. Você deve estar em, ou tocar, uma superfície de pedra para usar a Sismiconsciência.\nA pedra pode ser natural ou trabalhada.\nVocê pode usar essa Ação Bônus um número de vezes igual ao seu Bônus de Proficiência, e você restaura todos os usos gastos quando completa um Descanso Longo.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 187,
+      "id": 12,
+      "originalDescription": "Como uma Ação Bônus,\nvocê adquire Sismiconsciência com um alcance de 18\nmetros por 10 minutos. Você deve estar em, ou tocar,\numa superfície de pedra para usar a Sismiconsciência.\nA pedra pode ser natural ou trabalhada.\nVocê pode usar essa Ação Bônus um número de ve-\nzes igual ao seu Bônus de Proficiência, e você restaura\ntodos os usos gastos quando completa um Descanso\nLongo.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 3,
+      "name": "Herança Dracônica",
+      "description": "Sua linhagem deriva de um progenitor dracônico. Escolha o tipo de dragão da tabela\nHerança Dracônica. Sua escolha afeta suas características de Ataque de Sopro e Resistência a Dano, bem como sua aparência.\nHerança Dracônica\nDragão Tipo de Dano Dragão Tipo de Dano\nAzul Elétrico Negro Ácido\nBranco Gélido Ouro Ígneo\nBronze Elétrico Prata Gélido\nCobre Ácido Verde Venenoso\nLatão Ígneo Vermelho Ígneo",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 188,
+      "id": 13,
+      "originalDescription": "Sua linhagem deriva de um pro-\ngenitor dracônico. Escolha o tipo de dragão da tabela\nHerança Dracônica. Sua escolha afeta suas caracterís-\nticas de Ataque de Sopro e Resistência a Dano, bem\ncomo sua aparência.\nHerança Dracônica\nDragão Tipo de Dano Dragão Tipo de Dano\nAzul Elétrico Negro Ácido\nBranco Gélido Ouro Ígneo\nBronze Elétrico Prata Gélido\nCobre Ácido Verde Venenoso\nLatão Ígneo Vermelho Ígneo\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 3,
+      "name": "Ataque de Sopro",
+      "description": "Ao executar a ação Atacar no seu turno, você pode substituir um de seus ataques por uma emissão de energia mágica em um Cone de 4,5 metros ou em uma Linha de 9 metros de comprimento e 1,5 metros de largura (escolha a forma a cada vez).\nCada criatura nessa área deve realizar uma salvaguarda de Destreza (CD 8 + seu modificador de Constituição e seu Bônus de Proficiência). Se falhar, uma criatura sofre 1d10 pontos de dano do tipo determinado por seu traço Herança Dracônica. Em caso de sucesso, uma criatura sofre metade do dano. Esse dano aumenta em\n1d10 quando você atinge os níveis de personagem 5\n(2d10), 11 (3d10) e 17 (4d10).\nVocê pode usar esse Ataque de Sopro um número de vezes igual ao seu Bônus de Proficiência, e você restaura todos os usos gastos quando completa um Descanso Longo.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 188,
+      "id": 14,
+      "originalDescription": "Ao executar a ação Atacar no seu\nturno, você pode substituir um de seus ataques por\numa emissão de energia mágica em um Cone de 4,5\nmetros ou em uma Linha de 9 metros de comprimento\ne 1,5 metros de largura (escolha a forma a cada vez).\nCada criatura nessa área deve realizar uma salvaguarda\nde Destreza (CD 8 + seu modificador de Constituição\ne seu Bônus de Proficiência). Se falhar, uma criatura\nsofre 1d10 pontos de dano do tipo determinado por seu\ntraço Herança Dracônica. Em caso de sucesso, uma\ncriatura sofre metade do dano. Esse dano aumenta em\n1d10 quando você atinge os níveis de personagem 5\n(2d10), 11 (3d10) e 17 (4d10).\nVocê pode usar esse Ataque de Sopro um número de\nvezes igual ao seu Bônus de Proficiência, e você restau-\nra todos os usos gastos quando completa um Descanso\nLongo.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 3,
+      "name": "Resistência a Dano",
+      "description": "Você tem Resistência ao tipo de dano determinado por seu traço Herança Dracônica.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 188,
+      "id": 15,
+      "originalDescription": "Você tem Resistência ao tipo de\ndano determinado por seu traço Herança Dracônica.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 3,
+      "name": "Visão no Escuro",
+      "description": "Você tem Visão no Escuro com um alcance de 18 metros.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 188,
+      "id": 16,
+      "originalDescription": "Você tem Visão no Escuro com um\nalcance de 18 metros.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 3,
+      "name": "Voo Dracônico",
+      "description": "No nível 5 do personagem, você pode canalizar magia dracônica para beneficiar de um voo temporário. Como uma Ação Bônus, você cria asas espectrais nas costas que duram 10 minutos ou até que você as retraia (nenhuma ação é necessária) ou tem a condição Incapacitado. Pela duração, você tem um Deslocamento de Voo igual ao seu Deslocamento.\nSuas asas parecem feitas da mesma energia que o seu\nAtaque de Sopro. Após usar esse traço, você não pode usá-lo novamente até completar um Descanso Longo.",
+      "minLevel": 5,
+      "variant": "",
+      "sourcePage": 188,
+      "id": 17,
+      "originalDescription": "No nível 5 do personagem, você pode\ncanalizar magia dracônica para beneficiar de um voo\ntemporário. Como uma Ação Bônus, você cria asas\nespectrais nas costas que duram 10 minutos ou até\nque você as retraia (nenhuma ação é necessária) ou\ntem a condição Incapacitado. Pela duração, você tem\num Deslocamento de Voo igual ao seu Deslocamento.\nSuas asas parecem feitas da mesma energia que o seu\nAtaque de Sopro. Após usar esse traço, você não pode\nusá-lo novamente até completar um Descanso Longo.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 4,
+      "name": "Visão no Escuro",
+      "description": "Você tem Visão no Escuro com um alcance de 18 metros.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 190,
+      "id": 18,
+      "originalDescription": "Você tem Visão no Escuro com um\nalcance de 18 metros.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 4,
+      "name": "Linhagem Élfica",
+      "description": "Você é de uma linhagem que lhe concede habilidades sobrenaturais. Escolha uma linhagem da tabela Linhagem Élfica. Você adquire o benefício de nível 1 dessa linhagem.\nAo atingir os níveis 3 e 5, você aprende uma magia de círculo superior, conforme indicado na tabela. Essa magia está sempre preparada e pode ser conjurada uma vez sem usar um espaço de magia, restaurando essa capacidade ao completar um Descanso Longo.\nAlém disso, você pode conjurá-la usando qualquer espaço de magia apropriado que possua.\nInteligência, Sabedoria ou Carisma é seu atributo de conjuração para as magias que você conjura com este traço (escolha o atributo quando selecionar a linhagem).",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 190,
+      "id": 19,
+      "originalDescription": "Você é de uma linhagem que lhe\nconcede habilidades sobrenaturais. Escolha uma\nlinhagem da tabela Linhagem Élfica. Você adquire o\nbenefício de nível 1 dessa linhagem.\nAo atingir os níveis 3 e 5, você aprende uma magia\nde círculo superior, conforme indicado na tabela. Essa\nmagia está sempre preparada e pode ser conjurada\numa vez sem usar um espaço de magia, restaurando\nessa capacidade ao completar um Descanso Longo.\nAlém disso, você pode conjurá-la usando qualquer\nespaço de magia apropriado que possua.\nInteligência, Sabedoria ou Carisma é seu atributo\nde conjuração para as magias que você conjura com\neste traço (escolha o atributo quando selecionar a\nlinhagem).\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 4,
+      "name": "Ancestralidade Feérica",
+      "description": "Você tem Vantagem ao realizar salvaguardas para evitar ou encerrar a condição Enfeitiçado.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 190,
+      "id": 20,
+      "originalDescription": "Você tem Vantagem ao rea-\nlizar salvaguardas para evitar ou encerrar a condição\nEnfeitiçado.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 4,
+      "name": "Sentidos Aguçados",
+      "description": "Você tem proficiência na perícia Intuição, Percepção ou Sobrevivência.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 190,
+      "id": 21,
+      "originalDescription": "Você tem proficiência na perícia\nIntuição, Percepção ou Sobrevivência.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 4,
+      "name": "Transe",
+      "description": "Você pode completar um Descanso Longo em 4 horas ao meditar, sem a necessidade de dormir, mantendo a consciência, e magia não pode forçá-lo a dormir.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 190,
+      "id": 22,
+      "originalDescription": "Você pode completar um Descanso Longo\nem 4 horas ao meditar, sem a necessidade de dormir,\nmantendo a consciência, e magia não pode forçá-lo a\ndormir.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 5,
+      "name": "Visão no Escuro",
+      "description": "Você tem Visão no Escuro com um alcance de 18 metros.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 191,
+      "id": 23,
+      "originalDescription": "Você tem Visão no Escuro com um\nalcance de 18 metros.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 5,
+      "name": "Astúcia de Gnomo",
+      "description": "Você tem Vantagem em salvaguardas de Inteligência, Sabedoria e Carisma.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 191,
+      "id": 24,
+      "originalDescription": "Você tem Vantagem em salva-\nguardas de Inteligência, Sabedoria e Carisma.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 5,
+      "name": "Linhagem Gnômica",
+      "description": "Você pertence a uma linhagem que lhe confere habilidades sobrenaturais. Escolha uma das seguintes opções; sua escolha determina se Inteligência, Sabedoria ou Carisma é seu atributo de conjuração para as magias desse traço (escolha o atributo quando selecionar a linhagem):",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 191,
+      "id": 25,
+      "originalDescription": "Você pertence a uma linhagem\nque lhe confere habilidades sobrenaturais. Escolha uma\ndas seguintes opções; sua escolha determina se Inteli-\ngência, Sabedoria ou Carisma é seu atributo de conju-\nração para as magias desse traço (escolha o atributo\nquando selecionar a linhagem):\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 5,
+      "name": "Gnomo das Rochas",
+      "description": "Você conhece os truques Prestidigitação Arcana e Reparar. Além disso, você pode gastar 10 minutos conjurando Prestidigitação Arcana para fabricar um dispositivo mecânico minúsculo (CA 5, 1 PV), como um brinquedo, isqueiro mecânico ou caixa de música. Ao fabricar o dispositivo, você determina a função dele escolhendo um efeito de Prestidigitação Arcana; o dispositivo produz esse efeito sempre que você ou outra criatura executa uma Ação Bônus para ativá-lo com um toque. Se o efeito escolhido tiver opções possíveis, você escolhe uma dessas opções para o dispositivo ao fabricá-lo.\nPor exemplo, se você escolher o efeito de Brincar com Fogo da magia, você determina se o dispositivo acende ou extingue fogo; o dispositivo não faz ambas as coisas. Você pode ter três desses dispositivos ao mesmo tempo, e cada um se desfaz 8 horas após ser fabricado ou quando você o desmonta com um toque como uma ação Usar Objeto.",
+      "minLevel": 1,
+      "variant": "Gnomo das Rochas",
+      "sourcePage": 191,
+      "id": 26,
+      "originalDescription": "Você conhece os truques Pres-\ntidigitação Arcana e Reparar. Além disso, você pode\ngastar 10 minutos conjurando Prestidigitação Arcana\npara fabricar um dispositivo mecânico minúsculo\n(CA 5, 1 PV), como um brinquedo, isqueiro mecâ-\nnico ou caixa de música. Ao fabricar o dispositivo,\nvocê determina a função dele escolhendo um efeito\nde Prestidigitação Arcana; o dispositivo produz esse\nefeito sempre que você ou outra criatura executa\numa Ação Bônus para ativá-lo com um toque. Se o\nefeito escolhido tiver opções possíveis, você escolhe\numa dessas opções para o dispositivo ao fabricá-lo.\nPor exemplo, se você escolher o efeito de Brincar\ncom Fogo da magia, você determina se o dispositivo\nacende ou extingue fogo; o dispositivo não faz ambas\nas coisas. Você pode ter três desses dispositivos ao\nmesmo tempo, e cada um se desfaz 8 horas após ser\nfabricado ou quando você o desmonta com um toque\ncomo uma ação Usar Objeto.\n",
+      "spellNames": [
+        "Prestidigitação Arcana",
+        "Reparar"
+      ]
+    },
+    {
+      "speciesId": 5,
+      "name": "Gnomo do Bosque",
+      "description": "Você conhece o truque Ilusão Menor. Você também sempre tem a magia Falar com Animais preparada. É possível conjurá-la sem um espaço de magia um número de vezes igual ao seu Bônus de Proficiência, e você restaura todos os usos gastos quando completa um Descanso Longo. Você também pode usar qualquer espaço de magia que tiver para conjurá-la.",
+      "minLevel": 1,
+      "variant": "Gnomo do Bosque",
+      "sourcePage": 191,
+      "id": 27,
+      "originalDescription": "Você conhece o truque Ilusão\nMenor. Você também sempre tem a magia Falar com\nAnimais preparada. É possível conjurá-la sem um\nespaço de magia um número de vezes igual ao seu\nBônus de Proficiência, e você restaura todos os usos\ngastos quando completa um Descanso Longo. Você\ntambém pode usar qualquer espaço de magia que\ntiver para conjurá-la.\n",
+      "spellNames": [
+        "Ilusão Menor",
+        "Falar com Animais"
+      ]
+    },
+    {
+      "speciesId": 6,
+      "name": "Ancestralidade Gigante",
+      "description": "Você é descendente de Gigantes. Escolha um dos seguintes benefícios — um benefício sobrenatural de sua ancestralidade; você pode usar o benefício escolhido um número de vezes igual ao seu Bônus de Proficiência, e você restaura todos os usos gastos quando completa um Descanso Longo:",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 192,
+      "id": 28,
+      "originalDescription": "Você é descendente de Gi-\ngantes. Escolha um dos seguintes benefícios — um be-\nnefício sobrenatural de sua ancestralidade; você pode\nusar o benefício escolhido um número de vezes igual\nao seu Bônus de Proficiência, e você restaura todos os\nusos gastos quando completa um Descanso Longo:\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 6,
+      "name": "Arrepio do Gelo (Gigante do Gelo)",
+      "description": "Ao atingir um alvo com uma jogada de ataque e causar dano a ele, você também pode infligir 1d6 pontos de dano Gélido a esse alvo e reduzir o Deslocamento dele em 3 metros até o início do seu próximo turno.",
+      "minLevel": 1,
+      "variant": "Gigante do Gelo",
+      "sourcePage": 192,
+      "id": 29,
+      "originalDescription": "Ao atingir um\nalvo com uma jogada de ataque e causar dano a ele,\nvocê também pode infligir 1d6 pontos de dano Gélido\na esse alvo e reduzir o Deslocamento dele em 3 me-\ntros até o início do seu próximo turno.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 6,
+      "name": "Queimadura de Fogo (Gigante de Fogo)",
+      "description": "Ao atingir um alvo com uma jogada de ataque e causar dano a ele, você também pode causar 1d10 pontos de dano Ígneo a esse alvo.",
+      "minLevel": 1,
+      "variant": "Gigante do Fogo",
+      "sourcePage": 192,
+      "id": 30,
+      "originalDescription": "Ao atingir\num alvo com uma jogada de ataque e causar dano a\nele, você também pode causar 1d10 pontos de dano\nÍgneo a esse alvo.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 6,
+      "name": "Resistência da Pedra (Gigante da Pedra)",
+      "description": "Ao sofrer dano, pode executar uma Reação para jogar 1d12.\nAdicione seu modificador de Constituição ao número obtido e reduza o dano desse total.",
+      "minLevel": 1,
+      "variant": "Gigante da Pedra",
+      "sourcePage": 192,
+      "id": 31,
+      "originalDescription": "Ao sofrer\ndano, pode executar uma Reação para jogar 1d12.\nAdicione seu modificador de Constituição ao número\nobtido e reduza o dano desse total.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 6,
+      "name": "Salto da Nuvem (Gigante das Nuvens)",
+      "description": "Como uma Ação Bônus, você se teleporta magicamente até 9 metros para um espaço desocupado à sua vista.",
+      "minLevel": 1,
+      "variant": "Gigante das Nuvens",
+      "sourcePage": 192,
+      "id": 32,
+      "originalDescription": "Como uma\nAção Bônus, você se teleporta magicamente até 9\nmetros para um espaço desocupado à sua vista.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 6,
+      "name": "Tombo da Colina (Gigante da Colina)",
+      "description": "Ao atingir uma criatura Grande ou menor com uma jogada de ataque e causar dano a ela, você pode impor a esse alvo a condição Caído.",
+      "minLevel": 1,
+      "variant": "Gigante da Colina",
+      "sourcePage": 192,
+      "id": 33,
+      "originalDescription": "Ao atingir\numa criatura Grande ou menor com uma jogada de\nataque e causar dano a ela, você pode impor a esse\nalvo a condição Caído.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 6,
+      "name": "Trovão da Tempestade (Gigante da Tempestade)",
+      "description": "Ao\nsofrer dano de uma criatura a até 18 metros de você, você pode executar uma Reação para causar 1d8 pontos de dano Trovejante a essa criatura.",
+      "minLevel": 1,
+      "variant": "Gigante da Tempestade",
+      "sourcePage": 192,
+      "id": 34,
+      "originalDescription": "Ao\nsofrer dano de uma criatura a até 18 metros de você,\nvocê pode executar uma Reação para causar 1d8\npontos de dano Trovejante a essa criatura.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 6,
+      "name": "Forma Grande",
+      "description": "A partir do nível 5 de personagem, você pode alterar seu tamanho para Grande como uma Ação Bônus se estiver em um espaço grande o suficien-te. Essa transformação se mantém por 10 minutos ou até que você a encerrar (nenhuma ação é necessária).\nPela duração, você tem Vantagem em testes de Força, e seu Deslocamento aumenta em 3 metros. Após usar este traço, você não pode utilizá-lo novamente até completar um Descanso Longo.",
+      "minLevel": 5,
+      "variant": "",
+      "sourcePage": 192,
+      "id": 35,
+      "originalDescription": "A partir do nível 5 de personagem,\nvocê pode alterar seu tamanho para Grande como uma\nAção Bônus se estiver em um espaço grande o suficien-\nte. Essa transformação se mantém por 10 minutos ou\naté que você a encerrar (nenhuma ação é necessária).\nPela duração, você tem Vantagem em testes de Força,\ne seu Deslocamento aumenta em 3 metros. Após usar\neste traço, você não pode utilizá-lo novamente até\ncompletar um Descanso Longo.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 6,
+      "name": "Porte Poderoso",
+      "description": "Você tem Vantagem em qualquer teste de atributo que realizar para encerrar a condição Imobilizado. Você também conta como um tamanho maior ao determinar sua capacidade de carga.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 192,
+      "id": 36,
+      "originalDescription": "Você tem Vantagem em qualquer\nteste de atributo que realizar para encerrar a condição\nImobilizado. Você também conta como um tamanho\nmaior ao determinar sua capacidade de carga.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 7,
+      "name": "Eficiente",
+      "description": "Você adquire Inspiração Heroica sempre que completar um Descanso Longo.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 193,
+      "id": 37,
+      "originalDescription": "Você adquire Inspiração Heroica sempre\nque completar um Descanso Longo.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 7,
+      "name": "Hábil",
+      "description": "Você adquire proficiência em uma perícia à sua escolha.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 193,
+      "id": 38,
+      "originalDescription": "Você adquire proficiência em uma perícia à\nsua escolha.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 7,
+      "name": "Versátil",
+      "description": "Você adquire um talento de Origem à sua escolha (veja o capítulo 5). Habilidoso é recomendado.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 193,
+      "id": 39,
+      "originalDescription": "Você adquire um talento de Origem à sua\nescolha (veja o capítulo 5). Habilidoso é recomendado.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 8,
+      "name": "Pico de Adrenalina",
+      "description": "Você pode executar a ação Correr como uma Ação Bônus. Ao executar isso, você adquire um número de Pontos de Vida Temporários igual ao seu Bônus de Proficiência.\nVocê pode usar este traço um número de vezes igual ao seu Bônus de Proficiência, e você restaura todos os usos gastos quando completa um Descanso Curto ou Longo.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 194,
+      "id": 40,
+      "originalDescription": "Você pode executar a ação Correr\ncomo uma Ação Bônus. Ao executar isso, você adquire\num número de Pontos de Vida Temporários igual ao\nseu Bônus de Proficiência.\nVocê pode usar este traço um número de vezes igual\nao seu Bônus de Proficiência, e você restaura todos os\nusos gastos quando completa um Descanso Curto ou\nLongo.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 8,
+      "name": "Visão no Escuro",
+      "description": "Você tem Visão no Escuro com um alcance de 36 metros.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 194,
+      "id": 41,
+      "originalDescription": "Você tem Visão no Escuro com um\nalcance de 36 metros.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 8,
+      "name": "Vigor Implacável",
+      "description": "Ao ser reduzido a 0 Pontos de Vida, mas não morto imediatamente, você fica com\n1 Ponto de Vida. Após usar este traço, você não pode fazê-lo novamente até completar um Descanso Longo.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 194,
+      "id": 42,
+      "originalDescription": "Ao ser reduzido a 0 Pontos de\nVida, mas não morto imediatamente, você fica com\n1 Ponto de Vida. Após usar este traço, você não pode\nfazê-lo novamente até completar um Descanso Longo.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 9,
+      "name": "Corajoso",
+      "description": "Você tem Vantagem nas salvaguardas que realizar para evitar ou encerrar a condição Amedrontado.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 195,
+      "id": 43,
+      "originalDescription": "Você tem Vantagem nas salvaguardas\nque realizar para evitar ou encerrar a condição\nAmedrontado.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 9,
+      "name": "Agilidade Pequenina",
+      "description": "Você pode se mover pelo espaço de qualquer criatura que seja um tamanho maior que você, mas você não pode parar no mesmo espaço.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 195,
+      "id": 44,
+      "originalDescription": "Você pode se mover pelo espaço\nde qualquer criatura que seja um tamanho maior que\nvocê, mas você não pode parar no mesmo espaço.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 9,
+      "name": "Sorte",
+      "description": "Ao tirar 1 no D20 de um Teste de D20, você pode jogar novamente o dado e deve usar a nova jogada.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 195,
+      "id": 45,
+      "originalDescription": "Ao tirar 1 no D20 de um Teste de D20, você\npode jogar novamente o dado e deve usar a nova\njogada.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 9,
+      "name": "Furtividade Natural",
+      "description": "Você pode executar a ação Esconder mesmo quando estiver encoberto apenas por uma criatura que seja pelo menos um tamanho maior que você.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 195,
+      "id": 46,
+      "originalDescription": "Você pode executar a ação\nEsconder mesmo quando estiver encoberto apenas por\numa criatura que seja pelo menos um tamanho maior\nque você.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 10,
+      "name": "Visão no Escuro",
+      "description": "Você tem Visão no Escuro com um alcance de 18 metros.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 197,
+      "id": 47,
+      "originalDescription": "Você tem Visão no Escuro com um\nalcance de 18 metros.\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 10,
+      "name": "Legado Ínfero",
+      "description": "Você é o portador de um legado que lhe confere poderes sobrenaturais. Escolha um legado da tabela Legados Ínferos. Você adquire o benefício de nível 1 do legado escolhido.\nAo atingir os níveis de personagem 3 e 5, você aprende magias de círculo superior, conforme indicado na tabela. Essas magias estão sempre preparadas e podem ser conjuradas uma vez sem usar um espaço de magia, sendo restauradas quando completa um Descanso Longo. Além disso, você pode conjurá-las utilizando qualquer espaço de magia que possua do círculo correspondente. Atributos como Inteligência, Sabedoria ou Carisma servem como seu atributo de conjuração para essas magias (escolha um atributo ao selecionar o legado).",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 197,
+      "id": 48,
+      "originalDescription": "Você é o portador de um legado que\nlhe confere poderes sobrenaturais. Escolha um legado\nda tabela Legados Ínferos. Você adquire o benefício de\nnível 1 do legado escolhido.\nAo atingir os níveis de personagem 3 e 5, você apren-\nde magias de círculo superior, conforme indicado na\ntabela. Essas magias estão sempre preparadas e podem\nser conjuradas uma vez sem usar um espaço de magia,\nsendo restauradas quando completa um Descanso\nLongo. Além disso, você pode conjurá-las utilizando\nqualquer espaço de magia que possua do círculo cor-\nrespondente. Atributos como Inteligência, Sabedoria\nou Carisma servem como seu atributo de conjuração\npara essas magias (escolha um atributo ao selecionar o\nlegado).\n",
+      "spellNames": []
+    },
+    {
+      "speciesId": 10,
+      "name": "Presença Sobrenatural",
+      "description": "Você conhece o truque Taumaturgia. Ao conjurar com este traço, a magia usa o mesmo atributo de conjuração que você usa para sua Característica Legado Ínfero.",
+      "minLevel": 1,
+      "variant": "",
+      "sourcePage": 197,
+      "id": 49,
+      "originalDescription": "Você conhece o truque\nTaumaturgia. Ao conjurar com este traço, a magia usa o\nmesmo atributo de conjuração que você usa para sua\nCaracterística Legado Ínfero.\n",
+      "spellNames": [
+        "Taumaturgia"
+      ]
+    },
+    {
+      "speciesId": 4,
+      "name": "Alto Elfo — Herança",
+      "description": "Você conhece o truque Prestidigitação Arcana. Sempre que completar um Descanso Longo, você pode substituir este truque por um truque diferente da lista de magias de Mago.",
+      "minLevel": 1,
+      "variant": "Alto Elfo",
+      "sourcePage": 190,
+      "spellNames": [
+        "Prestidigitação Arcana"
+      ],
+      "id": 50,
+      "originalDescription": "Você conhece o truque Prestidigitação Arcana. Sempre que completar\num Descanso Longo, você pode substituir este truque por um truque\ndiferente da lista de magias de Mago."
+    },
+    {
+      "speciesId": 4,
+      "name": "Alto Elfo — Magia de nível 3",
+      "description": "Detectar Magia",
+      "minLevel": 3,
+      "variant": "Alto Elfo",
+      "sourcePage": 190,
+      "spellNames": [
+        "Detectar Magia"
+      ],
+      "id": 51,
+      "originalDescription": "Detectar Magia"
+    },
+    {
+      "speciesId": 4,
+      "name": "Alto Elfo — Magia de nível 5",
+      "description": "Passo Nebuloso",
+      "minLevel": 5,
+      "variant": "Alto Elfo",
+      "sourcePage": 190,
+      "spellNames": [
+        "Passo Nebuloso"
+      ],
+      "id": 52,
+      "originalDescription": "Passo Nebuloso"
+    },
+    {
+      "speciesId": 4,
+      "name": "Drow — Herança",
+      "description": "O alcance da sua Visão no Escuro aumenta para 36 metros. Você também conhece o truque Luzes Dançantes.",
+      "minLevel": 1,
+      "variant": "Drow",
+      "sourcePage": 190,
+      "spellNames": [
+        "Luzes Dançantes"
+      ],
+      "id": 53,
+      "originalDescription": "O alcance da sua Visão no Escuro aumenta para 36 metros. Você\ntambém conhece o truque Luzes Dançantes."
+    },
+    {
+      "speciesId": 4,
+      "name": "Drow — Magia de nível 3",
+      "description": "Fogo das Fadas",
+      "minLevel": 3,
+      "variant": "Drow",
+      "sourcePage": 190,
+      "spellNames": [
+        "Fogo das Fadas"
+      ],
+      "id": 54,
+      "originalDescription": "Fogo das Fadas"
+    },
+    {
+      "speciesId": 4,
+      "name": "Drow — Magia de nível 5",
+      "description": "Escuridão",
+      "minLevel": 5,
+      "variant": "Drow",
+      "sourcePage": 190,
+      "spellNames": [
+        "Escuridão"
+      ],
+      "id": 55,
+      "originalDescription": "Escuridão"
+    },
+    {
+      "speciesId": 4,
+      "name": "Elfo Silvestre — Herança",
+      "description": "Seu Deslocamento aumenta para 10,5 metros. Você também conhece o truque Arte Druídica.",
+      "minLevel": 1,
+      "variant": "Elfo Silvestre",
+      "sourcePage": 190,
+      "spellNames": [
+        "Arte Druídica"
+      ],
+      "id": 56,
+      "originalDescription": "Seu Deslocamento aumenta para 10,5 metros. Você também conhece o\ntruque Arte Druídica."
+    },
+    {
+      "speciesId": 4,
+      "name": "Elfo Silvestre — Magia de nível 3",
+      "description": "Passos Largos",
+      "minLevel": 3,
+      "variant": "Elfo Silvestre",
+      "sourcePage": 190,
+      "spellNames": [
+        "Passos Largos"
+      ],
+      "id": 57,
+      "originalDescription": "Passos Largos"
+    },
+    {
+      "speciesId": 4,
+      "name": "Elfo Silvestre — Magia de nível 5",
+      "description": "Passos Sem Rastro",
+      "minLevel": 5,
+      "variant": "Elfo Silvestre",
+      "sourcePage": 190,
+      "spellNames": [
+        "Passos Sem Rastro"
+      ],
+      "id": 58,
+      "originalDescription": "Passos Sem Rastro"
+    },
+    {
+      "speciesId": 10,
+      "name": "Abissal — Herança",
+      "description": "Você tem Resistência a dano Venenoso. Você também conhece o truque Rajada de Veneno.",
+      "minLevel": 1,
+      "variant": "Abissal",
+      "sourcePage": 197,
+      "spellNames": [
+        "Rajada de Veneno"
+      ],
+      "id": 59,
+      "originalDescription": "Você tem Resistência a dano Venenoso. Você também\nconhece o truque Rajada de Veneno."
+    },
+    {
+      "speciesId": 10,
+      "name": "Abissal — Magia de nível 3",
+      "description": "Raio Nauseante",
+      "minLevel": 3,
+      "variant": "Abissal",
+      "sourcePage": 197,
+      "spellNames": [
+        "Raio Nauseante"
+      ],
+      "id": 60,
+      "originalDescription": "Raio Nauseante"
+    },
+    {
+      "speciesId": 10,
+      "name": "Abissal — Magia de nível 5",
+      "description": "Paralisar Pessoa",
+      "minLevel": 5,
+      "variant": "Abissal",
+      "sourcePage": 197,
+      "spellNames": [
+        "Paralisar Pessoa"
+      ],
+      "id": 61,
+      "originalDescription": "Paralisar Pessoa"
+    },
+    {
+      "speciesId": 10,
+      "name": "Ctônico — Herança",
+      "description": "Você tem Resistência a dano Necrótico. Você também conhece o truque Toque Necrótico.",
+      "minLevel": 1,
+      "variant": "Ctônico",
+      "sourcePage": 197,
+      "spellNames": [
+        "Toque Necrótico"
+      ],
+      "id": 62,
+      "originalDescription": "Você tem Resistência a dano Necrótico. Você também\nconhece o truque Toque Necrótico."
+    },
+    {
+      "speciesId": 10,
+      "name": "Ctônico — Magia de nível 3",
+      "description": "Vitalidade Vazia",
+      "minLevel": 3,
+      "variant": "Ctônico",
+      "sourcePage": 197,
+      "spellNames": [
+        "Vitalidade Vazia"
+      ],
+      "id": 63,
+      "originalDescription": "Vitalidade Vazia"
+    },
+    {
+      "speciesId": 10,
+      "name": "Ctônico — Magia de nível 5",
+      "description": "Raio do Enfraquecimento",
+      "minLevel": 5,
+      "variant": "Ctônico",
+      "sourcePage": 197,
+      "spellNames": [
+        "Raio do Enfraquecimento"
+      ],
+      "id": 64,
+      "originalDescription": "Raio do Enfraquecimento"
+    },
+    {
+      "speciesId": 10,
+      "name": "Infernal — Herança",
+      "description": "Você tem Resistência a dano Ígneo. Você também conhece o truque Raio de Fogo.",
+      "minLevel": 1,
+      "variant": "Infernal",
+      "sourcePage": 197,
+      "spellNames": [
+        "Raio de Fogo"
+      ],
+      "id": 65,
+      "originalDescription": "Você tem Resistência a dano Ígneo. Você também\nconhece o truque Raio de Fogo."
+    },
+    {
+      "speciesId": 10,
+      "name": "Infernal — Magia de nível 3",
+      "description": "Repreensão Diabólica",
+      "minLevel": 3,
+      "variant": "Infernal",
+      "sourcePage": 197,
+      "spellNames": [
+        "Repreensão Diabólica"
+      ],
+      "id": 66,
+      "originalDescription": "Repreensão Diabólica"
+    },
+    {
+      "speciesId": 10,
+      "name": "Infernal — Magia de nível 5",
+      "description": "Escuridão",
+      "minLevel": 5,
+      "variant": "Infernal",
+      "sourcePage": 197,
+      "spellNames": [
+        "Escuridão"
+      ],
+      "id": 67,
+      "originalDescription": "Escuridão"
+    }
+  ]
+}

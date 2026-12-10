@@ -31,7 +31,7 @@ export async function migratePostgres(client) {
     const rows = await tx.unsafe(
       "SELECT version,checksum FROM schema_migrations ORDER BY version",
     );
-    if (rows.some((row) => row.version > 8))
+    if (rows.some((row) => row.version > 11))
       throw new Error(
         "Banco PostgreSQL possui versão mais recente que esta API.",
       );
@@ -138,6 +138,21 @@ export async function migratePostgres(client) {
     const featsApplied=rows.find(row=>row.version===8);
     if(featsApplied){if(featsApplied.checksum!==featsChecksum)throw new Error('A migração de talentos aplicada foi alterada.');}
     else{await tx.unsafe(feats);await tx.unsafe('INSERT INTO schema_migrations(version,checksum) VALUES(8,$1)',[featsChecksum]);}
+    const sheet=read('postgres/009-character-sheet.sql');
+    const sheetChecksum=createHash('sha256').update(sheet).digest('hex');
+    const sheetApplied=rows.find(row=>row.version===9);
+    if(sheetApplied){if(sheetApplied.checksum!==sheetChecksum)throw new Error('A migração da ficha foi alterada.');}
+    else{await tx.unsafe(sheet);await tx.unsafe('INSERT INTO schema_migrations(version,checksum) VALUES(9,$1)',[sheetChecksum]);}
+    const combat=read('postgres/010-character-combat.sql');
+    const combatChecksum=createHash('sha256').update(combat).digest('hex');
+    const combatApplied=rows.find(row=>row.version===10);
+    if(combatApplied){if(combatApplied.checksum!==combatChecksum)throw new Error('A migração de estado de jogo foi alterada.');}
+    else{await tx.unsafe(combat);await tx.unsafe('INSERT INTO schema_migrations(version,checksum) VALUES(10,$1)',[combatChecksum]);}
+    const species=read('postgres/011-species-features.sql');
+    const speciesChecksum=createHash('sha256').update(species).digest('hex');
+    const speciesApplied=rows.find(row=>row.version===11);
+    if(speciesApplied){if(speciesApplied.checksum!==speciesChecksum)throw new Error('A migração de características de espécie foi alterada.');}
+    else{await tx.unsafe(species);await tx.unsafe('INSERT INTO schema_migrations(version,checksum) VALUES(11,$1)',[speciesChecksum]);}
   });
 }
 
