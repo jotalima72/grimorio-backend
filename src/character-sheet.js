@@ -18,12 +18,14 @@ export function sheetService({get,all,run,fail,object,integer,normalize}){
  }
  async function combat(c){const row=await get('SELECT max_hp AS maxHp,current_hp AS currentHp,temporary_hp AS temporaryHp,shield,inspiration,death_successes AS deathSuccesses,death_failures AS deathFailures,revision FROM character_combat WHERE character_id=?',c.id);return row?{...row,shield:!!row.shield,inspiration:!!row.inspiration}:{maxHp:null,currentHp:null,temporaryHp:0,shield:false,inspiration:false,deathSuccesses:0,deathFailures:0,revision:0};}
  async function updateCombat(c,body){
-  object(body,['revision','maxHp','currentHp','temporaryHp','shield','inspiration','deathSuccesses','deathFailures']);integer(body.revision,'revision',0,2147483646);
+  object(body,['revision','maxHp','currentHp','hpDelta','damage','temporaryHp','shield','inspiration','deathSuccesses','deathFailures']);integer(body.revision,'revision',0,2147483646);
   if(Object.keys(body).length<2)fail(400,'VALIDATION_ERROR','Informe uma alteração do estado de jogo.');
   const before=await combat(c);if(before.revision!==body.revision)fail(409,'COMBAT_CHANGED','O estado de jogo mudou em outra aba. Recarregue antes de tentar novamente.');
   const next={...before};
   if(body.maxHp!==undefined){next.maxHp=integer(body.maxHp,'maxHp',1,9999);next.currentHp=before.currentHp===null?next.maxHp:Math.min(before.currentHp,next.maxHp);}
   if(body.currentHp!==undefined){if(next.maxHp===null)fail(400,'VALIDATION_ERROR','Configure a vida total antes de alterar a vida restante.');next.currentHp=integer(body.currentHp,'currentHp',-9999,next.maxHp);}
+  if(body.hpDelta!==undefined){if(body.currentHp!==undefined)fail(400,'VALIDATION_ERROR','Informe currentHp ou hpDelta, não ambos.');if(next.maxHp===null)fail(400,'VALIDATION_ERROR','Configure a vida total antes de alterar a vida restante.');const delta=integer(body.hpDelta,'hpDelta',-19998,19998);next.currentHp=Math.max(-9999,Math.min(next.maxHp,next.currentHp+delta));}
+  if(body.damage!==undefined){if(['currentHp','hpDelta','temporaryHp','maxHp'].some(k=>body[k]!==undefined))fail(400,'VALIDATION_ERROR','Informe apenas o dano para alterar os pontos de vida.');if(next.maxHp===null)fail(400,'VALIDATION_ERROR','Configure a vida total antes de aplicar dano.');const damage=integer(body.damage,'damage',1,9999),remaining=Math.max(0,damage-next.temporaryHp);next.temporaryHp=Math.max(0,next.temporaryHp-damage);next.currentHp=Math.max(-9999,next.currentHp-remaining);}
   if(body.temporaryHp!==undefined)next.temporaryHp=integer(body.temporaryHp,'temporaryHp',0,9999);
   for(const k of ['shield','inspiration'])if(body[k]!==undefined){if(typeof body[k]!=='boolean')fail(400,'VALIDATION_ERROR',k+' deve ser booleano.');next[k]=body[k];}
   for(const k of ['deathSuccesses','deathFailures'])if(body[k]!==undefined){if(next.currentHp===null||next.currentHp>0)fail(400,'VALIDATION_ERROR','Marque salvaguardas contra a morte somente com vida em zero ou menos.');next[k]=integer(body[k],k,0,3);}
@@ -44,11 +46,14 @@ export function sheetService({get,all,run,fail,object,integer,normalize}){
   const choices=row?JSON.parse(row.choices_json):{};
   const speed=species?(species.name==='Elfo'&&choices.variant==='Elfo Silvestre'?10.5:species.rules.speed):null;
   const darkvision=species?(species.name==='Elfo'&&choices.variant==='Drow'?36:species.rules.darkvision):null;
-  return {combat:await combat(c),character:c,revision:row?.revision??0,abilities:derived,skills:derivedSkills,savingThrows,species,choices,notes:row?.notes??'',speed,darkvision,initiative:derived.find(a=>a.id==='dex').modifier,passivePerception:derivedSkills.find(s=>s.id==='perception').bonus===null?null:10+derivedSkills.find(s=>s.id==='perception').bonus};
+  const combatState=await combat(c),baseArmorClass=row?.armor_class_base??null,shieldMagicBonus=row?.shield_magic_bonus??0;
+  return {baseArmorClass,shieldMagicBonus,shieldArmorBonus:2+shieldMagicBonus,armorClass:baseArmorClass===null?null:baseArmorClass+(combatState.shield?2+shieldMagicBonus:0),combat:combatState,character:c,revision:row?.revision??0,abilities:derived,skills:derivedSkills,savingThrows,species,choices,notes:row?.notes??'',speed,darkvision,initiative:derived.find(a=>a.id==='dex').modifier,passivePerception:derivedSkills.find(s=>s.id==='perception').bonus===null?null:10+derivedSkills.find(s=>s.id==='perception').bonus};
  }
  async function save(c,body){
-  object(body,['revision','abilities','skills','savingThrows','speciesId','choices','notes','maxHp']);integer(body.revision,'revision',0,2147483647);
+  object(body,['revision','abilities','skills','savingThrows','speciesId','choices','notes','maxHp','baseArmorClass','shieldMagicBonus']);integer(body.revision,'revision',0,2147483647);
   object(body.abilities,abilities.map(a=>a.id));object(body.skills,skills.map(s=>s.id));object(body.choices,['size','variant','castingAbility']);
+  const baseArmorClass=body.baseArmorClass===undefined?undefined:body.baseArmorClass===null?null:integer(body.baseArmorClass,'baseArmorClass',1,99);
+  const shieldMagicBonus=body.shieldMagicBonus===undefined?undefined:integer(body.shieldMagicBonus,'shieldMagicBonus',0,99);
   const scores={};for(const a of abilities){const n=body.abilities[a.id]??null;scores[a.id]=n===null?null:integer(n,a.name,1,30);}
   if(c.spellcastingAbility&&scores[c.spellcastingAbility]===null)fail(400,'VALIDATION_ERROR','Informe o atributo de conjuração já configurado no Grimório.');
   const ranks={};for(const s of skills)ranks[s.id]=integer(body.skills[s.id]??0,s.name,0,2);
@@ -62,6 +67,8 @@ export function sheetService({get,all,run,fail,object,integer,normalize}){
   if(typeof body.notes!=='string'||body.notes.length>10000)fail(400,'VALIDATION_ERROR','Anotações devem ter até 10000 caracteres.');
   const previous=await get('SELECT revision FROM character_sheets WHERE character_id=?',c.id);if((previous?.revision??0)!==body.revision)fail(409,'SHEET_CHANGED','A ficha foi alterada em outra aba. Recarregue antes de salvar.');
   await run('INSERT INTO character_sheets(character_id,abilities_json,skills_json,saves_json,species_id,choices_json,notes,revision) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(character_id) DO UPDATE SET abilities_json=excluded.abilities_json,skills_json=excluded.skills_json,saves_json=excluded.saves_json,species_id=excluded.species_id,choices_json=excluded.choices_json,notes=excluded.notes,revision=excluded.revision',c.id,JSON.stringify(scores),JSON.stringify(ranks),JSON.stringify(body.savingThrows),speciesId,JSON.stringify(choices),body.notes,body.revision+1);
+  if(baseArmorClass!==undefined)await run('UPDATE character_sheets SET armor_class_base=? WHERE character_id=?',baseArmorClass,c.id);
+  if(shieldMagicBonus!==undefined)await run('UPDATE character_sheets SET shield_magic_bonus=? WHERE character_id=?',shieldMagicBonus,c.id);
   if(c.spellcastingAbility)await run('UPDATE characters SET spellcasting_score=? WHERE id=?',scores[c.spellcastingAbility],c.id);
   if(body.maxHp!==undefined&&body.maxHp!==(await combat(c)).maxHp)await updateCombat(c,{revision:(await combat(c)).revision,maxHp:body.maxHp});
  }

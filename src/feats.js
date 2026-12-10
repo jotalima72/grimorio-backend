@@ -96,7 +96,10 @@ export function featService({get,all,run,fail,integer,object}){
  }
  async function list(c){
   const entries=await rows([c.id]),spellGrants=await grants(c);
-  return entries.map(r=>({...r,active:c.level>=Math.max(r.acquiredLevel,r.minLevel),missingSpellChoices:r.rules.magic?.type==='ritual'?Math.max(0,c.proficiencyBonus-r.choices.spellIds.length):0,spells:spellGrants.filter(g=>g.characterFeatId===r.id),abilityBonusApplied:(c.featBonuses||[]).filter(b=>b.entryId===r.id&&b.ability===c.spellcastingAbility)}));
+  const featIds=[...new Set(entries.map(e=>e.featId))],spellIds=[...new Set(spellGrants.map(g=>g.spellId))];
+  const details=featIds.length?await all(`SELECT f.id AS featId,f.description,f.prerequisites,f.source_page AS sourcePage,src.name AS source FROM feats f JOIN sources src ON src.id=f.source_id WHERE f.id IN (${featIds.map(()=>'?').join(',')})`,...featIds):[];
+  const descriptions=spellIds.length?await all(`SELECT id,description_text AS description FROM spells WHERE id IN (${spellIds.map(()=>'?').join(',')})`,...spellIds):[];
+  return entries.map(r=>({...r,...details.find(f=>f.featId===r.featId),active:c.level>=Math.max(r.acquiredLevel,r.minLevel),missingSpellChoices:r.rules.magic?.type==='ritual'?Math.max(0,c.proficiencyBonus-r.choices.spellIds.length):0,spells:spellGrants.filter(g=>g.characterFeatId===r.id).map(g=>({...g,spellDescription:descriptions.find(s=>s.id===g.spellId)?.description??''})),abilityBonusApplied:(c.featBonuses||[]).filter(b=>b.entryId===r.id&&b.ability===c.spellcastingAbility)}));
  }
  return {record,view,select,rows,bonuses,options,save,grants,spendFree,list};
 }

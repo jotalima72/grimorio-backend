@@ -276,7 +276,7 @@ test('inicialização e reabertura não duplicam catálogo; sessões sobrevivem'
     assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM class_spells').get()).n,1068);
     assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM users').get()).n,1);
     assert.equal(db.prepare('SELECT used FROM character_spell_slots WHERE character_id=1 AND level=1').get().used,2);
-    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').get()).n,1);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,12);db.close();
+    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').get()).n,1);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,13);db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -287,7 +287,7 @@ test('migração do catálogo existente da versão 1 preserva os dados',async()=
     db.exec(readFileSync(new URL('../database/001-catalog.sql',import.meta.url),'utf8'));
     db.exec(readFileSync(new URL('../database/seed.sql',import.meta.url),'utf8'));
     const original=(await db.prepare('SELECT description_text FROM spells WHERE id=2').get()).description_text;db.close();
-    db=openDatabase(path);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,12);
+    db=openDatabase(path);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,13);
     assert.equal((await db.prepare('SELECT description_text FROM spells WHERE id=2').get()).description_text,original);assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM users').get()).n,0);db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
@@ -461,6 +461,11 @@ test('75 talentos: catálogo, bônus sem duplicação, magias, limites de usos, 
  const initBody={featId:6,castingAbility:'int',classId:5,spellIds:[...cantrips,spell.id]};
  assert.equal((await add({...initBody,spellIds:[...cantrips,999999]})).status,400);
  const initiate=await add(initBody);assert.equal(initiate.status,201);const entryId=initiate.data.id;
+ const featRecord=(await request('/api/feats/6',{token})).data;
+ const ownedResponse=await request(base+'/feats',{token});assert.equal(ownedResponse.status,200,JSON.stringify(ownedResponse));const ownedDescription=ownedResponse.data.find(f=>f.id===entryId);
+ assert.equal(ownedDescription.description,featRecord.description);assert.equal(ownedDescription.source,featRecord.source);assert.equal(ownedDescription.sourcePage,featRecord.sourcePage);
+ assert.ok(ownedDescription.description.length>100);
+ for(const grant of ownedDescription.spells){const spellRecord=(await request('/api/spells/'+grant.spellId,{token})).data;assert.equal(grant.spellDescription,spellRecord.description);assert.ok(grant.spellDescription.length>0);}
  let prepared=(await request(base+'/prepared-spells',{token})).data;assert.equal(prepared.length,3);assert.ok(prepared.every(s=>s.featGrant&&s.alwaysPrepared));assert.equal(prepared.find(s=>s.id===spell.id).featGrants[0].freeRemaining,1);
  assert.equal((await request(base+`/prepared-spells/${spell.id}`,{method:'DELETE',token})).error.code,'FEAT_ALWAYS_PREPARED');
  const filtered=await request(`/api/spells?classId=2&characterId=${c.id}&name=Escudo%20Arcano`,{token});assert.equal(filtered.data[0].featGrant,true);assert.equal(filtered.data[0].isPrepared,true);
@@ -562,4 +567,44 @@ test('características de espécie: dez espécies, linhagem, nível, magias e is
  result=await choose(species.find(s=>s.name==='Draconato'),'Ouro');assert.ok(result.features.some(f=>f.name==='Voo Dracônico'&&f.unlocked));
  result=await choose(gnomo,'Gnomo do Bosque');assert.ok(result.features.some(f=>f.name==='Gnomo do Bosque'&&f.spells.some(s=>s.name==='Falar com Animais')));assert.ok(!result.features.some(f=>f.name==='Gnomo das Rochas'));
  assert.equal((await request('/api/characters',{token:b.token})).data.length,0);
+});
+
+test('vida em lote: hpDelta atômico, limites, revisão e rejeição de campos conflitantes',async t=>{
+ const f=await fixture();t.after(f.close);const {request,register}=f;const {token}=await register('vida-lote');const c=(await request('/api/characters',{method:'POST',token,body:{name:'Fila',classId:2,level:5}})).data,path=`/api/characters/${c.id}/combat`;
+ assert.equal((await request(path,{method:'PATCH',token,body:{revision:0,hpDelta:-1}})).status,400);
+ assert.equal((await request(path,{method:'PATCH',token,body:{revision:0,maxHp:40,currentHp:20}})).status,200);
+ const step=await request(path,{method:'PATCH',token,body:{revision:1,hpDelta:-6}});assert.equal(step.status,200);assert.equal(step.data.currentHp,14);assert.equal((await request(path,{method:'PATCH',token,body:{revision:1,hpDelta:-6}})).status,409);
+ for(const body of [{hpDelta:0.5},{hpDelta:20000},{hpDelta:1,currentHp:20}])assert.equal((await request(path,{method:'PATCH',token,body:{revision:2,...body}})).status,400);
+ assert.equal((await request(path,{method:'PATCH',token,body:{revision:2,hpDelta:-14}})).data.currentHp,0);
+ await request(path,{method:'PATCH',token,body:{revision:3,deathSuccesses:1}});const heal=await request(path,{method:'PATCH',token,body:{revision:4,hpDelta:5}});assert.equal(heal.data.currentHp,5);assert.equal(heal.data.deathSuccesses,0);
+ assert.equal((await request(path,{method:'PATCH',token,body:{revision:5,hpDelta:100}})).data.currentHp,40);assert.equal((await request(path,{method:'PATCH',token,body:{revision:6,hpDelta:-19998}})).data.currentHp,-9999);
+});
+
+test('CA manual: escudo comum, mágico, validação e preservação',async t=>{
+ const f=await fixture();t.after(f.close);const {request,register}=f;const {token}=await register('armadura');
+ const c=(await request('/api/characters',{method:'POST',token,body:{name:'Defesa',classId:2,level:5}})).data,base=`/api/characters/${c.id}`;
+ const read=async()=>(await request(base+'/sheet',{token})).data;
+ assert.equal((await read()).armorClass,null);
+ async function save(fields){const s=await read();return request(base+'/sheet',{method:'PUT',token,body:{revision:s.revision,abilities:{},skills:{},savingThrows:[],speciesId:null,choices:{},notes:'',...fields}});}
+ async function shield(value){const s=await read();assert.equal((await request(base+'/combat',{method:'PATCH',token,body:{revision:s.combat.revision,shield:value}})).status,200);}
+ assert.equal((await save({baseArmorClass:16,shieldMagicBonus:1})).data.armorClass,16);
+ await shield(true);assert.equal((await read()).armorClass,19);
+ await shield(false);assert.equal((await read()).armorClass,16);
+ await save({shieldMagicBonus:0});await shield(true);assert.equal((await read()).armorClass,18);
+ assert.equal((await save({shieldMagicBonus:2})).data.armorClass,20);
+ assert.equal((await save({})).data.armorClass,20);
+ for(const fields of [{baseArmorClass:0},{baseArmorClass:100},{baseArmorClass:1.5},{shieldMagicBonus:-1},{shieldMagicBonus:100},{shieldMagicBonus:0.5}]){const s=await read();assert.equal((await save(fields)).status,400);assert.equal((await read()).revision,s.revision);}
+ assert.equal((await save({baseArmorClass:null})).data.armorClass,null);
+ assert.equal((await read()).shieldMagicBonus,2);
+});
+
+test('dano no modal: temporários primeiro, restante nos PV e sem repetição',async t=>{
+ const f=await fixture();t.after(f.close);const {request,register}=f;const {token}=await register('dano-modal');const c=(await request('/api/characters',{method:'POST',token,body:{name:'Alvo',classId:2,level:5}})).data,path=`/api/characters/${c.id}/combat`;
+ assert.equal((await request(path,{method:'PATCH',token,body:{revision:0,damage:5}})).status,400);
+ await request(path,{method:'PATCH',token,body:{revision:0,maxHp:40,currentHp:20,temporaryHp:5}});
+ const hit=await request(path,{method:'PATCH',token,body:{revision:1,damage:8}});assert.equal(hit.status,200);assert.equal(hit.data.currentHp,17);assert.equal(hit.data.temporaryHp,0);assert.equal((await request(path,{method:'PATCH',token,body:{revision:1,damage:8}})).status,409);
+ await request(path,{method:'PATCH',token,body:{revision:2,temporaryHp:10}});const absorbed=await request(path,{method:'PATCH',token,body:{revision:3,damage:4}});assert.equal(absorbed.data.currentHp,17);assert.equal(absorbed.data.temporaryHp,6);
+ const zero=await request(path,{method:'PATCH',token,body:{revision:4,damage:23}});assert.equal(zero.data.currentHp,0);assert.equal(zero.data.temporaryHp,0);
+ for(const body of [{damage:0},{damage:-1},{damage:1.5},{damage:10000},{damage:1,currentHp:5},{damage:1,hpDelta:-1},{damage:1,temporaryHp:0}])assert.equal((await request(path,{method:'PATCH',token,body:{revision:5,...body}})).status,400);
+ assert.equal((await request(path,{method:'PATCH',token,body:{revision:5,damage:9999}})).data.currentHp,-9999);
 });

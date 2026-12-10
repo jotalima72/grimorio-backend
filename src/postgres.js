@@ -31,7 +31,7 @@ export async function migratePostgres(client) {
     const rows = await tx.unsafe(
       "SELECT version,checksum FROM schema_migrations ORDER BY version",
     );
-    if (rows.some((row) => row.version > 11))
+    if (rows.some((row) => row.version > 12))
       throw new Error(
         "Banco PostgreSQL possui versão mais recente que esta API.",
       );
@@ -153,6 +153,11 @@ export async function migratePostgres(client) {
     const speciesApplied=rows.find(row=>row.version===11);
     if(speciesApplied){if(speciesApplied.checksum!==speciesChecksum)throw new Error('A migração de características de espécie foi alterada.');}
     else{await tx.unsafe(species);await tx.unsafe('INSERT INTO schema_migrations(version,checksum) VALUES(11,$1)',[speciesChecksum]);}
+    const armor=read('postgres/012-armor-class.sql');
+    const armorChecksum=createHash('sha256').update(armor).digest('hex');
+    const armorApplied=rows.find(row=>row.version===12);
+    if(armorApplied){if(armorApplied.checksum!==armorChecksum)throw new Error('A migração de CA foi alterada.');}
+    else{await tx.unsafe(armor);await tx.unsafe('INSERT INTO schema_migrations(version,checksum) VALUES(12,$1)',[armorChecksum]);}
   });
 }
 
