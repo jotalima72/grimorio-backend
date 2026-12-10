@@ -1,3 +1,4 @@
+import {passwordResetService} from './password-reset.js';
 import {powerSelectionService} from './power-selections.js';
 import {featureChoiceService} from './feature-choices.js';
 import {sheetService} from './character-sheet.js';
@@ -68,6 +69,8 @@ export function createApp({
   corsOrigins = ["http://localhost:5173", "http://127.0.0.1:5173"],
   sessionTtlHours = 168,
   authLimit = 30,
+  passwordReset = null,
+  passwordResetLimit = 10,
   logger = console,
   rollD4=()=>randomInt(1,5),
   cookieSecure = process.env.NODE_ENV === "production",
@@ -76,6 +79,7 @@ export function createApp({
     throw new Error("SESSION_TTL_HOURS inválido.");
   db = adaptDatabase(db);
   const transaction = (_db, fn) => db.transaction(fn);
+  const resetPasswords=passwordResetService({db,get:(sql,...args)=>db.get(sql,...args),run:(sql,...args)=>db.run(sql,...args),fail,logger,config:passwordReset});
   const routes = [],
     buckets = new Map();
   const get = (sql, ...args) => db.get(sql, ...args);
@@ -342,6 +346,8 @@ export function createApp({
     },
     true,
   );
+  route('POST','/api/auth/password-reset/request',async({body})=>{object(body,['email']);return {status:202,data:await resetPasswords.request(email(body.email))};},true);
+  route('POST','/api/auth/password-reset/confirm',async({body})=>{object(body,['token','password','passwordConfirmation']);const pass=password(body.password);if(body.passwordConfirmation!==pass)fail(400,'VALIDATION_ERROR','As senhas não coincidem.');return {data:await resetPasswords.confirm(body.token,pass)};},true);
   // Um hash válido também é verificado quando a conta não existe.
   let dummyHash;
   route(
@@ -359,12 +365,7 @@ export function createApp({
       );
       if (!u || !valid)
         fail(401, "INVALID_CREDENTIALS", "Email ou senha inválidos.");
-      return {
-        data: {
-          user: userView(u),
-          ...(await createSession(db, u.id, sessionTtlHours)),
-        },
-      };
+      return transaction(db,async()=>{const current=await run('UPDATE users SET password_hash=password_hash WHERE id=? AND password_hash=?',u.id,u.password_hash);if(!current.changes)fail(401,'INVALID_CREDENTIALS','Email ou senha inválidos.');return {data:{user:userView(u),...(await createSession(db,u.id,sessionTtlHours))}};});
     },
     true,
   );
@@ -1430,13 +1431,15 @@ export function createApp({
       }
       if (
         url.pathname === "/api/auth/login" ||
-        url.pathname === "/api/auth/register"
+        url.pathname === "/api/auth/register" ||
+        url.pathname.startsWith("/api/auth/password-reset/")
       ) {
         const now = Date.now();
         for (const [k, v] of buckets) if (v.until <= now) buckets.delete(k);
-        const key = req.socket.remoteAddress ?? "local";
+        const resetPath=url.pathname.startsWith("/api/auth/password-reset/");
+        const key=(resetPath?url.pathname+':':'')+(req.socket.remoteAddress??'local');
         const bucket = buckets.get(key) ?? { n: 0, until: now + 900000 };
-        if (bucket.n >= authLimit) {
+        if (bucket.n >= (resetPath?passwordResetLimit:authLimit)) {
           res.setHeader(
             "Retry-After",
             String(Math.ceil((bucket.until - now) / 1000)),
@@ -1502,7 +1505,7 @@ export function createApp({
           "Set-Cookie",
           sessionCookie(authToken, user.sessionExpiresAt, cookieSecure),
         );
-      } else if (url.pathname === "/api/auth/logout")
+      } else if (url.pathname === "/api/auth/logout" || url.pathname === "/api/auth/password-reset/confirm")
         res.setHeader("Set-Cookie", sessionCookie(null, null, cookieSecure));
       const { status = 200, ...payload } = result;
       send(status, payload);
@@ -1545,6 +1548,7 @@ export function createApp({
       });
     }
   });
+  server.waitForPasswordResetEmails=resetPasswords.drain;
   server.requestTimeout = 30000;
   server.headersTimeout = 15000;
   return server;

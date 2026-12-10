@@ -276,7 +276,7 @@ test('inicialização e reabertura não duplicam catálogo; sessões sobrevivem'
     assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM class_spells').get()).n,1068);
     assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM users').get()).n,1);
     assert.equal(db.prepare('SELECT used FROM character_spell_slots WHERE character_id=1 AND level=1').get().used,2);
-    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').get()).n,1);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,15);db.close();
+    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').get()).n,1);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,16);db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -287,7 +287,7 @@ test('migração do catálogo existente da versão 1 preserva os dados',async()=
     db.exec(readFileSync(new URL('../database/001-catalog.sql',import.meta.url),'utf8'));
     db.exec(readFileSync(new URL('../database/seed.sql',import.meta.url),'utf8'));
     const original=(await db.prepare('SELECT description_text FROM spells WHERE id=2').get()).description_text;db.close();
-    db=openDatabase(path);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,15);
+    db=openDatabase(path);assert.equal((await db.prepare('PRAGMA user_version').get()).user_version,16);
     assert.equal((await db.prepare('SELECT description_text FROM spells WHERE id=2').get()).description_text,original);assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM users').get()).n,0);db.close();
   }finally{rmSync(dir,{recursive:true,force:true});}
 });

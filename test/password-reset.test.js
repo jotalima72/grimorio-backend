@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {inProcessApi} from './helpers/in-process-api.js';
+import {postgresFixture} from './postgres-fixture.js';
+import {tokenHash} from '../src/auth.js';
+import {passwordResetMail} from '../src/password-reset-mail.js';
+for(const dialect of ['sqlite','postgres'])test(`${dialect}: recuperação privada, uso único, expiração e revogação`,async t=>{
+ const outbox=[];let now=Date.now();const db=dialect==='postgres'?(await postgresFixture()).adapter:undefined;
+ const api=inProcessApi(t,db,{passwordReset:{resetUrl:'https://app.example/redefinir-senha',now:()=>now,send:async mail=>outbox.push(mail)}});
+ const owner=await api.register('owner'),other=await api.register('other');
+ const ask=email=>api.request('/api/auth/password-reset/request','POST',{email},null);
+ const confirm=(token,password='NovaSenha456',passwordConfirmation=password)=>api.request('/api/auth/password-reset/confirm','POST',{token,password,passwordConfirmation},null);
+ const known=await ask('owner@example.test'),unknown=await ask('absent@example.test');assert.equal(known.status,202);assert.deepEqual(known,unknown);await api.server.waitForPasswordResetEmails();assert.equal(outbox.length,1);
+ const token=new URLSearchParams(new URL(outbox[0].link).hash.slice(1)).get('token');
+ const stored=await api.db.prepare('SELECT token_hash FROM password_reset_tokens').get();assert.equal(stored.token_hash,tokenHash(token));assert.notEqual(stored.token_hash,token);
+ assert.equal((await confirm(token,'weak')).status,400);assert.equal((await confirm(token,'NovaSenha456','OutraSenha456')).status,400);
+ assert.equal((await confirm(token)).status,200);assert.equal((await confirm(token)).status,400);
+ assert.equal((await api.request('/api/auth/me','GET',undefined,owner.token)).status,401);assert.equal((await api.request('/api/auth/me','GET',undefined,other.token)).status,200);
+ assert.equal((await api.request('/api/auth/login','POST',{email:'owner@example.test',password:'UmaSenha123'},null)).status,401);
+ assert.equal((await api.request('/api/auth/login','POST',{email:'owner@example.test',password:'NovaSenha456'},null)).status,200);
+ now+=61000;await ask('owner@example.test');await api.server.waitForPasswordResetEmails();const expired=new URLSearchParams(new URL(outbox.at(-1).link).hash.slice(1)).get('token');now+=1800001;assert.equal((await confirm(expired)).status,400);
+ await ask('owner@example.test');await api.server.waitForPasswordResetEmails();const final=new URLSearchParams(new URL(outbox.at(-1).link).hash.slice(1)).get('token');const results=await Promise.all([confirm(final),confirm(final)]);assert.deepEqual(results.map(r=>r.status).sort(),[200,400]);
+});
+test('limites e falha SMTP não expõem conta, token ou detalhes do provedor',async t=>{
+ const warnings=[];const api=inProcessApi(t,undefined,{passwordResetLimit:2,passwordReset:{resetUrl:'https://app.example/redefinir-senha',send:async()=>{throw Error('SMTP SECRET');}},logger:{warn:message=>warnings.push(message)}});await api.register('mail');
+ const ask=()=>api.request('/api/auth/password-reset/request','POST',{email:'mail@example.test'},null);
+ assert.equal((await ask()).status,202);await api.server.waitForPasswordResetEmails();assert.equal((await api.db.prepare('SELECT COUNT(*) AS n FROM password_reset_tokens').get()).n,0);assert.ok(warnings.some(w=>w.includes('password_reset_delivery_failed')));assert.ok(!JSON.stringify(warnings).includes('SECRET'));assert.equal((await ask()).status,202);assert.equal((await ask()).status,429);
+});
+test('SMTP opcional e configuração parcial rejeitada',()=>{assert.equal(passwordResetMail({}),null);assert.throws(()=>passwordResetMail({SMTP_HOST:'smtp.example'}));});
+test('SMTP exige TLS e envia link sem anexos ou logs de credenciais',async()=>{let options,message;const mail=passwordResetMail({SMTP_HOST:'smtp.example',SMTP_PORT:'2525',SMTP_USER:'user',SMTP_PASSWORD:'secret',SMTP_FROM:'sender@example.test',PASSWORD_RESET_URL:'https://app.example/redefinir-senha'},o=>{options=o;return {sendMail:async m=>{message=m;return {accepted:[m.to]};}};});assert.equal(options.requireTLS,true);assert.equal(options.secure,false);assert.equal(options.debug,false);await mail.send({to:'owner@example.test',link:'https://app.example/redefinir-senha#token=opaque',minutes:30});assert.match(message.text,/30 minutos/);assert.match(message.text,/#token=opaque/);assert.equal(message.from.address,'sender@example.test');assert.throws(()=>passwordResetMail({SMTP_HOST:'smtp.example',SMTP_PORT:'2525',SMTP_USER:'user',SMTP_PASSWORD:'secret',SMTP_FROM:'sender@example.test',PASSWORD_RESET_URL:'http://external.example/redefinir-senha'}));});

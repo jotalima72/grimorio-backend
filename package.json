@@ -17,6 +17,7 @@
     "check": "node --check src/app.js && node --check src/server.js"
   },
   "dependencies": {
+    "nodemailer": "^10.6.6",
     "postgres": "^3.4.9"
   },
   "devDependencies": {

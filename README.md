@@ -368,3 +368,13 @@ PUT da ficha aceita `powerSelections: [{kind,itemId,revision,values}]` (até 150
 `power-choice-options.json` conserva opções das fontes: 28 invocações, 10 metamagias, 38 tipos de armas, ferramentas, instrumentos e idiomas. As regras e progressões ficam em `power-choice-rules.js`. Além dos seletores, escolhas abertas (formas animais de outras fontes, diagramas dependentes do Livro do Mestre, aparência e vínculos) usam texto/listas com referência ao poder, sem inventar catálogos ou automatizar decisões de combate. Preferências de uso são identificadas como lembretes: não fixam alvos, não gastam recursos e não alteram as condições do texto.
 
 Perícias e Especializações configuradas são derivadas sobre as proficiências manuais; GET da ficha retorna `rank` efetivo, `baseRank` manual e `choiceRank` concedido pelos poderes. Remover a origem desfaz apenas seu benefício. A edição preserva os valores manuais. Truques concedidos por escolhas tipadas são incluídos no Grimório; outras escolhas de magia e condições de uso ficam disponíveis para consulta junto ao poder. A contagem da busca continua em lote: personagens sem seleções não fazem consultas extras de elegibilidade por magia.
+
+### Recuperação de senha por SMTP
+
+Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` (remetente verificado) e `PASSWORD_RESET_URL` com a URL HTTPS completa do frontend terminada em `/redefinir-senha`. Sem essas variáveis, a recuperação fica indisponível; configuração parcial impede a inicialização. Não coloque credenciais SMTP no frontend ou no Git.
+
+`SMTP_SECURE=true` usa TLS desde a conexão (normalmente porta 465); `false` exige STARTTLS. O Render gratuito bloqueia as portas SMTP 25, 465 e 587: escolha um provedor que aceite uma porta alternativa, por exemplo 2525, e confirme a conectividade. [Limitações oficiais do Render](https://render.com/docs/free#other-limitations).
+
+O usuário acessa “Esqueci minha senha” no login. A API sempre responde de forma genérica para e-mails cadastrados ou desconhecidos. O link expira em 30 minutos, tem uso único e seu token é armazenado somente como hash. A troca encerra todas as sessões da conta e invalida os demais links. Solicitações têm limite por IP e por conta. Falhas de envio registram um aviso sem endereço, token ou detalhes SMTP. A entrega é assíncrona: resposta aceita não comprova recebimento do e-mail.
+
+A migração SQLite 016 / PostgreSQL 015 cria apenas a tabela de tokens e seus índices; é aplicada automaticamente na inicialização. Após configurar o provedor em produção, valide o recebimento em uma conta de teste, incluindo a pasta de spam.

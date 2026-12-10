@@ -13,7 +13,7 @@ export function openDatabase(path = resolve(root, "data/magias.sqlite")) {
   try {
     db.exec("PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;");
     const version = db.prepare("PRAGMA user_version").get().user_version;
-    if (version > 15)
+    if (version > 16)
       throw new Error("Banco possui versão mais recente que esta API.");
     if (version === 0) {
       if (
@@ -62,6 +62,7 @@ export function openDatabase(path = resolve(root, "data/magias.sqlite")) {
     if (db.prepare("PRAGMA user_version").get().user_version === 12) db.exec(read("013-armor-class.sql"));
     if (db.prepare("PRAGMA user_version").get().user_version === 13) db.exec(read("014-feature-choices.sql"));
     if (db.prepare("PRAGMA user_version").get().user_version === 14) db.exec(read("015-power-selections.sql"));
+    if (db.prepare("PRAGMA user_version").get().user_version === 15) db.exec(read("016-password-reset.sql"));
     if (path !== ":memory:") db.exec("PRAGMA journal_mode=WAL;");
     return db;
   } catch (error) {

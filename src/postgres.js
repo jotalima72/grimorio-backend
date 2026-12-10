@@ -31,7 +31,7 @@ export async function migratePostgres(client) {
     const rows = await tx.unsafe(
       "SELECT version,checksum FROM schema_migrations ORDER BY version",
     );
-    if (rows.some((row) => row.version > 14))
+    if (rows.some((row) => row.version > 15))
       throw new Error(
         "Banco PostgreSQL possui versão mais recente que esta API.",
       );
@@ -168,6 +168,11 @@ export async function migratePostgres(client) {
     const selectionsApplied=rows.find(row=>row.version===14);
     if(selectionsApplied){if(selectionsApplied.checksum!==selectionsChecksum)throw new Error('A migração de seleções dos poderes foi alterada.');}
     else{await tx.unsafe(selections);await tx.unsafe('INSERT INTO schema_migrations(version,checksum) VALUES(14,$1)',[selectionsChecksum]);}
+    const resets=read('postgres/015-password-reset.sql');
+    const resetsChecksum=createHash('sha256').update(resets).digest('hex');
+    const resetsApplied=rows.find(row=>row.version===15);
+    if(resetsApplied){if(resetsApplied.checksum!==resetsChecksum)throw new Error('A migração de recuperação de senha foi alterada.');}
+    else{await tx.unsafe(resets);await tx.unsafe('INSERT INTO schema_migrations(version,checksum) VALUES(15,$1)',[resetsChecksum]);}
 
   });
 }
