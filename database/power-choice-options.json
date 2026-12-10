@@ -1,0 +1,715 @@
+{
+  "source": "5.5-Livro do Jogador.pdf",
+  "metamagic": [
+    {
+      "id": "magia-acelerada",
+      "name": "Magia Acelerada",
+      "description": "Custo: 2 Pontos de Feitiçaria Ao conjurar uma magia que tenha um tempo de conjuração de uma ação, você pode gastar 2 Pontos de Feitiçaria para alterar o tempo de conjuração para uma Ação Bônus para esta conjuração. Você não pode modificar uma magia deste modo se já conjurou uma magia de 1º círculo ou superior no turno atual, nem pode conjurar uma magia de 1º círculo ou superior neste turno após modificar uma magia deste modo."
+    },
+    {
+      "id": "magia-agravada",
+      "name": "Magia Agravada",
+      "description": "Custo: 2 Pontos de Feitiçaria Ao conjurar uma magia que força uma criatura a realizar uma salvaguarda, você pode gastar 2 Pontos de Feitiçaria para conceder a um alvo da magia Desvantagem em salvaguardas contra a magia."
+    },
+    {
+      "id": "magia-buscadora",
+      "name": "Magia Buscadora",
+      "description": "Custo: 1 Ponto de Feitiçaria Ao realizar uma jogada de ataque com uma magia e errar, você pode gastar 1 Ponto de Feitiçaria para jogar novamente o d20 e deve usar o novo resultado.\nVocê pode usar Magia Buscadora mesmo que já tenha usado uma opção diferente de Metamagia durante a conjuração da magia."
+    },
+    {
+      "id": "magia-cautelosa",
+      "name": "Magia Cautelosa",
+      "description": "Custo: 1 Ponto de Feitiçaria Ao conjurar uma magia que força outras criaturas a realizar uma salvaguarda, você pode proteger algumas dessas criaturas da força total da magia. Para isso, gaste 1 Ponto de Feitiçaria e escolha um número dessas criaturas igual até seu modificador de Carisma (mínimo de uma criatura). Uma criatura escolhida é automaticamente bem-sucedida na salvaguarda contra a magia, e não sofre dano se normalmente sofreria metade do dano em caso de sucesso."
+    },
+    {
+      "id": "magia-distante",
+      "name": "Magia Distante",
+      "description": "Custo: 1 Ponto de Feitiçaria Ao conjurar uma magia que tenha um alcance de pelo menos 1,5 metro, você pode gastar 1 Ponto de Feitiçaria para dobrar o alcance da magia. Ou quando você conjura uma magia que tem um alcance de Toque, você pode gastar 1 Ponto de Feitiçaria para que o alcance da magia seja 9 metros."
+    },
+    {
+      "id": "magia-duplicada",
+      "name": "Magia Duplicada",
+      "description": "Custo: 1 Ponto de Feitiçaria Ao conjurar uma magia, como Enfeitiçar Pessoa, que pode ser conjurada com um espaço de magia de círculo superior para atingir uma criatura adicional, você pode gastar 1 Ponto de Feitiçaria para aumentar o círculo efetivo da magia em 1."
+    },
+    {
+      "id": "magia-persistente",
+      "name": "Magia Persistente",
+      "description": "Custo: 1 Ponto de Feitiçaria Ao conjurar uma magia que tenha uma duração de 1 minuto ou mais, você pode gastar 1 Ponto de Feitiçaria para dobrar sua duração para até o máximo de 24 horas.\nSe a magia afetada exigir Concentração, você tem Vantagem em qualquer salvaguarda que realizar para manter essa Concentração."
+    },
+    {
+      "id": "magia-potencializada",
+      "name": "Magia Potencializada",
+      "description": "Custo: 1 Ponto de Feitiçaria Ao jogar dano para uma magia, você pode gastar 1 Ponto de Feitiçaria para jogar novamente um número de dados de dano igual a até seu modificador de Carisma (mínimo de um), e deve usar os novos resultados.\nVocê pode usar Magia Potencializada mesmo que já tenha usado uma opção diferente de Metamagia durante a conjuração da magia."
+    },
+    {
+      "id": "magia-sutil",
+      "name": "Magia Sutil",
+      "description": "Custo: 1 Ponto de Feitiçaria Ao conjurar uma magia, você pode gastar 1 Ponto de Feitiçaria para conjurá-la sem quaisquer componentes Verbais, Somáticos ou Materiais, exceto componentes Materiais consumidos pela magia ou que têm um custo detalhado na magia."
+    },
+    {
+      "id": "magia-transmutada",
+      "name": "Magia Transmutada",
+      "description": "Custo: 1 Ponto de Feitiçaria Ao conjurar uma magia que cause um tipo de dano da lista a seguir, você pode gastar 1 Ponto de Feitiçaria para alterar esse tipo de dano para um dos outros tipos listados: Ácido, Elétrico, Gélido, Ígneo, Trovejante, Venenoso."
+    }
+  ],
+  "invocations": [
+    {
+      "id": "armadura-de-sombras",
+      "name": "Armadura de Sombras",
+      "description": "Você pode conjurar Armadura Arcana em si sem gastar um espaço de magia.",
+      "minLevel": 1,
+      "repeat": false,
+      "requires": []
+    },
+    {
+      "id": "explosao-agonizante",
+      "name": "Explosão Agonizante",
+      "description": "Pré-requisitos: Bruxo Nível 2 ou superior, um Truque de Bruxo que Cause Dano Escolha um dos seus truques conhecidos de Bruxo que cause dano. Você pode adicionar seu modificador de Carisma às jogadas de dano dessa magia.\nRepetível. Você pode adquirir esta invocação mais de uma vez, escolhendo um truque elegível diferente a cada vez.",
+      "minLevel": 2,
+      "repeat": true,
+      "requires": []
+    },
+    {
+      "id": "explosao-repulsiva",
+      "name": "Explosão Repulsiva",
+      "description": "Pré-requisitos: Bruxo Nível 2 ou superior, um Truque de Bruxo que Cause Dano com uma Jogada de Ataque Escolha um dos seus truques conhecidos de Bruxo que exija uma jogada de ataque. Ao atingir uma criatura Grande ou menor com esse truque, você pode empurrá-la até 3 metros para longe de você.\nRepetível. Você pode adquirir esta invocação mais de uma vez, escolhendo um truque elegível diferente a cada vez.",
+      "minLevel": 2,
+      "repeat": true,
+      "requires": []
+    },
+    {
+      "id": "investimento-do-mestre-da-corrente",
+      "name": "Investimento do Mestre da Corrente",
+      "description": "Pré-requisitos: Bruxo Nível 5 ou superior, Pacto da Corrente Ao conjurar Convocar Familiar, você infunde o familiar invocado com uma dose de seu poder místico, concedendo à criatura os seguintes benefícios.\nAéreo ou Aquático. O familiar obtém um Deslocamento de Voo ou um Deslocamento de Natação (à sua escolha) de 12 metros.\nAtaque Rápido. Como uma Ação Bônus, você pode ordenar o familiar a executar a ação Atacar.\nCD para Evitar sua Magia. Se o familiar forçar uma criatura a realizar uma salvaguarda, ela usa a CD para evitar sua magia.\nDano Necrótico ou Radiante. Sempre que o familiar causar dano Contundente, Cortante ou Perfurante, você pode substituir o dano por Necrótico ou Radiante.\nResistência. Quando o familiar sofre dano, você pode executar uma Reação para conceder Resistência contra esse dano.",
+      "minLevel": 5,
+      "repeat": false,
+      "requires": [
+        "pacto-da-corrente"
+      ]
+    },
+    {
+      "id": "lamento-das-sepulturas",
+      "name": "Lamento das Sepulturas",
+      "description": "Pré-requisito: Bruxo Nível 7 ou superior Você pode conjurar Falar com Mortos sem gastar um espaço de magia.",
+      "minLevel": 7,
+      "repeat": false,
+      "requires": []
+    },
+    {
+      "id": "lamina-devoradora",
+      "name": "Lâmina Devoradora",
+      "description": "Pré-requisito: Bruxo Nível 12 ou superior, Lâmina\nSedenta\nO Ataque Extra da sua invocação Lâmina Sedenta concede dois ataques extras em vez de um.",
+      "minLevel": 12,
+      "repeat": false,
+      "requires": [
+        "lamina-sedenta"
+      ]
+    },
+    {
+      "id": "lamina-sedenta",
+      "name": "Lâmina Sedenta",
+      "description": "Pré-requisitos: Bruxo Nível 5 ou superior, Pacto da Lâmina Você adquire a característica Ataque Extra apenas para sua arma de pacto e você pode atacar duas vezes com ela, em vez de uma, quando executar a ação Atacar no seu turno.",
+      "minLevel": 5,
+      "repeat": false,
+      "requires": [
+        "pacto-da-lamina"
+      ]
+    },
+    {
+      "id": "lanca-mistica",
+      "name": "Lança Mística",
+      "description": "Pré-requisitos: Bruxo Nível 2 ou superior, um Truque de Bruxo que Cause Dano Escolha um dos seus truques conhecidos de Bruxo que cause dano e tenha um alcance de 3 metros ou mais.\nAo conjurar essa magia, seu alcance aumenta em um número de metros igual a 9 vezes o seu nível de Bruxo.\nRepetível. Você pode adquirir esta invocação mais de uma vez, escolhendo um truque elegível diferente a cada vez.",
+      "minLevel": 2,
+      "repeat": true,
+      "requires": []
+    },
+    {
+      "id": "licoes-dos-grandes-antigos",
+      "name": "Lições dos Grandes Antigos",
+      "description": "Pré-requisito: Bruxo Nível 2 ou superior Você recebeu conhecimento de uma entidade antiga do multiverso, permitindo que você obtenha um talento de Origem à sua escolha.\nRepetível. Você pode adquirir esta invocação mais de uma vez, escolhendo um talento de Origem diferente cada vez.",
+      "minLevel": 2,
+      "repeat": true,
+      "requires": []
+    },
+    {
+      "id": "mascara-das-muitas-faces",
+      "name": "Máscara das Muitas Faces",
+      "description": "Pré-requisito: Bruxo Nível 2 ou superior Você pode conjurar Disfarçar-se sem gastar um espaço de magia.",
+      "minLevel": 2,
+      "repeat": false,
+      "requires": []
+    },
+    {
+      "id": "mente-mistica",
+      "name": "Mente Mística",
+      "description": "Você tem Vantagem em salvaguardas de Constituição que realiza para manter a Concentração.",
+      "minLevel": 1,
+      "repeat": false,
+      "requires": []
+    },
+    {
+      "id": "mestre-das-infindaveis-formas",
+      "name": "Mestre das Infindáveis Formas",
+      "description": "Pré-requisito: Bruxo Nível 5 ou superior Você pode conjurar Alterar-se sem gastar um espaço de magia.",
+      "minLevel": 5,
+      "repeat": false,
+      "requires": []
+    },
+    {
+      "id": "olhar-de-duas-mentes",
+      "name": "Olhar de Duas Mentes",
+      "description": "Pré-requisito: Bruxo Nível 5 ou superior Como uma Ação Bônus, você pode tocar uma criatura voluntária e perceber através de seus sentidos até o final do seu próximo turno. Enquanto a criatura estiver no mesmo plano de existência que você, você pode executar uma Ação Bônus nos turnos subsequentes para manter essa conexão, estendendo a duração até o final do seu próximo turno. A conexão encerra se você não a mantiver deste modo.\nAo perceber através dos sentidos da outra criatura, você se beneficia de quaisquer sentidos especiais possuídos por ela e pode conjurar magias como se estivesse em seu espaço ou no espaço da outra criatura se vocês dois estiverem a até 18 metros um do outro.",
+      "minLevel": 5,
+      "repeat": false,
+      "requires": []
+    },
+    {
+      "id": "pacto-da-corrente",
+      "name": "Pacto da Corrente",
+      "description": "Você aprende a magia Convocar Familiar e pode conjurá-la como uma ação Usar Magia sem gastar um espaço de magia.\nAo conjurar a magia, você escolhe uma das formas normais para o seu familiar ou uma das seguintes formas especiais: Cobra Peçonhenta, Diabrete, Esfinge Maravilhosa, Esqueleto, Pseudodragão, Quasit, Slaad Girino, Sprite (veja o apêndice B para o bloco de estatísticas do familiar).\nAlém disso, ao executar ação Atacar, você pode renunciar a um de seus próprios ataques para permitir que seu familiar realize um ataque próprio como uma Reação dele.",
+      "minLevel": 1,
+      "repeat": false,
+      "requires": []
+    },
+    {
+      "id": "pacto-da-lamina",
+      "name": "Pacto da Lâmina",
+      "description": "Como uma Ação Bônus, você pode conjurar uma arma de pacto em sua mão — uma arma Corpo a Corpo Simples ou Marcial à sua escolha com a qual você se vincula — ou cria um vínculo com uma arma mágica que você toca; você não pode se vincular a uma arma mágica se outra pessoa estiver sintonizada ou outro Bruxo tiver vínculo com ela. Até que o vínculo encerre, você tem proficiência com a arma e pode usá-la como Foco de Conjuração.\nAo atacar com a arma vinculada, você pode usar seu modificador de Carisma para as jogadas de ataque e dano em vez de usar Força ou Destreza; e você pode causar dano Necrótico, Psíquico ou Radiante ou o tipo de dano normal da arma.\nSeu vínculo com a arma encerra se você executar a Ação Bônus desta característica novamente, se a arma estiver a mais de 1,5 metro de você por 1 minuto ou mais, ou se você morrer. Uma arma conjurada desaparece quando o vínculo encerra.",
+      "minLevel": 1,
+      "repeat": false,
+      "requires": []
+    },
+    {
+      "id": "pacto-do-tomo",
+      "name": "Pacto do Tomo",
+      "description": "Ao costurar fios de sombra, você conjura um livro em sua mão ao final de um Descanso Curto ou Longo. Este Livro das Sombras (você determina a aparência dele) contém magia mística que só você pode acessar, concedendo-lhe os benefícios abaixo. O livro desaparece se você conjurar outro livro com essa característica ou se você morrer.\nTruques e Rituais. Quando o livro surgir, escolha três truques e duas magias de 1º círculo que tenham o marcador Ritual. As magias podem ser da lista de magias de qualquer classe e devem ser magias que você ainda não tem preparadas. Enquanto o livro estiver com você, você tem as magias escolhidas preparadas e elas funcionam como magias de Bruxo para você.\nFoco de Conjuração. Você pode usar o livro como um Foco de Conjuração.",
+      "minLevel": 1,
+      "repeat": false,
+      "requires": []
+    },
+    {
+      "id": "passo-ascendente",
+      "name": "Passo Ascendente",
+      "description": "Pré-requisito: Bruxo Nível 5 ou superior Você pode conjurar Levitação em si sem gastar um espaço de magia.",
+      "minLevel": 5,
+      "repeat": false,
+      "requires": []
+    },
+    {
+      "id": "presente-das-profundezas",
+      "name": "Presente das Profundezas",
+      "description": "Pré-requisito: Bruxo Nível 5 ou superior Você pode respirar debaixo d’água e obter um Deslocamento de Natação igual ao seu Deslocamento.\nVocê também pode conjurar Respirar na Água uma vez sem gastar um espaço de magia e novamente sem-pre que completar um Descanso Longo.",
+      "minLevel": 5,
+      "repeat": false,
+      "requires": []
+    },
+    {
+      "id": "presente-dos-protetores",
+      "name": "Presente dos Protetores",
+      "description": "Pré-requisitos: Bruxo Nível 9 ou superior, Pacto do Tomo Uma nova página aparece em seu Livro das Sombras quando você o conjura. Com sua permissão, uma criatura pode executar uma ação para escrever o nome dela nesta página, que pode conter um número de nomes igual ao seu modificador de Carisma (mínimo de um nome).\nQuando qualquer criatura cujo nome está na página é reduzida a 0 Pontos de Vida, mas não morta imediatamente, a criatura magicamente tem 1 Ponto de Vida.\nUma vez que essa magia é acionada, nenhuma criatura pode se beneficiar dela até que você complete um Descanso Longo.\nComo uma ação Usar Magia, você pode apagar um nome na página tocando nele.",
+      "minLevel": 9,
+      "repeat": false,
+      "requires": [
+        "pacto-do-tomo"
+      ]
+    },
+    {
+      "id": "punicao-mistica",
+      "name": "Punição Mística",
+      "description": "Pré-requisitos: Bruxo Nível 5 ou superior, Pacto da Lâmina Uma vez por turno, ao atingir uma criatura com sua arma de pacto, você pode gastar um espaço de Magia de Pacto para causar 1d8 pontos de dano Energético adicionais ao alvo, mais 1d8 por círculo do espaço de magia, e pode impor ao alvo a condição Caído se ele for Enorme ou menor.",
+      "minLevel": 5,
+      "repeat": false,
+      "requires": [
+        "pacto-da-lamina"
+      ]
+    },
+    {
+      "id": "salto-sobrenatural",
+      "name": "Salto Sobrenatural",
+      "description": "Pré-requisito: Bruxo Nível 2 ou superior Você pode conjurar Salto em si sem gastar um espaço de magia.",
+      "minLevel": 2,
+      "repeat": false,
+      "requires": []
+    },
+    {
+      "id": "sorvedouro-de-vida",
+      "name": "Sorvedouro de Vida",
+      "description": "Pré-requisitos: Bruxo Nível 9 ou superior, Pacto da Lâmina Uma vez por turno, ao atingir uma criatura com sua arma de pacto, você pode causar à criatura 1d6 pontos de dano Necrótico, Psíquico ou Radiante adicionais (à sua escolha) e você pode gastar um de seus Dados de Pontos de Vida para jogá-lo e recuperar um número de Pontos de Vida igual ao resultado mais seu modificador de Constituição (mínimo de 1 Ponto de Vida).",
+      "minLevel": 9,
+      "repeat": false,
+      "requires": [
+        "pacto-da-lamina"
+      ]
+    },
+    {
+      "id": "uno-com-as-sombras",
+      "name": "Uno com as Sombras",
+      "description": "Pré-requisito: Bruxo Nível 5 ou superior Enquanto estiver em uma área de Meia-luz ou Escuridão, você pode conjurar Invisibilidade em si sem gastar um espaço de magia.",
+      "minLevel": 5,
+      "repeat": false,
+      "requires": []
+    },
+    {
+      "id": "vigor-infero",
+      "name": "Vigor Ínfero",
+      "description": "Pré-requisito: Bruxo Nível 2 ou superior Você pode conjurar Vitalidade Vazia em si sem gastar um espaço de magia. Ao conjurar a magia com essa característica, você não joga o dado para os Pontos de Vida Temporários, pois recebe automaticamente o número máximo no dado.",
+      "minLevel": 2,
+      "repeat": false,
+      "requires": []
+    },
+    {
+      "id": "visao-da-bruxa",
+      "name": "Visão da Bruxa",
+      "description": "Pré-requisito: Bruxo Nível 15 ou superior Você tem Visão Verdadeira com um alcance de 9 metros.",
+      "minLevel": 15,
+      "repeat": false,
+      "requires": []
+    },
+    {
+      "id": "visao-diabolica",
+      "name": "Visão Diabólica",
+      "description": "Pré-requisito: Bruxo Nível 2 ou superior Você pode ver normalmente em Meia-luz e Escuridão — mágicas e não mágicas — a até 36 metros de você.",
+      "minLevel": 2,
+      "repeat": false,
+      "requires": []
+    },
+    {
+      "id": "visoes-de-reinos-distantes",
+      "name": "Visões de Reinos Distantes",
+      "description": "Pré-requisito: Bruxo Nível 9 ou superior Você pode conjurar Olho Arcano sem gastar um espaço de magia.",
+      "minLevel": 9,
+      "repeat": false,
+      "requires": []
+    },
+    {
+      "id": "visoes-nebulosas",
+      "name": "Visões Nebulosas",
+      "description": "Pré-requisito: Bruxo Nível 2 ou superior Você pode conjurar Imagem Silenciosa sem gastar um espaço de magia.",
+      "minLevel": 2,
+      "repeat": false,
+      "requires": []
+    }
+  ],
+  "tools": [
+    {
+      "id": "ferramentas-de-carpinteiro",
+      "name": "Ferramentas de Carpinteiro"
+    },
+    {
+      "id": "ferramentas-de-cartografo",
+      "name": "Ferramentas de Cartógrafo"
+    },
+    {
+      "id": "ferramentas-de-coureiro",
+      "name": "Ferramentas de Coureiro"
+    },
+    {
+      "id": "ferramentas-de-entalhador",
+      "name": "Ferramentas de Entalhador"
+    },
+    {
+      "id": "ferramentas-de-ferreiro",
+      "name": "Ferramentas de Ferreiro"
+    },
+    {
+      "id": "ferramentas-de-funileiro",
+      "name": "Ferramentas de Funileiro"
+    },
+    {
+      "id": "ferramentas-de-joalheiro",
+      "name": "Ferramentas de Joalheiro"
+    },
+    {
+      "id": "ferramentas-de-oleiro",
+      "name": "Ferramentas de Oleiro"
+    },
+    {
+      "id": "ferramentas-de-pedreiro",
+      "name": "Ferramentas de Pedreiro"
+    },
+    {
+      "id": "ferramentas-de-sapateiro",
+      "name": "Ferramentas de Sapateiro"
+    },
+    {
+      "id": "ferramentas-de-tecelao",
+      "name": "Ferramentas de Tecelão"
+    },
+    {
+      "id": "ferramentas-de-vidreiro",
+      "name": "Ferramentas de Vidreiro"
+    },
+    {
+      "id": "suprimentos-de-alquimista",
+      "name": "Suprimentos de Alquimista"
+    },
+    {
+      "id": "suprimentos-de-caligrafo",
+      "name": "Suprimentos de Calígrafo"
+    },
+    {
+      "id": "suprimentos-de-cervejeiro",
+      "name": "Suprimentos de Cervejeiro"
+    },
+    {
+      "id": "suprimentos-de-pintor",
+      "name": "Suprimentos de Pintor"
+    },
+    {
+      "id": "utensilios-de-cozinheiro",
+      "name": "Utensílios de Cozinheiro"
+    }
+  ],
+  "instruments": [
+    {
+      "id": "alaude",
+      "name": "Alaúde"
+    },
+    {
+      "id": "flauta",
+      "name": "Flauta"
+    },
+    {
+      "id": "flauta-de-pan",
+      "name": "Flauta de Pan"
+    },
+    {
+      "id": "gaita-de-foles",
+      "name": "Gaita de Foles"
+    },
+    {
+      "id": "lira",
+      "name": "Lira"
+    },
+    {
+      "id": "oboe",
+      "name": "Oboé"
+    },
+    {
+      "id": "tambor",
+      "name": "Tambor"
+    },
+    {
+      "id": "trombeta",
+      "name": "Trombeta"
+    },
+    {
+      "id": "violino",
+      "name": "Violino"
+    },
+    {
+      "id": "xilofone",
+      "name": "Xilofone"
+    }
+  ],
+  "languages": [
+    {
+      "id": "lingua-de-sinais-comum",
+      "name": "Língua de Sinais Comum"
+    },
+    {
+      "id": "draconico",
+      "name": "Dracônico"
+    },
+    {
+      "id": "anao",
+      "name": "Anão"
+    },
+    {
+      "id": "elfico",
+      "name": "Élfico"
+    },
+    {
+      "id": "gigante",
+      "name": "Gigante"
+    },
+    {
+      "id": "gnomico",
+      "name": "Gnômico"
+    },
+    {
+      "id": "goblin",
+      "name": "Goblin"
+    },
+    {
+      "id": "pequenino",
+      "name": "Pequenino"
+    },
+    {
+      "id": "orc",
+      "name": "Orc"
+    }
+  ],
+  "weapons": [
+    {
+      "id": "adaga",
+      "name": "Adaga",
+      "description": "Adaga 1d4 Perfurante Acuidade, Arremesso (Alcance 6/18), Leve Ágil 0,5 kg 2 PO\r",
+      "category": "Armas Simples Corpo a Corpo"
+    },
+    {
+      "id": "azagaia",
+      "name": "Azagaia",
+      "description": "Azagaia 1d6 Perfurante Arremesso (Alcance 9/36) Lentidão 1 kg 5 PP\r",
+      "category": "Armas Simples Corpo a Corpo"
+    },
+    {
+      "id": "cajado",
+      "name": "Cajado",
+      "description": "Cajado 1d6 Contundente Versátil (1d8) Derrubar 2 kg 2 PP\r",
+      "category": "Armas Simples Corpo a Corpo"
+    },
+    {
+      "id": "clava",
+      "name": "Clava",
+      "description": "Clava 1d4 Contundente Leve Lentidão 1 kg 1 PP\r",
+      "category": "Armas Simples Corpo a Corpo"
+    },
+    {
+      "id": "clava-grande",
+      "name": "Clava Grande",
+      "description": "Clava Grande 1d8 Contundente Duas Mãos Empurrar 5 kg 2 PP\r",
+      "category": "Armas Simples Corpo a Corpo"
+    },
+    {
+      "id": "foice",
+      "name": "Foice",
+      "description": "Foice 1d4 Cortante Leve Ágil 1 kg 1 PO\r",
+      "category": "Armas Simples Corpo a Corpo"
+    },
+    {
+      "id": "lanca",
+      "name": "Lança",
+      "description": "Lança 1d6 Perfurante Arremesso (Alcance 6/18), Versátil (1d8) Drenar 1,5 kg 1 PO\r",
+      "category": "Armas Simples Corpo a Corpo"
+    },
+    {
+      "id": "maca",
+      "name": "Maça",
+      "description": "Maça 1d6 Contundente — Drenar 2 kg 5 PO\r",
+      "category": "Armas Simples Corpo a Corpo"
+    },
+    {
+      "id": "machadinha",
+      "name": "Machadinha",
+      "description": "Machadinha 1d6 Cortante Arremesso (Alcance 6/18), Leve Afligir 1 kg 5 PO\r",
+      "category": "Armas Simples Corpo a Corpo"
+    },
+    {
+      "id": "martelo-leve",
+      "name": "Martelo Leve",
+      "description": "Martelo Leve 1d4 Contundente Arremesso (Alcance 6/18), Leve Ágil 1 kg 2 PO\r",
+      "category": "Armas Simples Corpo a Corpo"
+    },
+    {
+      "id": "arco-curto",
+      "name": "Arco Curto",
+      "description": "Arco Curto 1d6 Perfurante Duas Mãos, Munição (Alcance 24/96; Flecha) Afligir 1 kg 25 PO\r",
+      "category": "Armas Simples à Distância"
+    },
+    {
+      "id": "besta-leve",
+      "name": "Besta Leve",
+      "description": "Besta Leve 1d8 Perfurante Duas Mãos, Munição (Alcance 24/96; Virote), Lentidão 2,5 kg 25 PO\r",
+      "category": "Armas Simples à Distância"
+    },
+    {
+      "id": "dardo",
+      "name": "Dardo",
+      "description": "Dardo 1d4 Perfurante Acuidade, Arremesso (Alcance 6/18), Afligir 150 g 5 PC\r",
+      "category": "Armas Simples à Distância"
+    },
+    {
+      "id": "funda",
+      "name": "Funda",
+      "description": "Funda 1d4 Contundente Munição (Alcance 9/36; Bala) Lentidão — 1 PP\r",
+      "category": "Armas Simples à Distância"
+    },
+    {
+      "id": "alabarda",
+      "name": "Alabarda",
+      "description": "Alabarda 1d10 Cortante Duas Mãos, Extensão, Pesada Trespassar 3 kg 20 PO\r",
+      "category": "Armas Marciais Corpo a Corpo"
+    },
+    {
+      "id": "chicote",
+      "name": "Chicote",
+      "description": "Chicote 1d4 Cortante Acuidade, Extensão Lentidão 1,5 kg 2 PO\r",
+      "category": "Armas Marciais Corpo a Corpo"
+    },
+    {
+      "id": "cimitarra",
+      "name": "Cimitarra",
+      "description": "Cimitarra 1d6 Cortante Acuidade, Leve Ágil 1,5 kg 25 PO\r",
+      "category": "Armas Marciais Corpo a Corpo"
+    },
+    {
+      "id": "espada-curta",
+      "name": "Espada Curta",
+      "description": "Espada Curta 1d6 Perfurante, Acuidade, Leve Afligir 1 kg 10 PO\r",
+      "category": "Armas Marciais Corpo a Corpo"
+    },
+    {
+      "id": "espada-grande",
+      "name": "Espada Grande",
+      "description": "Espada Grande 2d6 Cortante Duas Mãos, Pesada Garantido 3 kg 50 PO\r",
+      "category": "Armas Marciais Corpo a Corpo"
+    },
+    {
+      "id": "espada-longa",
+      "name": "Espada Longa",
+      "description": "Espada Longa 1d8 Cortante Versátil (1d10) Drenar 1,5 kg 15 PO\r",
+      "category": "Armas Marciais Corpo a Corpo"
+    },
+    {
+      "id": "glaive",
+      "name": "Glaive",
+      "description": "Glaive 1d10 Cortante Duas Mãos, Extensão, Pesada Garantido 3 kg 20 PO\r",
+      "category": "Armas Marciais Corpo a Corpo"
+    },
+    {
+      "id": "lanca-de-montaria",
+      "name": "Lança de Montaria",
+      "description": "Lança de Montaria 1d10 Perfurante Duas Mãos (a menos que montado), Extensão, Derrubar 3 kg 10 PO\r",
+      "category": "Armas Marciais Corpo a Corpo"
+    },
+    {
+      "id": "lanca-longa",
+      "name": "Lança Longa",
+      "description": "Lança Longa 1d10 Perfurante Duas Mãos, Extensão, Pesada Empurrar 9 kg 5 PO\r",
+      "category": "Armas Marciais Corpo a Corpo"
+    },
+    {
+      "id": "maca-estrela",
+      "name": "Maça Estrela",
+      "description": "Maça Estrela 1d8 Perfurante — Drenar 2 kg 15 PO\r",
+      "category": "Armas Marciais Corpo a Corpo"
+    },
+    {
+      "id": "machado-de-batalha",
+      "name": "Machado de Batalha",
+      "description": "Machado de Batalha 1d8 Cortante Versátil (1d10) Derrubar 2,5 kg 10 PO\r",
+      "category": "Armas Marciais Corpo a Corpo"
+    },
+    {
+      "id": "machado-grande",
+      "name": "Machado Grande",
+      "description": "Machado Grande 1d12 Cortante Duas Mãos, Pesada Trespassar 3,5 kg 30 PO\r",
+      "category": "Armas Marciais Corpo a Corpo"
+    },
+    {
+      "id": "malho",
+      "name": "Malho",
+      "description": "Malho 2d6 Contundente Duas Mãos, Pesada Derrubar 5 kg 10 PO\r",
+      "category": "Armas Marciais Corpo a Corpo"
+    },
+    {
+      "id": "mangual",
+      "name": "Mangual",
+      "description": "Mangual 1d8 Contundente — Drenar 1 kg 10 PO\r",
+      "category": "Armas Marciais Corpo a Corpo"
+    },
+    {
+      "id": "martelo-de-guerra",
+      "name": "Martelo de Guerra",
+      "description": "Martelo de Guerra 1d8 Contundente Versátil (1d10) Empurrar 1 kg 15 PO\r",
+      "category": "Armas Marciais Corpo a Corpo"
+    },
+    {
+      "id": "picareta-de-guerra",
+      "name": "Picareta de Guerra",
+      "description": "Picareta de Guerra 1d8 Perfurante Versátil (1d10) Drenar 1 kg 5 PO\r",
+      "category": "Armas Marciais Corpo a Corpo"
+    },
+    {
+      "id": "rapieira",
+      "name": "Rapieira",
+      "description": "Rapieira 1d8 Perfurante Acuidade Afligir 1 kg 25 PO\r",
+      "category": "Armas Marciais Corpo a Corpo"
+    },
+    {
+      "id": "tridente",
+      "name": "Tridente",
+      "description": "Tridente 1d8 Perfurante Arremesso (Alcance 6/18), Versátil (1d10) Derrubar 2 kg 5 PO\r",
+      "category": "Armas Marciais Corpo a Corpo"
+    },
+    {
+      "id": "arco-longo",
+      "name": "Arco Longo",
+      "description": "Arco Longo 1d8 Perfurante Duas Mãos, Munição (Alcance 45/180; Flecha), Lentidão 1 kg 50 PO\r",
+      "category": "Armas Marciais à Distância"
+    },
+    {
+      "id": "besta-de-mao",
+      "name": "Besta de Mão",
+      "description": "Besta de Mão 1d6 Perfurante Leve, Munição (Alcance 9/36; Virote), Recarga Afligir 1,5 kg 75 PO\r",
+      "category": "Armas Marciais à Distância"
+    },
+    {
+      "id": "besta-pesada",
+      "name": "Besta Pesada",
+      "description": "Besta Pesada 1d10 Perfurante Duas Mãos, Munição (Alcance 30/120; Virote), Empurrar 9 kg 50 PO\r",
+      "category": "Armas Marciais à Distância"
+    },
+    {
+      "id": "mosquete",
+      "name": "Mosquete",
+      "description": "Mosquete 1d12 Perfurante Duas Mãos, Munição (Alcance 12/36; Bala), Recarga Lentidão 5 kg 500 PO\r",
+      "category": "Armas Marciais à Distância"
+    },
+    {
+      "id": "pistola",
+      "name": "Pistola",
+      "description": "Pistola 1d10 Perfurante Munição (Alcance 9/27; Bala), Recarga Afligir 1,5 kg 250 PO\r",
+      "category": "Armas Marciais à Distância"
+    },
+    {
+      "id": "zarabatana",
+      "name": "Zarabatana",
+      "description": "Zarabatana 1 Perfurante Munição (Alcance 7,5/30; Agulha), Recarga Afligir 0,5 kg 10 PO\r",
+      "category": "Armas Marciais à Distância"
+    }
+  ],
+  "otherTools": [
+    {
+      "id": "ferramentas-de-ladrao",
+      "name": "Ferramentas de Ladrão"
+    },
+    {
+      "id": "ferramentas-de-navegador",
+      "name": "Ferramentas de Navegador"
+    },
+    {
+      "id": "kit-de-disfarce",
+      "name": "Kit de Disfarce"
+    },
+    {
+      "id": "kit-de-falsificacao",
+      "name": "Kit de Falsificação"
+    },
+    {
+      "id": "kit-de-herbalismo",
+      "name": "Kit de Herbalismo"
+    },
+    {
+      "id": "kit-de-veneno",
+      "name": "Kit de Veneno"
+    },
+    {
+      "id": "dados",
+      "name": "Dados"
+    },
+    {
+      "id": "xadrez-do-dragao",
+      "name": "Xadrez-do-Dragão"
+    },
+    {
+      "id": "baralho",
+      "name": "Baralho"
+    },
+    {
+      "id": "conjunto-do-jogo-dos-tres-dragoes",
+      "name": "Conjunto do Jogo dos Três Dragões"
+    }
+  ]
+}

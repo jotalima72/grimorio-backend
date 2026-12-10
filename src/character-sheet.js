@@ -2,7 +2,7 @@ import { featScore } from './feats.js';
 export const abilities=[{id:'str',name:'Força'},{id:'dex',name:'Destreza'},{id:'con',name:'Constituição'},{id:'int',name:'Inteligência'},{id:'wis',name:'Sabedoria'},{id:'cha',name:'Carisma'}];
 export const skills=[['acrobatics','Acrobacia','dex'],['animalHandling','Lidar com Animais','wis'],['arcana','Arcanismo','int'],['athletics','Atletismo','str'],['deception','Enganação','cha'],['history','História','int'],['insight','Intuição','wis'],['intimidation','Intimidação','cha'],['investigation','Investigação','int'],['medicine','Medicina','wis'],['nature','Natureza','int'],['perception','Percepção','wis'],['performance','Atuação','cha'],['persuasion','Persuasão','cha'],['religion','Religião','int'],['sleightOfHand','Prestidigitação','dex'],['stealth','Furtividade','dex'],['survival','Sobrevivência','wis']].map(([id,name,ability])=>({id,name,ability}));
 const saves={'Bárbaro':['str','con'],Bardo:['dex','cha'],Bruxo:['wis','cha'],'Clérigo':['wis','cha'],Druida:['int','wis'],Feiticeiro:['con','cha'],'Guardião':['str','dex'],Guerreiro:['str','con'],Ladino:['dex','int'],Mago:['int','wis'],Monge:['str','dex'],Paladino:['wis','cha'],'Artífice':['con','int']};
-export function sheetService({get,all,run,fail,object,integer,normalize}){
+export function sheetService({get,all,run,fail,object,integer,normalize,powerData}){
  const speciesSelect='SELECT s.id,s.name,s.description,s.source_page AS sourcePage,s.rules_json AS rulesJson,src.name AS source FROM species s JOIN sources src ON src.id=s.source_id';
  const speciesView=({rulesJson,...s})=>({...s,rules:JSON.parse(rulesJson)});
  async function speciesList(){return (await all(speciesSelect+' ORDER BY s.id')).map(speciesView);}
@@ -41,7 +41,8 @@ export function sheetService({get,all,run,fail,object,integer,normalize}){
   const proficiencies=row?JSON.parse(row.skills_json):{};
   const savingThrows=row?JSON.parse(row.saves_json):(saves[c.class]||[]);
   const derived=abilities.map(a=>{const base=scores[a.id]??null,effective=featScore(base,a.id,c.featBonuses,c.level);return {...a,base,effective,modifier:effective===null?null:Math.floor((effective-10)/2),proficient:savingThrows.includes(a.id)};});
-  const derivedSkills=skills.map(s=>{const rank=proficiencies[s.id]??0,mod=derived.find(a=>a.id===s.ability).modifier;return {...s,rank,bonus:mod===null?null:mod+rank*c.proficiencyBonus};});
+  const selectionEffects=powerData?await powerData.effects(c,proficiencies):{ranks:proficiencies};
+  const derivedSkills=skills.map(s=>{const rank=selectionEffects.ranks[s.id]??0,mod=derived.find(a=>a.id===s.ability).modifier;return {...s,rank,baseRank:proficiencies[s.id]??0,choiceRank:selectionEffects.choiceRanks?.[s.id]??0,bonus:mod===null?null:mod+rank*c.proficiencyBonus};});
   const species=row?.species_id?speciesView(await get(speciesSelect+' WHERE s.id=?',row.species_id)):null;
   const choices=row?JSON.parse(row.choices_json):{};
   const speed=species?(species.name==='Elfo'&&choices.variant==='Elfo Silvestre'?10.5:species.rules.speed):null;

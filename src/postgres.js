@@ -31,7 +31,7 @@ export async function migratePostgres(client) {
     const rows = await tx.unsafe(
       "SELECT version,checksum FROM schema_migrations ORDER BY version",
     );
-    if (rows.some((row) => row.version > 12))
+    if (rows.some((row) => row.version > 14))
       throw new Error(
         "Banco PostgreSQL possui versão mais recente que esta API.",
       );
@@ -158,6 +158,17 @@ export async function migratePostgres(client) {
     const armorApplied=rows.find(row=>row.version===12);
     if(armorApplied){if(armorApplied.checksum!==armorChecksum)throw new Error('A migração de CA foi alterada.');}
     else{await tx.unsafe(armor);await tx.unsafe('INSERT INTO schema_migrations(version,checksum) VALUES(12,$1)',[armorChecksum]);}
+    const featureChoices=read('postgres/013-feature-choices.sql');
+    const featureChecksum=createHash('sha256').update(featureChoices).digest('hex');
+    const featureApplied=rows.find(row=>row.version===13);
+    if(featureApplied){if(featureApplied.checksum!==featureChecksum)throw new Error('A migração de escolhas de poderes foi alterada.');}
+    else{await tx.unsafe(featureChoices);await tx.unsafe('INSERT INTO schema_migrations(version,checksum) VALUES(13,$1)',[featureChecksum]);}
+    const selections=read('postgres/014-power-selections.sql');
+    const selectionsChecksum=createHash('sha256').update(selections).digest('hex');
+    const selectionsApplied=rows.find(row=>row.version===14);
+    if(selectionsApplied){if(selectionsApplied.checksum!==selectionsChecksum)throw new Error('A migração de seleções dos poderes foi alterada.');}
+    else{await tx.unsafe(selections);await tx.unsafe('INSERT INTO schema_migrations(version,checksum) VALUES(14,$1)',[selectionsChecksum]);}
+
   });
 }
 

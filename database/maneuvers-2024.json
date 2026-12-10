@@ -1,0 +1,125 @@
+{
+  "source": "5.5-Livro do Jogador.pdf",
+  "options": [
+    {
+      "id": "maneuver-1",
+      "name": "Aparar",
+      "description": "Ao receber dano de outra criatura em uma\njogada de ataque corpo a corpo, você pode executar\numa Reação e gastar um Dado de Superioridade para\nreduzir o dano pelo número obtido no Dado de Supe-\nrioridade mais seu modificador de Força ou Destreza\n(à sua escolha).",
+      "sourcePage": 133
+    },
+    {
+      "id": "maneuver-2",
+      "name": "Ataque Ameaçador",
+      "description": "Ao atingir uma criatura com\numa jogada de ataque, você pode gastar um Dado de\nSuperioridade para tentar amedrontar o alvo. Adicio-\nne o resultado do Dado de Superioridade à jogada de\ndano do ataque. O alvo deve ser bem-sucedido em uma\nsalvaguarda de Sabedoria ou tem a condição Amedron-\ntado até o final do seu próximo turno.",
+      "sourcePage": 133
+    },
+    {
+      "id": "maneuver-3",
+      "name": "Ataque de Varredura",
+      "description": "Ao atingir uma criatura com\numa jogada de ataque corpo a corpo usando uma arma\nou um Ataque Desarmado, você pode gastar um Dado\nde Superioridade para tentar causar dano a outra\ncriatura. Escolha outra criatura a até 1,5 metro do alvo\noriginal e ao seu alcance. Se a jogada de ataque original\natingir a segunda criatura, ela sofre dano igual ao re-\nsultado do Dado de Superioridade. O dano é do mesmo\ntipo causado pelo ataque original.",
+      "sourcePage": 133
+    },
+    {
+      "id": "maneuver-4",
+      "name": "Ataque Estendido",
+      "description": "Como uma Ação Bônus, você pode\ngastar um Dado de Superioridade e executar a ação\nCorrer. Se você se mover pelo menos 1,5 metro em\nlinha reta imediatamente antes de realizar um ataque\ncorpo a corpo como parte da ação Atacar neste turno,\npode adicionar o resultado do Dado de Superioridade à\njogada de dano do ataque.",
+      "sourcePage": 133
+    },
+    {
+      "id": "maneuver-5",
+      "name": "Ataque para Distrair",
+      "description": "Ao atingir uma criatura com\numa jogada de ataque, você pode gastar um Dado de\nSuperioridade para distrair o alvo. Adicione o resulta-\ndo do Dado de Superioridade à jogada de dano do ata-\nque. A próxima jogada de ataque contra o alvo por um\natacante diferente de você tem Vantagem se o ataque\nfor realizado antes do início do seu próximo turno.",
+      "sourcePage": 133
+    },
+    {
+      "id": "maneuver-6",
+      "name": "Ataque Preciso",
+      "description": "Ao errar uma jogada de ataque, você\npode gastar um Dado de Superioridade e adicionar\nresultado à jogada de ataque, fazendo potencialmente\no ataque acertar.",
+      "sourcePage": 133
+    },
+    {
+      "id": "maneuver-7",
+      "name": "Ataque Provocante",
+      "description": "Ao atingir uma criatura com\numa jogada de ataque, você pode gastar um Dado de\nSuperioridade para provocar o alvo a atacá-lo. Adicio-\nne o resultado do Dado de Superioridade à jogada de\ndano do ataque. O alvo deve ser bem-sucedido em uma\nsalvaguarda de Sabedoria ou tem Desvantagem em\njogadas de ataque contra alvos diferentes de você até o\nfinal do seu próximo turno.",
+      "sourcePage": 133
+    },
+    {
+      "id": "maneuver-8",
+      "name": "Avaliação Tática",
+      "description": "Ao realizar um teste de Inteligência\n(História ou Investigação) ou um teste de Sabedoria\n(Intuição), você pode gastar um Dado de Superioridade\ne adicionar o resultado ao teste de atributo.",
+      "sourcePage": 133
+    },
+    {
+      "id": "maneuver-9",
+      "name": "Contra-ataque",
+      "description": "Quando uma criatura erra uma\njogada de ataque corpo a corpo contra você, você pode\nexecutar uma Reação e gastar um Dado de Superiori-\ndade para realizar uma jogada de ataque corpo a corpo\ncom uma arma ou um Ataque Desarmado contra a\ncriatura. Se você acertar, adicione o resultado do Dado\nde Superioridade ao dano do ataque.",
+      "sourcePage": 133
+    },
+    {
+      "id": "maneuver-10",
+      "name": "Desarme",
+      "description": "Ao atingir uma criatura com uma jogada\nde ataque, você pode gastar um Dado de Superioridade\npara tentar desarmar o alvo. Adicione o resultado do\nDado de Superioridade à jogada de dano do ataque.\nO alvo deve ser bem-sucedido em uma salvaguarda\nde Força ou soltar um objeto à sua escolha que esteja\nsegurando, com o objeto caindo no espaço dele.",
+      "sourcePage": 133
+    },
+    {
+      "id": "maneuver-11",
+      "name": "Emboscada",
+      "description": "Ao realizar um teste de Destreza (Furti-\nvidade) ou jogar Iniciativa, você pode gastar um Dado\nde Superioridade e adicionar o resultado ao teste, a\nmenos que tenha a condição Incapacitado.",
+      "sourcePage": 133
+    },
+    {
+      "id": "maneuver-12",
+      "name": "Encontrão",
+      "description": "Ao atingir uma criatura com uma jogada\nde ataque usando uma arma ou um Ataque Desarma-\ndo, você pode gastar um Dado de Superioridade para\ntentar fazer o alvo recuar. Adicione o resultado do\nDado de Superioridade à jogada de dano do ataque. Se\no alvo for Grande ou menor, ele deve ser bem-sucedido\nem uma salvaguarda de Força ou é empurrado até 4,5\nmetros para longe de você.",
+      "sourcePage": 133
+    },
+    {
+      "id": "maneuver-13",
+      "name": "Finta",
+      "description": "Como uma Ação Bônus, você pode gastar um\nDado de Superioridade para fintar, escolhendo uma\ncriatura a até 1,5 metro de você como seu alvo. Você\ntem Vantagem em sua próxima jogada de ataque con-\ntra esse alvo neste turno. Se o ataque acertar, adicione\no resultado do Dado de Superioridade à jogada de dano\ndo ataque.",
+      "sourcePage": 133
+    },
+    {
+      "id": "maneuver-14",
+      "name": "Gato Por Lebre",
+      "description": "Ao estar a até 1,5 metro de uma\ncriatura no seu turno, você pode gastar um Dado de\nSuperioridade e trocar de lugar com essa criatura, des-\nde que você gaste pelo menos 1,5 metro de movimento\ne a criatura seja voluntária e não tenha a condição\nIncapacitado. Este movimento não provoca Ataques de\nOportunidade.\nJogue o Dado de Superioridade. Até o início do seu\npróximo turno, você ou a outra criatura (à sua escolha)\nadquire um bônus de CA igual ao número do resultado.",
+      "sourcePage": 133
+    },
+    {
+      "id": "maneuver-15",
+      "name": "Golpe do Comandante",
+      "description": "Ao executar a ação Atacar\nno seu turno, você pode substituir um de seus ataques\npara instruir um de seus companheiros a atacar. Ao\nfazer isso, escolha uma criatura voluntária que possa\nvê-lo ou ouvi-lo e gaste um Dado de Superioridade.\nEssa criatura pode usar imediatamente a Reação dela\npara realizar um ataque com uma arma ou um Ata-\nque Desarmado, adicionando o resultado do Dado de\nSuperioridade à jogada de dano do ataque em caso de\nacerto.",
+      "sourcePage": 133
+    },
+    {
+      "id": "maneuver-16",
+      "name": "Manobrar",
+      "description": "Ao atingir uma criatura com uma jogada\nde ataque, você pode gastar um Dado de Superioridade\npara manobrar um de seus companheiros para outra\nposição. Adicione o resultado do Dado de Superiorida-\nde à jogada de dano do ataque e escolha uma criatura\nvoluntária que possa vê-lo ou ouvi-lo. Essa criatura\npode usar a Reação dela para se mover até metade do\nDeslocamento sem provocar Ataques de Oportunidade\ndo alvo de seu ataque.",
+      "sourcePage": 133
+    },
+    {
+      "id": "maneuver-17",
+      "name": "Movimentação Evasiva",
+      "description": "Como uma Ação Bônus, você\npode gastar um Dado de Superioridade e executar a\nação Desengajar. Você também joga o dado e adiciona\no número obtido à sua CA até o início do seu próximo\nturno.",
+      "sourcePage": 133
+    },
+    {
+      "id": "maneuver-18",
+      "name": "Presença de Autoridade",
+      "description": "Ao realizar um teste de\nCarisma (Atuação, Intimidação ou Persuasão), você\npode gastar um Dado de Superioridade e adicionar o\nresultado ao teste.",
+      "sourcePage": 133
+    },
+    {
+      "id": "maneuver-19",
+      "name": "Prostrar",
+      "description": "Ao atingir uma criatura com uma jogada de\nataque usando uma arma ou um Ataque Desarmado,\nvocê pode gastar um Dado de Superioridade e adicio-\nnar o resultado à jogada de dano do ataque. Se o alvo\nfor Grande ou menor, ele deve ser bem-sucedido em\numa salvaguarda de Força ou tem a condição Caído.",
+      "sourcePage": 133
+    },
+    {
+      "id": "maneuver-20",
+      "name": "Recuperar Energia",
+      "description": "Como uma Ação Bônus, você\npode gastar um Dado de Superioridade para encorajar\na determinação de um companheiro. Escolha um aliado\nseu a até 9 metros de você que possa vê-lo ou ouvi-lo.\nEssa criatura adquire Pontos de Vida Temporários igual\nao resultado do Dado de Superioridade mais metade do\nseu nível de Guerreiro (arredondado para baixo).",
+      "sourcePage": 133
+    }
+  ]
+}

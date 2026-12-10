@@ -1,3 +1,5 @@
+import {powerSelectionService} from './power-selections.js';
+import {featureChoiceService} from './feature-choices.js';
 import {sheetService} from './character-sheet.js';
 import {featService,featScore} from './feats.js';
 import { subclassService } from './subclasses.js';
@@ -91,14 +93,22 @@ export function createApp({
     );
     routes.push({ method, path, pattern, keys, handler, isPublic });
   };
-  const sheetData=sheetService({get,all,run,fail,object,integer,normalize});
+  const featureData=featureChoiceService({get,all,run,fail,integer,object});
+  const powerData=powerSelectionService({get,all,run,fail,object,integer,featureData});
+  const sheetData=sheetService({get,all,run,fail,object,integer,normalize,powerData});
   route('PATCH','/api/characters/:id/combat',async({params,user,body})=>{await character(params.id,user.id);return transaction(db,async()=>{await lockCasting(params.id);return {data:await sheetData.updateCombat(await character(params.id,user.id),body)};});});
   route('GET','/api/characters/:id/species',async({params,user})=>({data:await sheetData.speciesFeatures(await character(params.id,user.id))}));
   route('GET','/api/species',async()=>({data:await sheetData.speciesList()}));
   route('GET','/api/characters/:id/sheet',async({params,user})=>({data:await sheetData.read(await character(params.id,user.id))}));
   route('PUT','/api/characters/:id/sheet',async({params,user,body})=>{
     await character(params.id,user.id);
-    return transaction(db,async()=>{await lockCasting(params.id);const c=await character(params.id,user.id);await sheetData.save(c,body);return {data:await sheetData.read(await character(params.id,user.id))};});
+    return transaction(db,async()=>{await lockCasting(params.id);const c=await character(params.id,user.id);const {featureChoices=[],powerSelections=[],characterOptions,...sheetBody}=body;
+      if(characterOptions!==undefined){object(characterOptions,['subclassId','subclassVariant']);const sub=await subclassData.validate(characterOptions,c,user.id);if(sub.id!==c.subclassId||sub.variant!==c.subclassVariant){await run('UPDATE characters SET subclass_id=?,subclass_variant=? WHERE id=?',sub.id,sub.variant,c.id);await run('DELETE FROM character_subclass_prepared WHERE character_id=?',c.id);await run('UPDATE character_casting SET last_use=NULL WHERE character_id=?',c.id);c.subclassId=sub.id;c.subclassVariant=sub.variant;}}
+      if(!Array.isArray(powerSelections)||powerSelections.length>150)fail(400,'VALIDATION_ERROR','Lista de escolhas inválida.');
+      if(!Array.isArray(featureChoices)||featureChoices.length>20)fail(400,'VALIDATION_ERROR','Lista de escolhas de características inválida.');
+      const keys=new Set();for(const entry of featureChoices){object(entry,['featureId','kind','revision','optionIds','spellIds']);integer(entry.featureId,'featureId');const key=entry.kind+':'+entry.featureId;if(keys.has(key))fail(400,'VALIDATION_ERROR','Uma característica não pode ser enviada duas vezes.');keys.add(key);}
+      await sheetData.save(c,sheetBody);for(const {featureId,...choice} of featureChoices)await featureData.save(c,featureId,choice);await powerData.saveMany(c,powerSelections);
+      return {data:await sheetData.read(await character(params.id,user.id))};});
   });
   const visible = (owner, userId) => owner === null || owner === userId;
   async function source(id, userId, own = false) {
@@ -155,8 +165,9 @@ export function createApp({
       );
     return { ability, score: integer(score, "spellcastingScore", 1, 30) };
   }
-  const subclassData=subclassService({get,all,fail});
-  const featData=featService({get,all,run,fail,integer,object});
+
+  const subclassData=subclassService({get,all,fail,featureData,powerData});
+  const featData=featService({get,all,run,fail,integer,object,featureData});
   async function decorateCharacters(data){
     const rows=await featData.rows(data.filter(c=>c.hasFeats).map(c=>c.id));
     return data.map(c=>characterMagic(c,rows.filter(r=>r.characterId===c.id)));
@@ -168,7 +179,7 @@ export function createApp({
     const map=new Map(base.map(s=>[s.id,{...s,canUpcast:!!s.canUpcast}]));
     if(selected.length){
       const extra=await all(detailSelect+` WHERE s.id IN (${selected.map(()=>'?').join(',')})`,...selected.map(g=>g.spellId));
-      for(const sp of extra){const grant=selected.find(g=>g.spellId===sp.id);map.set(sp.id,{...sp,canUpcast:!!sp.canUpcast,alwaysPrepared:!!grant.alwaysPrepared,subclassGrant:true,grantNote:grant.note});}
+      for(const sp of extra){const grant=selected.find(g=>g.spellId===sp.id);map.set(sp.id,{...sp,canUpcast:!!sp.canUpcast,alwaysPrepared:!!grant.alwaysPrepared,subclassGrant:!grant.featureGrant,featureGrant:!!grant.featureGrant,grantNote:grant.note});}
     }
     const feats=await featData.grants(c);
     const missing=[...new Set(feats.filter(g=>!map.has(g.spellId)).map(g=>g.spellId))];
@@ -182,7 +193,7 @@ export function createApp({
   }
   async function character(id, userId) {
     const c = await get(
-      `SELECT c.id,c.name,c.level,EXISTS(SELECT 1 FROM character_feats cf WHERE cf.character_id=c.id) AS hasFeats,c.subclass_id AS subclassId,c.subclass_variant AS subclassVariant,(SELECT sub.name FROM subclasses sub WHERE sub.id=c.subclass_id) AS subclassName,c.spellcasting_ability AS spellcastingAbility,c.spellcasting_score AS spellcastingScore,c.class_id AS classId,cl.name AS class,
+      `SELECT c.id,c.name,c.level,EXISTS(SELECT 1 FROM character_feature_choices fc WHERE fc.character_id=c.id) AS hasFeatureChoices,EXISTS(SELECT 1 FROM character_power_selections ps WHERE ps.character_id=c.id) AS hasPowerSelections,EXISTS(SELECT 1 FROM character_feats cf WHERE cf.character_id=c.id) AS hasFeats,c.subclass_id AS subclassId,c.subclass_variant AS subclassVariant,(SELECT sub.name FROM subclasses sub WHERE sub.id=c.subclass_id) AS subclassName,c.spellcasting_ability AS spellcastingAbility,c.spellcasting_score AS spellcastingScore,c.class_id AS classId,cl.name AS class,
      c.user_id AS userId,c.created_at AS createdAt FROM characters c
      JOIN classes cl ON cl.id=c.class_id WHERE c.id=? AND c.user_id=?`,
       id,
@@ -516,11 +527,18 @@ export function createApp({
     const sub=await subclassData.record(params.id,user.id);
     return {data:await subclassData.detail({id:0,classId:sub.classId,subclassId:sub.id,level:20,userId:user.id})};
   });
+  route('PUT','/api/characters/:id/features/:featureId/choices',async({params,user,body})=>{await character(params.id,user.id);return transaction(db,async()=>{await lockCasting(params.id);return {data:await featureData.save(await character(params.id,user.id),params.featureId,body)};});});
+  route('GET','/api/characters/:id/choices',async({params,user,query})=>{
+    const c=await character(params.id,user.id),preview={};
+    if(query.has('subclassId')){const id=queryInteger(query.get('subclassId'),'subclassId',0);const sub=await subclassData.validate({subclassId:id||null,subclassVariant:query.get('subclassVariant')||null},c,user.id);c.subclassId=sub.id;c.subclassVariant=sub.variant;}
+    if(query.has('speciesId')){preview.speciesId=queryInteger(query.get('speciesId'),'speciesId',0)||null;if(preview.speciesId){const species=(await sheetData.speciesList()).find(s=>s.id===preview.speciesId);if(!species)fail(400,'VALIDATION_ERROR','Espécie inválida.');preview.variant=query.get('variant')||'';if(species.rules.variants.length&&!species.rules.variants.includes(preview.variant))preview.variant='';}}
+    return {data:await powerData.manifest(c,preview)};
+  });
   route('GET','/api/characters/:id/subclass',async({params,user})=>({data:await subclassData.detail(await character(params.id,user.id))}));
   route("GET", "/api/characters", async ({ user }) => ({
     data: await decorateCharacters(
       await all(
-        `SELECT c.id,c.name,c.level,EXISTS(SELECT 1 FROM character_feats cf WHERE cf.character_id=c.id) AS hasFeats,c.subclass_id AS subclassId,c.subclass_variant AS subclassVariant,(SELECT sub.name FROM subclasses sub WHERE sub.id=c.subclass_id) AS subclassName,c.spellcasting_ability AS spellcastingAbility,c.spellcasting_score AS spellcastingScore,c.class_id AS classId,cl.name AS class,c.created_at AS createdAt,
+        `SELECT c.id,c.name,c.level,EXISTS(SELECT 1 FROM character_feature_choices fc WHERE fc.character_id=c.id) AS hasFeatureChoices,EXISTS(SELECT 1 FROM character_power_selections ps WHERE ps.character_id=c.id) AS hasPowerSelections,EXISTS(SELECT 1 FROM character_feats cf WHERE cf.character_id=c.id) AS hasFeats,c.subclass_id AS subclassId,c.subclass_variant AS subclassVariant,(SELECT sub.name FROM subclasses sub WHERE sub.id=c.subclass_id) AS subclassName,c.spellcasting_ability AS spellcastingAbility,c.spellcasting_score AS spellcastingScore,c.class_id AS classId,cl.name AS class,c.created_at AS createdAt,
    (SELECT COUNT(*) FROM (
       SELECT cs.spell_id FROM prepared_spells p JOIN class_spells cs ON cs.id=p.class_spell_id WHERE p.character_id=c.id
       UNION SELECT ss.spell_id FROM subclass_spells ss WHERE ss.subclass_id=c.subclass_id AND ss.min_level<=c.level AND (ss.variant='' OR ss.variant=c.subclass_variant)
@@ -762,7 +780,7 @@ export function createApp({
       for (const s of data) {
         s.canPrepare = eligible.has(s.id);
         s.isPrepared = prepared.has(s.id);
-        const grant=grants.find(g=>g.spellId===s.id);s.alwaysPrepared=!!grant?.alwaysPrepared||featGrants.some(g=>g.spellId===s.id);s.subclassGrant=!!grant;s.featGrant=featGrants.some(g=>g.spellId===s.id);
+        const grant=grants.find(g=>g.spellId===s.id);s.alwaysPrepared=!!grant?.alwaysPrepared||featGrants.some(g=>g.spellId===s.id);s.subclassGrant=!!grant&&!grant.featureGrant;s.featureGrant=!!grant?.featureGrant;s.featGrant=featGrants.some(g=>g.spellId===s.id);
       }
     }
     for (const s of data) s.canUpcast = !!s.canUpcast;
@@ -1271,7 +1289,7 @@ export function createApp({
     await character(params.id,user.id);return transaction(db,async()=>{await lockCasting(params.id);const c=await character(params.id,user.id);const id=await featData.save(c,user.id,body,params.entryId);return {data:{id,character:await character(c.id,user.id)}};});
   });
   route('DELETE','/api/characters/:id/feats/:entryId',async({params,user})=>{
-    await character(params.id,user.id);return transaction(db,async()=>{await lockCasting(params.id);const result=await run('DELETE FROM character_feats WHERE id=? AND character_id=?',params.entryId,params.id);if(!result.changes)fail(404,'NOT_FOUND','Talento do personagem não encontrado.');await run('UPDATE character_casting SET last_use=NULL WHERE character_id=?',params.id);return {status:204};});
+    await character(params.id,user.id);return transaction(db,async()=>{await lockCasting(params.id);const result=await run('DELETE FROM character_feats WHERE id=? AND character_id=?',params.entryId,params.id);if(!result.changes)fail(404,'NOT_FOUND','Talento do personagem não encontrado.');await run("DELETE FROM character_power_selections WHERE character_id=? AND item_kind='feat' AND item_id=?",params.id,params.entryId);await run('UPDATE character_casting SET last_use=NULL WHERE character_id=?',params.id);return {status:204};});
   });
   route('POST','/api/characters/:id/feats/reset',async({params,body,user})=>{
     object(body,[]);await character(params.id,user.id);return transaction(db,async()=>{await lockCasting(params.id);await run('UPDATE character_feats SET shared_free_used=0 WHERE character_id=?',params.id);await run('UPDATE character_feat_spells SET free_used=0 WHERE character_feat_id IN (SELECT id FROM character_feats WHERE character_id=?)',params.id);await run('UPDATE character_casting SET last_use=NULL WHERE character_id=?',params.id);return {data:await featData.list(await character(params.id,user.id))};});

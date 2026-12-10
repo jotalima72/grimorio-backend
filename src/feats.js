@@ -5,7 +5,7 @@ export function featScore(base,ability,bonuses=[],level=20){
  for(const b of bonuses){if(b.ability===ability&&level>=b.requiredLevel&&value<b.max)value=Math.min(b.max,value+b.amount);}
  return value;
 }
-export function featService({get,all,run,fail,integer,object}){
+export function featService({get,all,run,fail,integer,object,featureData}){
  const select=`SELECT f.id,f.name,f.category,f.min_level AS minLevel,f.prerequisites,f.description,f.rules_json AS rulesJson,f.source_page AS sourcePage,src.name AS source FROM feats f JOIN sources src ON src.id=f.source_id`;
  const view=({rulesJson,...f})=>({...f,rules:JSON.parse(rulesJson)});
  async function record(id,userId){const f=await get(select+' WHERE f.id=? AND (src.owner_user_id IS NULL OR src.owner_user_id=?)',id,userId);if(!f)fail(404,'NOT_FOUND','Talento não encontrado.');return view(f);}
@@ -41,6 +41,7 @@ export function featService({get,all,run,fail,integer,object}){
   const featId=previous?.featId??integer(body.featId,'featId');
   if(previous&&body.featId!==undefined&&body.featId!==featId)fail(400,'VALIDATION_ERROR','Remova o talento para escolher outro.');
   const feat=await record(featId,userId),rules=feat.rules;
+  if(feat.category==='fighting'&&await featureData.hasStyle(c,featId))fail(409,'FEATURE_CHOICE_DUPLICATE','Este estilo já foi escolhido em uma característica de classe.');
   if(c.level<feat.minLevel)fail(422,'FEAT_LEVEL',`Este talento exige nível ${feat.minLevel}.`);
   if(rules.externalPrerequisites&&body.confirmPrerequisites!==true)fail(422,'FEAT_PREREQUISITES','Confirme os pré-requisitos descritos no talento.');
   if(rules.requiresSpellcasting){const caster=await get('SELECT 1 FROM class_spells WHERE class_id=? LIMIT 1',c.classId);if(!caster&&![30,36].includes(c.subclassId))fail(422,'FEAT_PREREQUISITES','Este talento exige Conjuração ou Magia de Pacto da classe.');}

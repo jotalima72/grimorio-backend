@@ -10,12 +10,12 @@ test('PostgreSQL: migração repetível, sequências, texto intacto e rollback',
   const { adapter: db, client } = await postgresFixture();
   t.after(() => db.close());
   await migratePostgres(client);
-  assert.equal((await db.get('SELECT COUNT(*) AS n FROM schema_migrations')).n, 12);
+  assert.equal((await db.get('SELECT COUNT(*) AS n FROM schema_migrations')).n, 14);
   assert.equal((await db.get('SELECT COUNT(*) AS n FROM spells')).n, 392);
   assert.equal((await db.get('SELECT COUNT(*) AS n FROM species')).n, 10);
   assert.equal((await db.get('SELECT COUNT(*) AS n FROM species_features')).n, 67);
   assert.ok(JSON.parse((await db.get('SELECT rules_json AS rulesJson FROM species WHERE id=5')).rulesJson).variants.includes('Gnomo do Bosque'));
-  assert.equal((await db.get('SELECT COUNT(*) AS n FROM class_features')).n, 192);
+  assert.equal((await db.get('SELECT COUNT(*) AS n FROM class_features')).n, 231);
   const catalog=JSON.parse(readFileSync(new URL('../database/character-sheet-2024.json',import.meta.url),'utf8'));
   for(const species of catalog.species){const stored=await db.get('SELECT name,description FROM species WHERE id=?',species.id);assert.equal(stored.description,species.description);assert.equal(stored.name,species.name);}
   assert.equal((await db.get('SELECT COUNT(*) AS n FROM spells WHERE can_upcast=1')).n,135);

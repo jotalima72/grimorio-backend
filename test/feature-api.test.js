@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Readable} from 'node:stream';
+import {EventEmitter} from 'node:events';
+import {openDatabase} from '../src/database.js';
+import {createApp} from '../src/app.js';
+test('rotas de escolhas: propriedade, persistência, truques no Grimório e troca de classe',async t=>{
+ const db=openDatabase(':memory:');t.after(()=>db.close());const errors=[];const server=createApp({db,authLimit:1000,logger:{error:e=>errors.push(e)}});let token;
+ async function request(url,method='GET',body,auth=token){const req=Readable.from(body?[Buffer.from(JSON.stringify(body))]:[]);Object.assign(req,{url,method,headers:{'content-type':'application/json',...(auth?{authorization:'Bearer '+auth}:{})},socket:{remoteAddress:'127.0.0.1'}});let payload;const res=new EventEmitter();Object.assign(res,{setHeader(){},end(value){payload=value;this.writableFinished=true;this.emit('finish');}});await server.listeners('request')[0](req,res);return {status:res.statusCode,...(payload?JSON.parse(payload):{})};}
+ const register=name=>request('/api/auth/register','POST',{name,email:name+'@example.test',password:'UmaSenha123'},null);
+ token=(await register('choice-one')).data.token;const other=(await register('choice-two')).data.token;
+ const classes=(await request('/api/classes')).data;const ranger=classes.find(c=>c.name==='Guardião'),warrior=classes.find(c=>c.name==='Guerreiro');
+ const c=(await request('/api/characters','POST',{name:'Estilos',classId:ranger.id,level:2})).data,path='/api/characters/'+c.id;
+ let powers=(await request(path+'/subclass')).data;const style=powers.classFeatures.find(f=>f.name==='Estilo de Luta');assert.equal(style.choice.options.length,11);
+ const alternative=style.choice.options.find(o=>o.id==='druidic'),spellIds=alternative.spells.slice(0,2).map(s=>s.id),body={kind:'class',revision:0,optionIds:['druidic'],spellIds};
+ assert.equal((await request(path+'/features/'+style.id+'/choices','PUT',body,other)).status,404);
+ assert.equal((await request(path+'/features/'+style.id+'/choices','PUT',body)).status,200);
+ assert.equal((await request(path+'/features/'+style.id+'/choices','PUT',body)).status,409);
+ const spells=(await request(path+'/prepared-spells')).data;assert.equal(spells.length,2);assert.ok(spells.every(s=>spellIds.includes(s.id)&&s.alwaysPrepared));
+ assert.equal((await request(path+'/prepared-spells/'+spellIds[0],'DELETE')).status,409);
+ const switchClass=await request(path,'PATCH',{classId:warrior.id,clearPrepared:true});assert.equal(switchClass.status,200,JSON.stringify(switchClass));assert.equal((await request(path+'/prepared-spells')).data.length,0);
+ const warriorStyle=(await request(path+'/subclass')).data.classFeatures.find(f=>f.name==='Estilo de Luta');
+ const choice={featureId:warriorStyle.id,kind:'class',revision:0,optionIds:[warriorStyle.choice.options[0].id],spellIds:[]};
+ const sheetBody={revision:0,abilities:{str:16},skills:{},savingThrows:[],speciesId:null,choices:{},notes:'Salvamento conjunto',featureChoices:[choice]};
+ const saved=await request(path+'/sheet','PUT',sheetBody);assert.equal(saved.status,200,JSON.stringify(saved));assert.equal(saved.data.revision,1);
+ assert.deepEqual((await request(path+'/subclass')).data.classFeatures.find(f=>f.id===warriorStyle.id).choice.optionIds,choice.optionIds);
+ const bad=await request(path+'/sheet','PUT',{...sheetBody,revision:1,notes:'Não persistir',featureChoices:[{...choice,revision:1,optionIds:[warriorStyle.choice.options[1].id]},{...choice,featureId:999999,revision:0}]});assert.equal(bad.status,404);
+ const after=(await request(path+'/sheet')).data;assert.equal(after.revision,1);assert.equal(after.notes,'Salvamento conjunto');assert.deepEqual((await request(path+'/subclass')).data.classFeatures.find(f=>f.id===warriorStyle.id).choice.optionIds,choice.optionIds);
+ const conflict=await request(path+'/sheet','PUT',{...sheetBody,revision:1});assert.equal(conflict.status,409);assert.equal((await request(path+'/sheet')).data.revision,1);
+ assert.deepEqual(errors,[]);
+});
